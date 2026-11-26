@@ -1,0 +1,188 @@
+"""Multi-SIP Do-It-Yourself (DIY) Configuration & Fund Selection Page Object."""
+
+from __future__ import annotations
+
+import re
+from datetime import datetime, timedelta
+
+from playwright.sync_api import Locator, expect
+
+from pages.base_page import BasePage
+
+
+def compute_t_plus_business_date(days: int = 2, date_format: str = "%d/%m/%Y") -> str:
+    """Compute deterministic T+N business date formatted as DD/MM/YYYY."""
+    target = datetime.now()
+    added = 0
+    while added < days:
+        target += timedelta(days=1)
+        if target.weekday() < 5:
+            added += 1
+    return target.strftime(date_format)
+
+
+class MultiSipDiyPage(BasePage):
+    """Handles Add Funds, All Funds selection, T+2 date, Step-Up, Folio switch, T&C, Start SIP, and OTP."""
+
+    @property
+    def add_funds_box(self) -> Locator:
+        return self.page.locator("div.border-dashed").filter(has_text="Add Funds").first
+
+    @property
+    def all_funds_tab(self) -> Locator:
+        return self.page.get_by_role("radio", name="All Funds").first
+
+    @property
+    def confirm_add_funds_button(self) -> Locator:
+        return self.page.get_by_role("button", name=re.compile(r"^Add Funds\(\d+\)$")).first
+
+    @property
+    def sip_start_date_input(self) -> Locator:
+        return self.page.locator("input[type='text'][inputmode='numeric']").first
+
+    @property
+    def step_up_checkbox(self) -> Locator:
+        return self.page.get_by_role("checkbox").first
+
+    @property
+    def step_up_by_input(self) -> Locator:
+        return self.page.locator("input[type='tel'][placeholder='500']").first
+
+    @property
+    def step_up_max_amount_input(self) -> Locator:
+        return self.page.locator("div:has(> label:text-is('Maximum amount')) input").first
+
+    @property
+    def toggle_folio_button(self) -> Locator:
+        return self.page.get_by_role("button", name="Toggle folio list").first
+
+    @property
+    def diy_terms_checkbox(self) -> Locator:
+        return self.page.get_by_role("checkbox").last
+
+    @property
+    def start_sip_button(self) -> Locator:
+        return self.page.get_by_role("button", name=re.compile(r"^Start (Multi-)?SIP$", re.I)).last
+
+    def click_add_funds(self) -> None:
+        """Click the Add Funds dashed card to open the Explore Funds selector."""
+        self.log_step("Clicking 'Add Funds' container")
+        target = self.add_funds_box
+        if not target.is_visible():
+            target = self.page.get_by_text("Add Funds", exact=True).first
+        expect(target).to_be_visible(timeout=15000)
+        self.capture_step_screenshot("diy_before_add_funds")
+        target.click()
+
+    def click_all_funds_tab(self) -> None:
+        """Switch to the 'All Funds' radio tab on the fund exploration view."""
+        self.log_step("Selecting 'All Funds' tab")
+        expect(self.all_funds_tab).to_be_visible(timeout=15000)
+        self.all_funds_tab.click()
+
+    def select_funds(self, fund_names: list[str]) -> None:
+        """Locate each fund card by its exact <h2> title and click its '+' Add to selection button."""
+        for fund_name in fund_names:
+            self.log_step(f"Adding fund: {fund_name}")
+            heading = self.page.get_by_role("heading", name=fund_name, exact=True).first
+            expect(heading).to_be_visible(timeout=15000)
+            heading.scroll_into_view_if_needed()
+
+            card_add_btn = self.page.locator(
+                f"xpath=(//h2[normalize-space(.)='{fund_name}']"
+                f"/ancestor::*[.//button[@aria-label='Add to selection']][1]"
+                f"//button[@aria-label='Add to selection'])[1]"
+            )
+            expect(card_add_btn).to_be_enabled(timeout=10000)
+            card_add_btn.click()
+
+        self.capture_step_screenshot("diy_funds_selected")
+
+    def confirm_add_funds(self) -> None:
+        """Click the enabled 'Add Funds(N)' button and return to DIY configuration."""
+        self.log_step("Confirming selected funds")
+        expect(self.confirm_add_funds_button).to_be_enabled(timeout=15000)
+        self.confirm_add_funds_button.click()
+        expect(self.sip_start_date_input).to_be_visible(timeout=15000)
+        self.capture_step_screenshot("diy_after_confirm_funds")
+
+    def set_sip_start_date(self, days: int = 2, explicit_date: str | None = None) -> str:
+        """Set SIP start date using T+N business day logic (default T+2) or explicit override."""
+        date_value = explicit_date or compute_t_plus_business_date(days=days)
+        self.log_step(f"Setting SIP start date (T+{days}): {date_value}")
+        expect(self.sip_start_date_input).to_be_visible(timeout=10000)
+        self.sip_start_date_input.click()
+        self.sip_start_date_input.fill(date_value)
+        return date_value
+
+    def configure_step_up(
+        self,
+        frequency: str = "6 months",
+        step_up_by: str = "500",
+        max_amount: str = "30,900",
+    ) -> None:
+        """Enable Step-Up checkbox, wait for unhidden controls, and populate step-up fields."""
+        self.log_step("Enabling Step-Up and waiting for step-up options")
+        self.set_aria_checkbox(self.step_up_checkbox, checked=True)
+
+        freq_button = self.page.get_by_role("button", name=frequency, exact=True).first
+        expect(freq_button).to_be_visible(timeout=10000)
+        freq_button.click()
+
+        step_input = self.step_up_by_input
+        if not step_input.is_visible():
+            step_input = self.page.locator("input[type='tel'][inputmode='numeric']").first
+        expect(step_input).to_be_visible(timeout=10000)
+        step_input.fill(str(step_up_by))
+
+        max_input = self.step_up_max_amount_input
+        if not max_input.is_visible():
+            max_input = self.page.locator("input[type='tel'][inputmode='numeric']").last
+        expect(max_input).to_be_visible(timeout=10000)
+        max_input.fill(str(max_amount))
+
+        self.capture_step_screenshot("diy_step_up_configured")
+
+    def select_folio(self, folio_number: str) -> None:
+        """Expand the folio accordion and select the specified folio number."""
+        self.log_step(f"Selecting folio: {folio_number}")
+        expect(self.toggle_folio_button).to_be_visible(timeout=10000)
+        self.toggle_folio_button.scroll_into_view_if_needed()
+
+        if self.toggle_folio_button.get_attribute("aria-expanded") != "true":
+            self.toggle_folio_button.click()
+            expect(self.toggle_folio_button).to_have_attribute("aria-expanded", "true", timeout=8000)
+
+        target_folio = self.page.get_by_text(str(folio_number), exact=False).last
+        expect(target_folio).to_be_visible(timeout=10000)
+        target_folio.click()
+        self.capture_step_screenshot("diy_folio_selected")
+
+    def set_diy_terms(self, accept: bool = True) -> None:
+        """Check or leave unchecked the DIY Terms & Conditions checkbox."""
+        self.log_step(f"Setting DIY Terms & Conditions checkbox to {accept}")
+        self.set_aria_checkbox(self.diy_terms_checkbox, checked=accept)
+
+    def click_start_sip(self, timeout: int = 15000) -> None:
+        """Wait for 'Start SIP' to become enabled and click it."""
+        self.log_step("Waiting for 'Start SIP' button to become enabled")
+        self.start_sip_button.scroll_into_view_if_needed()
+        expect(self.start_sip_button).to_be_enabled(timeout=timeout)
+        self.capture_step_screenshot("diy_before_start_sip")
+        self.start_sip_button.click()
+
+    def enter_confirmation_otp(self, otp: str) -> None:
+        """Enter the 4-digit OTP confirmation modal and wait for payment preview page."""
+        self.log_step("Entering Multi-SIP confirmation OTP")
+        self.enter_otp_digits(otp)
+        self.expect_url_contains("/multi-sip/payment", timeout=25000)
+        self.capture_step_screenshot("diy_otp_redirected_payment")
+
+    def expect_start_sip_disabled(self) -> None:
+        """Assert 'Start SIP' remains disabled when required consent/inputs are missing."""
+        expect(self.start_sip_button).to_be_disabled()
+
+    def expect_add_funds_disabled(self) -> None:
+        """Assert confirmation button stays disabled when zero funds are selected."""
+        btn = self.page.get_by_role("button", name=re.compile(r"^Add Funds\(0\)$")).first
+        expect(btn).to_be_disabled()

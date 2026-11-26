@@ -1,48 +1,35 @@
-# Python
+# Environments & Secrets
+config/.env
+.env
+.venv/
+venv/
+env/
+
+# Python caches
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
-env/
-venv/
-ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual Environment
-.venv/
-
-# Environment Variables & Secrets
-.env
-*.local.env
-
-# Pytest & Test Execution
 .pytest_cache/
-.coverage
-htmlcov/
-test_results_*.xlsx
 
-# Playwright
-test-results/
-playwright-report/
-blob-report/
+# Execution artifacts (logs, reports, media, traces)
+logs/*.log
+reports/allure-results/*
+reports/allure-report/*
+screenshots_videos/tests/*
+screenshots_videos/scripts/*
+traces/tests/*
+traces/scripts/*
 
-# Screenshots
-screenshots/
-**/screenshots/
-*.png
+# Keep folder structure placeholders
+!logs/history/.gitkeep
+!reports/allure-results/.gitkeep
+!reports/allure-report/.gitkeep
+!screenshots_videos/tests/.gitkeep
+!screenshots_videos/scripts/.gitkeep
+!traces/tests/.gitkeep
+!traces/scripts/.gitkeep
 
+# IDE
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,236 @@
+[
+  {
+    "tc_id": "TC_POS_001",
+    "category": "positive",
+    "markers": ["multisip", "e2e"],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+2 date, Step-Up, Folio, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": true,
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282369",
+      "accept_diy_terms": true,
+      "bank_name": "HDFC Bank Ltd",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_002",
+    "category": "positive",
+    "markers": ["multisip", "smoke"],
+    "scope": "diy_to_payment",
+    "test_name": "Multi-SIP DIY journey without Step-Up using single fund up to Payment Preview page",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": true,
+      "otp": "1234",
+      "funds": ["ABSL Gold Fund"],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282369",
+      "accept_diy_terms": true
+    },
+    "expected": {
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_001",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "login_validation",
+    "test_name": "Invalid PAN format keeps Continue with PAN disabled on Login page",
+    "inputs": {
+      "pan": "12345ABCDE",
+      "accept_login_terms": true,
+      "submit_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_002",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "login_validation",
+    "test_name": "Valid PAN without accepting Login Terms & Conditions keeps Continue disabled",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": false,
+      "submit_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_003",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "login_validation",
+    "test_name": "Invalid OTP keeps investor on Login page without dashboard redirect",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": true,
+      "submit_continue": true,
+      "otp": "9999"
+    },
+    "expected": {
+      "continue_disabled": false,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_004",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "diy_fund_zero",
+    "test_name": "DIY Explore Funds keeps Add Funds(0) button disabled when zero funds are selected",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "otp": "1234"
+    },
+    "expected": {
+      "add_funds_disabled": true,
+      "url_contains": "/multi-sip"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_005",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "diy_terms_unchecked",
+    "test_name": "DIY config page keeps Start SIP disabled when DIY Terms & Conditions is unchecked",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "otp": "1234",
+      "funds": ["ABSL Gold Fund"],
+      "sip_start_days": 2,
+      "folio_number": "1049282369",
+      "accept_diy_terms": false
+    },
+    "expected": {
+      "start_sip_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_006",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "payment_invalid_amount",
+    "test_name": "Payment Preview blocks proceeding when mandate amount is zero",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "otp": "1234",
+      "funds": ["ABSL Gold Fund"],
+      "sip_start_days": 2,
+      "folio_number": "1049282369",
+      "bank_name": "HDFC Bank Ltd",
+      "mandate_amount": "0"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_NEG_007",
+    "category": "negative",
+    "markers": ["multisip"],
+    "scope": "e2e_multisip",
+    "test_name": "BillDesk Failure simulation does not redirect to Multi-SIP success page",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": true,
+      "otp": "1234",
+      "funds": ["ABSL Gold Fund"],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282369",
+      "accept_diy_terms": true,
+      "bank_name": "HDFC Bank Ltd",
+      "mandate_amount": "70000",
+      "billdesk_status": "Failure"
+    },
+    "expected": {
+      "url_not_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BND_001",
+    "category": "boundary",
+    "markers": ["multisip"],
+    "scope": "login_validation",
+    "test_name": "Login PAN input enforces 10-character maxlength boundary",
+    "inputs": {
+      "pan": "EYZPS3598JEXTRA",
+      "accept_login_terms": true,
+      "submit_continue": false
+    },
+    "expected": {
+      "max_pan_length": 10,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BND_002",
+    "category": "boundary",
+    "markers": ["multisip", "e2e"],
+    "scope": "e2e_multisip",
+    "test_name": "Boundary validation with T+2 date, Step-Up 100/9999999, and 7-digit max ROTM amount 9999999",
+    "inputs": {
+      "pan": "EYZPS3598J",
+      "accept_login_terms": true,
+      "otp": "1234",
+      "funds": ["ABSL Gold Fund"],
+      "sip_start_days": 2,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "100",
+      "step_up_max_amount": "9999999",
+      "folio_number": "1049282369",
+      "accept_diy_terms": true,
+      "bank_name": "HDFC Bank Ltd",
+      "mandate_amount": "9999999",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  }
+]

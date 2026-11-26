@@ -1,0 +1,63 @@
+# ==============================================================================
+# Multi-SIP Playwright + Python + Pytest Automation Framework Commands
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. INSTALLATION & SETUP
+# ------------------------------------------------------------------------------
+pip install -r config/requirements.txt
+playwright install chromium
+# Optional (for official Allure CLI rendering; built-in HTML fallback works without Java):
+# winget install Qameta.Allure
+
+# ------------------------------------------------------------------------------
+# 2. STANDALONE VISUAL HEADED SLOW-MOTION SCRIPT (Uses config/.env strictly)
+# ------------------------------------------------------------------------------
+# Default run (uses ENV, SCRIPT_HEADLESS=false, SCRIPT_SLOW_MO=700 from config/.env):
+python -m scripts/debug_multisip_journey.py
+python -m scripts.debug_multisip_journey
+
+# Custom slow-motion speed (ms) and environment override:
+python -m scripts/debug_multisip_journey.py --env UAT --slow-mo 900
+python -m scripts/debug_multisip_journey.py --env PROD --slow-mo 600
+
+# ------------------------------------------------------------------------------
+# 3. PARALLEL JSON-DRIVEN PYTEST SUITE (tests/DDjason_jounrey.py)
+# ------------------------------------------------------------------------------
+# Run all positive, negative, and boundary cases in parallel with retries & timeout:
+python -m pytest -n auto --reruns 2 --reruns-delay 2 --timeout 120 --env UAT
+
+# Run against PROD environment:
+python -m pytest -n auto --reruns 1 --timeout 120 --env PROD
+
+# Run strictly by category marker:
+python -m pytest -n auto -m positive --env UAT
+python -m pytest -n auto -m negative --env UAT
+python -m pytest -n auto -m boundary --env UAT
+
+# Run a single test case by TC_ID in headed slow-motion mode for debugging:
+python -m pytest tests/DDjason_jounrey.py -k "TC_POS_001" --run-headless=false --run-slowmo=500 --env UAT
+
+# ------------------------------------------------------------------------------
+# 4. TRACE VIEWER & ALLURE REPORTS
+# ------------------------------------------------------------------------------
+# Open Playwright Trace Viewer for any test or script .zip trace:
+python -m playwright show-trace traces/tests/TC_POS_001_attempt1_PASS.zip
+python -m playwright show-trace traces/scripts/<YYYY-MM-DD>/<trace_file>.zip
+
+# Open auto-generated Allure HTML report:
+start reports/allure-report/index.html
+# Or if Allure CLI is installed:
+allure open reports/allure-report
+
+# ------------------------------------------------------------------------------
+# 5. ARCHITECTURAL RECOMMENDATIONS
+# ------------------------------------------------------------------------------
+# - Concurrency on stateful accounts: When running against live UAT where simultaneous
+#   OTP logins for the same PAN can invalidate tokens, limit workers with `-n 2`
+#   or configure distinct PANs per JSON test case in data/multisip_cases.json.
+# - Keep config/.env untracked in Git (already excluded in .gitignore); share only
+#   config/.env.example in version control.
+# - CI/CD Pipeline: Run `pytest -n auto --reruns 2 --timeout 120 --env UAT` and
+#   publish `reports/allure-report/`, `logs/`, `screenshots_videos/`, and `traces/`
+#   as pipeline build artifacts on every outcome.

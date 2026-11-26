@@ -1,0 +1,79 @@
+"""Reusable Investor Login Page Object across multiple Mutual Fund journeys."""
+
+from __future__ import annotations
+
+import re
+
+from playwright.sync_api import Locator, expect
+
+from config.urls import AppURLs
+from pages.base_page import BasePage
+
+
+class LoginPage(BasePage):
+    """Handles PAN entry, Terms & Conditions consent, Continue autoload wait, and OTP entry."""
+
+    @property
+    def pan_input(self) -> Locator:
+        return self.page.locator("#panNumber")
+
+    @property
+    def terms_checkbox(self) -> Locator:
+        return self.page.locator("#agree")
+
+    @property
+    def continue_button(self) -> Locator:
+        return self.page.get_by_role("button", name="Continue with PAN")
+
+    def open(self, env_name: str | None = None) -> None:
+        """Navigate to the login page and wait for PAN input readiness."""
+        self.open_url(AppURLs.login_url(env_name))
+        expect(self.pan_input).to_be_visible()
+
+    def enter_pan(self, pan: str) -> None:
+        """Enter PAN quickly into #panNumber."""
+        self.log_step("Entering PAN on Login page")
+        expect(self.pan_input).to_be_visible()
+        self.pan_input.fill(str(pan).strip().upper())
+
+    def set_terms(self, accept: bool = True) -> None:
+        """Check or leave unchecked the login Terms & Conditions checkbox."""
+        self.log_step(f"Setting Login Terms & Conditions checkbox to {accept}")
+        self.set_aria_checkbox(self.terms_checkbox, checked=accept)
+
+    def click_continue(self, timeout: int = 15000) -> None:
+        """Wait for PAN autoload to enable 'Continue with PAN' and click it."""
+        self.log_step("Waiting for 'Continue with PAN' button to become enabled")
+        expect(self.continue_button).to_be_enabled(timeout=timeout)
+        self.capture_step_screenshot("login_before_continue")
+        self.continue_button.click()
+
+    def enter_otp(self, otp: str) -> None:
+        """Enter the 4-digit login OTP and verify transition to dashboard."""
+        self.log_step("Entering Login OTP")
+        self.enter_otp_digits(otp)
+
+    def login_with_pan(self, pan: str, otp: str, env_name: str | None = None) -> None:
+        """Execute full reusable investor login journey and wait for dashboard."""
+        self.open(env_name=env_name)
+        self.enter_pan(pan)
+        self.set_terms(True)
+        self.click_continue()
+        self.enter_otp(otp)
+        self.expect_url_contains("/dashboard", timeout=20000)
+        self.capture_step_screenshot("login_completed")
+
+    def expect_continue_disabled(self) -> None:
+        """Assert 'Continue with PAN' remains disabled for invalid/incomplete inputs."""
+        expect(self.continue_button).to_be_disabled()
+
+    def expect_pan_truncated_to_max(self, max_len: int = 10) -> None:
+        """Assert #panNumber enforces maxlength attribute."""
+        value = self.pan_input.input_value()
+        assert len(value) <= max_len, f"Expected PAN length <= {max_len}, got {len(value)}"
+
+    def expect_login_rejected(self) -> None:
+        """Assert user remains on /login and OTP/login prompt stays active."""
+        self.page.wait_for_load_state("networkidle")
+        expect(self.page).to_have_url(re.compile(r"/login"))
+        expect(self.page).not_to_have_url(re.compile(r"/dashboard"))
