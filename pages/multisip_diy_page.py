@@ -186,3 +186,18 @@ class MultiSipDiyPage(BasePage):
         """Assert confirmation button stays disabled when zero funds are selected."""
         btn = self.page.get_by_role("button", name=re.compile(r"^Add Funds\(0\)$")).first
         expect(btn).to_be_disabled()
+
+    def expect_diy_otp_rejected(self) -> None:
+        """Assert invalid DIY confirmation OTP stays on /multi-sip/diy without payment redirect."""
+        self.page.wait_for_load_state("networkidle")
+        expect(self.page).to_have_url(re.compile(r"/multi-sip/diy"))
+        expect(self.page).not_to_have_url(re.compile(r"/multi-sip/payment"))
+
+    def expect_diy_blocked_on_step_up(self) -> None:
+        """Assert invalid Step-Up values disable Start SIP or prevent payment redirect."""
+        if self.start_sip_button.is_disabled():
+            expect(self.start_sip_button).to_be_disabled()
+        else:
+            self.start_sip_button.click()
+            expect(self.page).to_have_url(re.compile(r"/multi-sip/diy"))
+            expect(self.page).not_to_have_url(re.compile(r"/multi-sip/payment"))

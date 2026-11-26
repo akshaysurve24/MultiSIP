@@ -86,13 +86,18 @@ def test_multisip_json_journey(
             login.expect_url_contains(str(expected["url_contains"]), timeout=8000)
         return
 
-    # Shared authenticated setup up to DIY page for downstream scopes
+    # Shared authenticated setup up to Dashboard / Multi-SIP Landing
     login.login_with_pan(
         pan=str(inputs["pan"]),
         otp=str(inputs["otp"]),
         env_name=target_env,
     )
     dashboard.navigate_to_multisip()
+
+    if scope == "dashboard_to_landing":
+        landing.expect_url_contains(str(expected["url_contains"]))
+        return
+
     landing.proceed_to_diy()
 
     if scope == "diy_fund_zero":
@@ -108,8 +113,19 @@ def test_multisip_json_journey(
         diy.expect_start_sip_disabled()
         return
 
+    if scope == "diy_step_up_validation":
+        diy.set_diy_terms(bool(inputs.get("accept_diy_terms", True)))
+        diy.expect_diy_blocked_on_step_up()
+        return
+
     diy.set_diy_terms(bool(inputs.get("accept_diy_terms", True)))
     diy.click_start_sip()
+
+    if scope == "diy_invalid_otp":
+        diy.enter_otp_digits(str(inputs["confirmation_otp"]))
+        diy.expect_diy_otp_rejected()
+        return
+
     diy.enter_confirmation_otp(str(inputs["otp"]))
 
     if scope == "diy_to_payment":
