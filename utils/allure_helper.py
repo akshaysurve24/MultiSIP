@@ -240,7 +240,7 @@ def _build_fallback_html_report() -> Path:
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Allure Execution Report - MultiSIP</title>
+  <title>ABC Mutual Fund Report - MultiSIP</title>
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }}
     .header {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }}
