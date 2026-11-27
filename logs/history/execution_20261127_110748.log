@@ -1,0 +1,20 @@
+[2026-11-27 11:07:48.170] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 11:07:49.322] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_110748_WN69 | Dynamic trace reference=DIY-110748-996
+[2026-11-27 11:07:49.323] [STEP   ] [master] [MULTISIP_VISUAL_20261127_110748_WN69] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 11:07:51.785] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_110748\01_01_login_page_2026-11-27.png
+[2026-11-27 11:07:51.786] [STEP   ] [master] [MULTISIP_VISUAL_20261127_110748_WN69] Entering PAN on Login page
+[2026-11-27 11:07:52.553] [STEP   ] [master] [MULTISIP_VISUAL_20261127_110748_WN69] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 11:07:54.255] [STEP   ] [master] [MULTISIP_VISUAL_20261127_110748_WN69] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 11:08:02.419] [FAIL   ] [master] [debug_multisip_journey] AssertionError: Locator expected to be enabled
+Actual value: disabled 
+Call log:
+  - Expect "to_be_enabled" with timeout 15000ms
+  - waiting for get_by_role("button", name="Continue with PAN")
+    20 × locator resolved to <button disabled type="submit" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 hover:bg-[#a61c23] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-capitalred focus-visible:ring-offset-2 h-9 px-4 w-full text-white py-2 rounded-lg cursor-pointer bg-neutral-coolgrey100">Continue with PAN</button>
+       - unexpected value "disabled"
+  - Target page, context or browser has been closed
+
+Aria snapshot:
+- button "Continue with PAN" [disabled]
+[2026-11-27 11:08:03.467] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_110748_FAIL.zip
+[2026-11-27 11:08:03.506] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

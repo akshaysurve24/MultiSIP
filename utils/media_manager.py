@@ -1,9 +1,8 @@
-"""Full-page screenshot and video recording manager for tests/ (TC_ID) and scripts/ (date/page-wise)."""
+"""Full-page screenshot manager for tests/ (TC_ID) and scripts/ (date/page-wise)."""
 
 from __future__ import annotations
 
 import re
-import shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -20,7 +19,7 @@ def _sanitize_name(raw: str) -> str:
 
 
 class MediaManager:
-    """Manages full-page screenshots and screen recordings for tests/ and scripts/."""
+    """Manages full-page screenshots for tests/ and scripts/."""
 
     def __init__(
         self,
@@ -43,12 +42,9 @@ class MediaManager:
         else:
             self.output_dir = SCRIPTS_MEDIA_DIR / self.date_str / f"{self.identifier}_{self.time_str}"
 
-        self.video_staging_dir = self.output_dir / "_video_tmp"
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        self.video_staging_dir.mkdir(parents=True, exist_ok=True)
 
         self.screenshots: list[Path] = []
-        self.video_path: Path | None = None
 
     def capture_screenshot(
         self,
@@ -79,30 +75,3 @@ class MediaManager:
             return target_path
         except Exception:
             return None
-
-    def finalize_video(self, page: Page | None, outcome: str = "DONE") -> Path | None:
-        """Move finalized Playwright video from staging after context closes."""
-        raw_video_path: Path | None = None
-        if page is not None:
-            try:
-                if page.video is not None:
-                    raw_video_path = Path(page.video.path())
-            except Exception:
-                raw_video_path = None
-
-        if raw_video_path is None or not raw_video_path.exists():
-            candidates = sorted(self.video_staging_dir.glob("*.webm"))
-            if candidates:
-                raw_video_path = candidates[0]
-
-        if raw_video_path and raw_video_path.exists():
-            if self.mode == "tests":
-                final_name = f"{self.identifier}_attempt{self.attempt}_{outcome.upper()}.webm"
-            else:
-                final_name = f"{self.identifier}_{self.date_str}_{self.time_str}_{outcome.upper()}.webm"
-            dest = self.output_dir / final_name
-            shutil.move(str(raw_video_path), str(dest))
-            self.video_path = dest
-
-        shutil.rmtree(self.video_staging_dir, ignore_errors=True)
-        return self.video_path

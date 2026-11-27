@@ -210,7 +210,6 @@ def test_artifacts(
 
     context_options: dict[str, Any] = {
         "reduced_motion": "reduce",
-        "record_video_dir": str(media.video_staging_dir),
     }
     if not is_headless:
         context_options["no_viewport"] = True
@@ -247,19 +246,12 @@ def test_artifacts(
             context.close()
         except Exception:
             pass
-        video_path = media.finalize_video(page, outcome=outcome)
 
         if final_shot and final_shot.exists():
             allure.attach.file(
                 str(final_shot),
                 name=f"{tc_id}_attempt{attempt}_{outcome}_screenshot",
                 attachment_type=allure.attachment_type.PNG,
-            )
-        if video_path and video_path.exists():
-            allure.attach.file(
-                str(video_path),
-                name=f"{tc_id}_attempt{attempt}_{outcome}_video",
-                attachment_type=allure.attachment_type.WEBM,
             )
         if trace_path and trace_path.exists():
             allure.attach.file(

@@ -33,7 +33,7 @@ MultiSIP/
 │   ├── json_reader.py                   # Parses data/*.json into tagged pytest.param cases
 │   ├── data_generator.py                # Dynamic Faker/T+N generator (STRICTLY for scripts/ only)
 │   ├── logger.py                        # Step logger (PASS/FAIL/ERROR/TIMEOUT) + /api logger + history/
-│   ├── media_manager.py                 # Full-page screenshots & videos (TC_ID vs date/page-wise)
+│   ├── media_manager.py                 # Full-page screenshots (TC_ID vs date/page-wise)
 │   ├── trace_manager.py                 # Playwright Trace Viewer .zip archive manager for all outcomes
 │   ├── allure_helper.py                 # Automatic Allure results + HTML report compiler
 │   └── script_runner.py                 # Visual headed slow-mo runner & strict .env loader for scripts/
@@ -47,8 +47,8 @@ MultiSIP/
 │   ├── allure-results/                  # Raw Allure JSON results & attachments
 │   └── allure-report/                   # Auto-generated HTML Allure report (index.html)
 ├── screenshots_videos/
-│   ├── tests/                           # Keyed by TC_ID (full-page screenshots & .webm recordings)
-│   └── scripts/                         # Date-named folders with page-wise screenshots & .webm videos
+│   ├── tests/                           # Keyed by TC_ID (full-page screenshots)
+│   └── scripts/                         # Date-named folders with page-wise screenshots
 └── traces/
     ├── tests/                           # Trace .zip files per TC_ID & attempt
     └── scripts/                         # Date-named trace .zip files for visual scripts
@@ -71,6 +71,6 @@ MultiSIP/
 
 1. **Zero-Flakiness Locators & Assertions:** Built solely on Playwright inbuilt locators (`get_by_role`, `get_by_label`, `locator`) and web-first `expect(...)` assertions with zero `time.sleep` calls.
 2. **Automatic Log Archiving & `/api` Filtering:** Older `.log` files move to `logs/history/` on master startup. Execution steps (`PASS`, `FAIL`, `ERROR`, `TIMEOUT`) write to `logs/execution_*.log`, and network listeners log **only `/api` endpoints** (with sensitive token/PAN/OTP masking) to `logs/api_<YYYY-MM-DD>.log`.
-3. **Full-Page Media & Trace Archives:** Every test and script saves full-page screenshots (`animations="disabled"`), screen recordings (`.webm`), and Playwright Trace Viewer archives (`.zip`) across **all outcomes** (`PASS`, `FAIL`, `ERROR`, `TIMEOUT`).
+3. **Full-Page Screenshots & Trace Archives:** Every test and script saves full-page screenshots (`animations="disabled"`) and Playwright Trace Viewer archives (`.zip`) across **all outcomes** (`PASS`, `FAIL`, `ERROR`, `TIMEOUT`).
 4. **Automatic Allure Reporting:** `reports/allure-report/index.html` is automatically generated after every test session (`pytest_sessionfinish`) and every standalone script run (`ScriptRunner.__exit__`). When official Allure CLI + Java are installed, `allure generate` is invoked automatically; otherwise the built-in HTML compiler generates an interactive Allure dashboard directly from `reports/allure-results/`.
 5. **UAT / PROD Switching:** Switch environments cleanly via `--env UAT` or `--env PROD` (or `ENV=PROD` in `config/.env`).

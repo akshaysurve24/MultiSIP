@@ -132,7 +132,6 @@ class ScriptRunner:
         self.context = self.browser.new_context(
             no_viewport=True,
             reduced_motion="reduce",
-            record_video_dir=str(self.media.video_staging_dir),
         )
         self.context.set_default_timeout(self.env_data.timeout_ms)
         self.tracer.start(self.context)
@@ -172,7 +171,6 @@ class ScriptRunner:
                 self.logger.outcome("PASS", f"Visual script '{self.script_name}' completed.")
 
         trace_path: Path | None = None
-        video_path: Path | None = None
 
         if self.context and self.tracer:
             trace_path = self.tracer.stop_and_save(self.context, outcome=self.outcome)
@@ -181,8 +179,6 @@ class ScriptRunner:
                 self.context.close()
             except Exception:
                 pass
-        if self.media:
-            video_path = self.media.finalize_video(self.page, outcome=self.outcome)
         if self.browser:
             try:
                 self.browser.close()
@@ -194,18 +190,13 @@ class ScriptRunner:
             except Exception:
                 pass
 
-        if self.logger:
-            if trace_path:
-                self.logger.info(f"Trace archive saved: {trace_path}")
-            if video_path:
-                self.logger.info(f"Video recording saved: {video_path}")
+        if self.logger and trace_path:
+            self.logger.info(f"Trace archive saved: {trace_path}")
 
         attachments: list[tuple[str, Path]] = []
         if self.media:
             for idx, shot in enumerate(self.media.screenshots, start=1):
                 attachments.append((f"Screenshot {idx}: {shot.name}", shot))
-        if video_path:
-            attachments.append(("Screen Recording", video_path))
         if trace_path:
             attachments.append(("Playwright Trace (.zip)", trace_path))
         if self.logger:
