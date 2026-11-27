@@ -104,7 +104,7 @@
       "step_up_enabled": false,
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "25000",
       "billdesk_status": "Success"
     },
@@ -140,7 +140,7 @@
       "step_up_max_amount": "50,000",
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -207,7 +207,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -245,7 +245,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282445",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -284,7 +284,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282444",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -323,7 +323,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282446",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -362,7 +362,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282451",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -401,7 +401,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282447",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -440,7 +440,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282448",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -479,7 +479,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282449",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -518,7 +518,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282450",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -557,7 +557,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282452",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -685,7 +685,7 @@
       ],
       "sip_start_days": 2,
       "folio_number": "1049282443",
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "0"
     },
     "expected": {
@@ -712,7 +712,7 @@
       "step_up_enabled": false,
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
       "billdesk_status": "Failure"
     },
@@ -866,7 +866,7 @@
       ],
       "sip_start_days": 2,
       "folio_number": "1049282443",
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": ""
     },
     "expected": {
@@ -890,7 +890,7 @@
       ],
       "sip_start_days": 2,
       "folio_number": "1049282443",
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "0000"
     },
     "expected": {
@@ -914,7 +914,7 @@
       ],
       "sip_start_days": 2,
       "folio_number": "1049282443",
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "abc"
     },
     "expected": {
@@ -964,7 +964,7 @@
       "step_up_max_amount": "9999999",
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "bank_name": "HDFC Bank Ltd",
+      "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "9999999",
       "billdesk_status": "Success"
     },

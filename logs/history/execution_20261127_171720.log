@@ -1,0 +1,14 @@
+[2026-11-27 17:17:20.109] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 1)
+[2026-11-27 17:17:20.198] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 17:17:22.193] [STEP   ] [master] [TC_POS_001] Entering PAN on Login page
+[2026-11-27 17:17:22.254] [STEP   ] [master] [TC_POS_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 17:17:22.539] [STEP   ] [master] [TC_POS_001] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 17:17:22.737] [STEP   ] [master] [TC_POS_001] Entering Login OTP
+[2026-11-27 17:17:32.095] [STEP   ] [master] [TC_POS_001] Checking for nominee regulatory popup
+[2026-11-27 17:17:40.117] [STEP   ] [master] [TC_POS_001] Nominee regulatory popup not displayed; continuing
+[2026-11-27 17:17:40.118] [STEP   ] [master] [TC_POS_001] Clicking Transact button
+[2026-11-27 17:17:40.185] [STEP   ] [master] [TC_POS_001] Clicking Multi SIP option
+[2026-11-27 17:17:40.451] [STEP   ] [master] [TC_POS_001] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 17:17:40.571] [STEP   ] [master] [TC_POS_001] Selecting 'Do it yourself'
+[2026-11-27 17:17:41.550] [STEP   ] [master] [TC_POS_001] Clicking 'Add Funds' container
+[2026-11-27 17:17:56.651] [FAIL   ] [master] [TC_POS_001] Completed attempt 1 with status FAIL
