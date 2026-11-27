@@ -35,6 +35,8 @@ python -m pytest -m "negative"
 #Run the entire test suite sequentially
 python -m pytest --env UAT
 
+#single mulitisp run by test case
+python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
 # 4. TRACE VIEWER & ALLURE REPORTS
