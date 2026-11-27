@@ -133,6 +133,7 @@ def test_multisip_json_journey(
         return
 
     payment.expand_new_one_time_mandate()
+    payment.expand_new_one_time_mandate_inner()
     payment.select_bank(str(inputs["bank_name"]))
     payment.enter_mandate_amount(str(inputs["mandate_amount"]))
 
@@ -148,6 +149,8 @@ def test_multisip_json_journey(
         success.verify_success_page()
         if expected.get("click_track_status"):
             success.click_track_status()
+        if expected.get("close_popup_track_status"):
+            success.close_track_status()
         if expected.get("click_back_to_home"):
             success.click_back_to_home()
     else:

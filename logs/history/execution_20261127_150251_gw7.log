@@ -1,0 +1,10 @@
+[2026-11-27 15:02:51.217] [INFO   ] [gw7] [TC_NEG_008] Starting test case (attempt 1)
+[2026-11-27 15:02:52.218] [STEP   ] [gw7] [TC_NEG_008] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:08.291] [STEP   ] [gw7] [TC_NEG_008] Entering PAN on Login page
+[2026-11-27 15:03:09.644] [STEP   ] [gw7] [TC_NEG_008] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:03:18.241] [PASS   ] [gw7] [TC_NEG_008] Completed attempt 1 with status PASS
+[2026-11-27 15:03:41.082] [INFO   ] [gw7] [TC_NEG_009] Starting test case (attempt 1)
+[2026-11-27 15:03:42.650] [STEP   ] [gw7] [TC_NEG_009] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:55.644] [STEP   ] [gw7] [TC_NEG_009] Entering PAN on Login page
+[2026-11-27 15:03:56.830] [STEP   ] [gw7] [TC_NEG_009] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:04:00.259] [PASS   ] [gw7] [TC_NEG_009] Completed attempt 1 with status PASS

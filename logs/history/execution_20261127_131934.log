@@ -1,0 +1,48 @@
+[2026-11-27 13:19:34.852] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 13:19:35.565] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_131934_QEXU | Dynamic trace reference=DIY-131934-452
+[2026-11-27 13:19:35.567] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 13:19:37.911] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\01_01_login_page_2026-11-27.png
+[2026-11-27 13:19:37.912] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Entering PAN on Login page
+[2026-11-27 13:19:38.653] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 13:19:40.273] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 13:19:41.286] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Entering Login OTP
+[2026-11-27 13:19:47.492] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Checking for nominee regulatory popup
+[2026-11-27 13:19:55.522] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Nominee regulatory popup not displayed; continuing
+[2026-11-27 13:19:55.635] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\04_02_dashboard_page_2026-11-27.png
+[2026-11-27 13:19:55.636] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking Transact button
+[2026-11-27 13:19:56.447] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking Multi SIP option
+[2026-11-27 13:19:57.472] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\06_03_multisip_landing_page_2026-11-27.png
+[2026-11-27 13:19:57.472] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 13:19:58.321] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Selecting 'Do it yourself'
+[2026-11-27 13:19:59.618] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\09_04_multisip_diy_initial_2026-11-27.png
+[2026-11-27 13:19:59.618] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking 'Add Funds' container
+[2026-11-27 13:20:00.547] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Selecting 'All Funds' tab
+[2026-11-27 13:20:01.426] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\11_05_explore_all_funds_2026-11-27.png
+[2026-11-27 13:20:01.426] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Adding fund: ABSL Gold Fund
+[2026-11-27 13:20:03.042] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Adding fund: ABSL Infrastructure Fund
+[2026-11-27 13:20:04.629] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Adding fund: ABSL Smallcap Fund
+[2026-11-27 13:20:06.196] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Adding fund: ABSL Midcap Fund
+[2026-11-27 13:20:07.793] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Adding fund: ABSL Flexi Cap Fund
+[2026-11-27 13:20:09.493] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Confirming selected funds
+[2026-11-27 13:20:10.523] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Selecting folio: 1049282443
+[2026-11-27 13:20:13.076] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Setting DIY Terms & Conditions checkbox to True
+[2026-11-27 13:20:14.742] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\15_06_multisip_diy_configured_2026-11-27.png
+[2026-11-27 13:20:14.743] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Waiting for 'Start SIP' button to become enabled
+[2026-11-27 13:20:16.366] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Entering Multi-SIP confirmation OTP
+[2026-11-27 13:20:19.775] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\19_07_multisip_payment_preview_2026-11-27.png
+[2026-11-27 13:20:19.776] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Expanding New One-Time Mandate (ROTM)
+[2026-11-27 13:20:22.422] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Selecting mandate bank: STATE BANK OF INDIA
+[2026-11-27 13:20:30.770] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Entering mandate amount: 70000
+[2026-11-27 13:20:31.678] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\21_08_multisip_payment_filled_2026-11-27.png
+[2026-11-27 13:20:31.678] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking Proceed to payment
+[2026-11-27 13:20:32.585] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Selecting BillDesk simulation status: Success
+[2026-11-27 13:20:34.996] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\24_09_billdesk_simulation_2026-11-27.png
+[2026-11-27 13:20:34.996] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Submitting BillDesk simulation
+[2026-11-27 13:20:41.084] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\26_10_multisip_success_2026-11-27.png
+[2026-11-27 13:20:41.085] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking 'Track Status'
+[2026-11-27 13:20:42.103] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\28_11_multisip_track_status_2026-11-27.png
+[2026-11-27 13:20:42.103] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131934_QEXU] Clicking 'Back to Home'
+[2026-11-27 13:20:55.294] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_131934\30_12_after_back_to_home_2026-11-27.png
+[2026-11-27 13:20:55.294] [PASS   ] [master] [debug_multisip_journey] Visual script 'debug_multisip_journey' completed.
+[2026-11-27 13:21:00.479] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_131934_PASS.zip
+[2026-11-27 13:21:00.518] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

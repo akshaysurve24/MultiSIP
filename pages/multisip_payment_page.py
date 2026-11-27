@@ -15,7 +15,7 @@ class MultiSipPaymentPage(BasePage):
     @property
     def outer_otm_accordion(self) -> Locator:
         return self.page.locator("button[data-radix-collection-item]").filter(
-            has_text=re.compile(r"^One Time Mandate", re.I)
+            has_text=re.compile(r"One Time Mandate", re.I)
         ).first
 
     @property
@@ -45,12 +45,17 @@ class MultiSipPaymentPage(BasePage):
             if self.outer_otm_accordion.get_attribute("aria-expanded") != "true":
                 self.outer_otm_accordion.click()
 
+    
         accordion = self.rotm_accordion if self.rotm_accordion.count() > 0 else self.rotm_button_fallback
         expect(accordion).to_be_visible(timeout=15000)
         if accordion.get_attribute("aria-expanded") != "true":
-            accordion.click()
+         accordion.click()
 
-    def select_bank(self, bank_name: str = "HDFC Bank Ltd") -> None:
+    def expand_new_one_time_mandate_inner(self):
+        self.page.get_by_text("New One-Time Mandate", exact=True
+        ).click()
+
+    def select_bank(self, bank_name: str = "STATE BANK OF INDIA") -> None:
         """Select the bank entry from the mandate bank dropdown."""
         self.log_step(f"Selecting mandate bank: {bank_name}")
         bank_btn = self.page.get_by_role("button", name=re.compile(re.escape(bank_name), re.I)).first

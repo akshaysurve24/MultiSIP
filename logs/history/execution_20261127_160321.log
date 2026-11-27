@@ -1,0 +1,67 @@
+[2026-11-27 16:03:21.651] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 1)
+[2026-11-27 16:03:21.747] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:03:23.485] [STEP   ] [master] [TC_POS_001] Entering PAN on Login page
+[2026-11-27 16:03:23.722] [STEP   ] [master] [TC_POS_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:03:24.033] [STEP   ] [master] [TC_POS_001] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:03:24.208] [STEP   ] [master] [TC_POS_001] Entering Login OTP
+[2026-11-27 16:03:39.395] [FAIL   ] [master] [TC_POS_001] Completed attempt 1 with status FAIL
+[2026-11-27 16:03:41.808] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 2)
+[2026-11-27 16:03:41.870] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:03:43.103] [STEP   ] [master] [TC_POS_001] Entering PAN on Login page
+[2026-11-27 16:03:43.390] [STEP   ] [master] [TC_POS_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:03:43.810] [STEP   ] [master] [TC_POS_001] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:03:44.007] [STEP   ] [master] [TC_POS_001] Entering Login OTP
+[2026-11-27 16:03:59.090] [FAIL   ] [master] [TC_POS_001] Completed attempt 2 with status FAIL
+[2026-11-27 16:03:59.507] [INFO   ] [master] [TC_POS_004] Starting test case (attempt 1)
+[2026-11-27 16:03:59.586] [STEP   ] [master] [TC_POS_004] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:04:01.008] [STEP   ] [master] [TC_POS_004] Entering PAN on Login page
+[2026-11-27 16:04:01.322] [STEP   ] [master] [TC_POS_004] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:04:01.636] [STEP   ] [master] [TC_POS_004] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:04:01.844] [STEP   ] [master] [TC_POS_004] Entering Login OTP
+[2026-11-27 16:04:16.930] [FAIL   ] [master] [TC_POS_004] Completed attempt 1 with status FAIL
+[2026-11-27 16:04:19.277] [INFO   ] [master] [TC_POS_004] Starting test case (attempt 2)
+[2026-11-27 16:04:19.360] [STEP   ] [master] [TC_POS_004] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:04:20.677] [STEP   ] [master] [TC_POS_004] Entering PAN on Login page
+[2026-11-27 16:04:20.999] [STEP   ] [master] [TC_POS_004] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:04:21.401] [STEP   ] [master] [TC_POS_004] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:04:21.592] [STEP   ] [master] [TC_POS_004] Entering Login OTP
+[2026-11-27 16:04:36.681] [FAIL   ] [master] [TC_POS_004] Completed attempt 2 with status FAIL
+[2026-11-27 16:04:37.065] [INFO   ] [master] [TC_POS_005] Starting test case (attempt 1)
+[2026-11-27 16:04:37.128] [STEP   ] [master] [TC_POS_005] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:04:38.686] [STEP   ] [master] [TC_POS_005] Entering PAN on Login page
+[2026-11-27 16:04:39.022] [STEP   ] [master] [TC_POS_005] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:04:39.297] [STEP   ] [master] [TC_POS_005] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:04:39.530] [STEP   ] [master] [TC_POS_005] Entering Login OTP
+[2026-11-27 16:04:54.637] [FAIL   ] [master] [TC_POS_005] Completed attempt 1 with status FAIL
+[2026-11-27 16:04:57.044] [INFO   ] [master] [TC_POS_005] Starting test case (attempt 2)
+[2026-11-27 16:04:57.105] [STEP   ] [master] [TC_POS_005] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:04:58.404] [STEP   ] [master] [TC_POS_005] Entering PAN on Login page
+[2026-11-27 16:04:58.679] [STEP   ] [master] [TC_POS_005] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:04:58.892] [STEP   ] [master] [TC_POS_005] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:04:59.097] [STEP   ] [master] [TC_POS_005] Entering Login OTP
+[2026-11-27 16:05:14.167] [FAIL   ] [master] [TC_POS_005] Completed attempt 2 with status FAIL
+[2026-11-27 16:05:14.459] [INFO   ] [master] [TC_POS_007] Starting test case (attempt 1)
+[2026-11-27 16:05:14.521] [STEP   ] [master] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:05:16.105] [STEP   ] [master] [TC_POS_007] Entering PAN on Login page
+[2026-11-27 16:05:16.141] [STEP   ] [master] [TC_POS_007] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:05:16.539] [STEP   ] [master] [TC_POS_007] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:05:16.989] [STEP   ] [master] [TC_POS_007] Entering Login OTP
+[2026-11-27 16:05:32.095] [FAIL   ] [master] [TC_POS_007] Completed attempt 1 with status FAIL
+[2026-11-27 16:05:34.483] [INFO   ] [master] [TC_POS_007] Starting test case (attempt 2)
+[2026-11-27 16:05:34.562] [STEP   ] [master] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:05:36.036] [STEP   ] [master] [TC_POS_007] Entering PAN on Login page
+[2026-11-27 16:05:36.073] [STEP   ] [master] [TC_POS_007] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:05:36.826] [STEP   ] [master] [TC_POS_007] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:05:37.134] [STEP   ] [master] [TC_POS_007] Entering Login OTP
+[2026-11-27 16:05:52.226] [FAIL   ] [master] [TC_POS_007] Completed attempt 2 with status FAIL
+[2026-11-27 16:05:52.622] [INFO   ] [master] [TC_POS_008] Starting test case (attempt 1)
+[2026-11-27 16:05:52.673] [STEP   ] [master] [TC_POS_008] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:05:54.071] [STEP   ] [master] [TC_POS_008] Entering PAN on Login page
+[2026-11-27 16:05:54.484] [STEP   ] [master] [TC_POS_008] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:05:54.895] [STEP   ] [master] [TC_POS_008] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:05:55.209] [STEP   ] [master] [TC_POS_008] Entering Login OTP
+[2026-11-27 16:06:02.727] [FAIL   ] [master] [TC_POS_008] Completed attempt 1 with status FAIL
+[2026-11-27 16:06:04.740] [INFO   ] [master] [TC_POS_008] Starting test case (attempt 2)
+[2026-11-27 16:06:04.886] [INFO   ] [master] [TC_POS_009] Starting test case (attempt 1)
+[2026-11-27 16:06:07.006] [INFO   ] [master] [TC_POS_009] Starting test case (attempt 2)
+[2026-11-27 16:06:07.163] [INFO   ] [master] [TC_POS_010] Starting test case (attempt 1)

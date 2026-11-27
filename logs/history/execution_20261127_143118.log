@@ -1,0 +1,39 @@
+[2026-11-27 14:31:18.900] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 14:31:19.578] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_143118_MBQL | Dynamic trace reference=DIY-143118-910
+[2026-11-27 14:31:19.578] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 14:31:21.833] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\01_01_login_page_2026-11-27.png
+[2026-11-27 14:31:21.834] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Entering PAN on Login page
+[2026-11-27 14:31:22.573] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 14:31:24.220] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 14:31:25.116] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Entering Login OTP
+[2026-11-27 14:31:30.226] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Checking for nominee regulatory popup
+[2026-11-27 14:31:38.252] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Nominee regulatory popup not displayed; continuing
+[2026-11-27 14:31:38.354] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\04_02_dashboard_page_2026-11-27.png
+[2026-11-27 14:31:38.355] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Clicking Transact button
+[2026-11-27 14:31:39.178] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Clicking Multi SIP option
+[2026-11-27 14:31:40.268] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\06_03_multisip_landing_page_2026-11-27.png
+[2026-11-27 14:31:40.269] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 14:31:41.110] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Selecting 'Do it yourself'
+[2026-11-27 14:31:46.002] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\09_04_multisip_diy_initial_2026-11-27.png
+[2026-11-27 14:31:46.002] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Clicking 'Add Funds' container
+[2026-11-27 14:31:46.906] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Selecting 'All Funds' tab
+[2026-11-27 14:31:47.790] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\11_05_explore_all_funds_2026-11-27.png
+[2026-11-27 14:31:47.790] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Adding fund: ABSL Gold Fund
+[2026-11-27 14:31:49.388] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Adding fund: ABSL Infrastructure Fund
+[2026-11-27 14:31:50.973] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Adding fund: ABSL Smallcap Fund
+[2026-11-27 14:31:52.556] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Adding fund: ABSL Midcap Fund
+[2026-11-27 14:31:54.188] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Adding fund: ABSL Flexi Cap Fund
+[2026-11-27 14:31:55.857] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Confirming selected funds
+[2026-11-27 14:31:56.917] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Selecting folio: 1049282443
+[2026-11-27 14:31:59.472] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Setting DIY Terms & Conditions checkbox to True
+[2026-11-27 14:32:01.114] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\15_06_multisip_diy_configured_2026-11-27.png
+[2026-11-27 14:32:01.115] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Waiting for 'Start SIP' button to become enabled
+[2026-11-27 14:32:02.734] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Entering Multi-SIP confirmation OTP
+[2026-11-27 14:32:06.004] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_143118\19_07_multisip_payment_preview_2026-11-27.png
+[2026-11-27 14:32:06.004] [STEP   ] [master] [MULTISIP_VISUAL_20261127_143118_MBQL] Expanding New One-Time Mandate (ROTM)
+[2026-11-27 14:32:30.713] [ERROR  ] [master] [debug_multisip_journey] TargetClosedError: Locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for get_by_text("New One-Time Mandate", exact=True)
+
+[2026-11-27 14:32:32.879] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_143118_ERROR.zip
+[2026-11-27 14:32:32.913] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

@@ -115,6 +115,8 @@ class MultiSipDiyPage(BasePage):
         self.sip_start_date_input.fill(date_value)
         return date_value
 
+    
+
     def configure_step_up(
         self,
         frequency: str = "6 months",
@@ -171,10 +173,10 @@ class MultiSipDiyPage(BasePage):
         self.capture_step_screenshot("diy_before_start_sip")
         self.start_sip_button.click()
 
-    def enter_confirmation_otp(self, otp: str) -> None:
+    def enter_confirmation_otp(self, otp: str, timeout: int = 45000) -> None:
         """Enter the 4-digit OTP confirmation modal and wait for payment preview page."""
         self.log_step("Entering Multi-SIP confirmation OTP")
-        self.enter_otp_digits(otp)
+        self.enter_otp_digits(otp, timeout=timeout)
         self.expect_url_contains("/multi-sip/payment", timeout=25000)
         self.capture_step_screenshot("diy_otp_redirected_payment")
 

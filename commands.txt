@@ -24,19 +24,17 @@ python -m scripts/debug_multisip_journey.py --env PROD --slow-mo 600
 # ------------------------------------------------------------------------------
 # 3. PARALLEL JSON-DRIVEN PYTEST SUITE (tests/DDjason_jounrey.py)
 # ------------------------------------------------------------------------------
-# Run all positive, negative, and boundary cases in parallel with retries & timeout:
-python -m pytest -n auto --reruns 2 --reruns-delay 2 --timeout 120 --env UAT
+#only positive- 1 by 1 to avoid otp session issue.
+python -m pytest -m "positive and e2e" --env UAT
+#in headed mode 1by1
+python -m pytest -m "positive and e2e" --run-headless=false --run-slowmo=500 --env UAT
 
-# Run against PROD environment:
-python -m pytest -n auto --reruns 1 --timeout 120 --env PROD
+#only Negative-
+python -m pytest -m "negative" 
 
-# Run strictly by category marker:
-python -m pytest -n auto -m positive --env UAT
-python -m pytest -n auto -m negative --env UAT
-python -m pytest -n auto -m boundary --env UAT
+#Run the entire test suite sequentially
+python -m pytest --env UAT
 
-# Run a single test case by TC_ID in headed slow-motion mode for debugging:
-python -m pytest tests/DDjason_jounrey.py -k "TC_POS_001" --run-headless=false --run-slowmo=500 --env UAT
 
 # ------------------------------------------------------------------------------
 # 4. TRACE VIEWER & ALLURE REPORTS

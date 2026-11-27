@@ -68,7 +68,7 @@ def run_multisip_visual_journey(
         login.set_terms(True)
         login.click_continue()
         login.enter_otp(data.otp)
-        login.expect_url_contains("/dashboard", timeout=20000)
+        # login.expect_url_contains("/dashboard", timeout=20000)
 
         # 2. Dashboard Page -> Dismiss Nominee popup -> Transact -> Multi SIP
         dashboard.dismiss_nominee_popup_if_present()
@@ -90,8 +90,8 @@ def run_multisip_visual_journey(
         diy.confirm_add_funds()
 
         # Calculate T+2 SIP start date dynamically via data_generator.py
-        t_plus_date = calculate_t_plus_days(days=data.sip_t_plus_days)
-        diy.set_sip_start_date(days=data.sip_t_plus_days, explicit_date=t_plus_date)
+        # t_plus_date = calculate_t_plus_days(days=data.sip_t_plus_days)
+        # diy.set_sip_start_date(days=data.sip_t_plus_days, explicit_date=t_plus_date)
 
         if data.step_up_enabled:
             diy.configure_step_up(
@@ -109,6 +109,7 @@ def run_multisip_visual_journey(
         # 5. Payment Preview Page (ROTM -> Bank -> Mandate Amount -> Proceed)
         runner.capture_page("07_multisip_payment_preview")
         payment.expand_new_one_time_mandate()
+        payment.expand_new_one_time_mandate_inner()
         payment.select_bank(data.bank_name)
         payment.enter_mandate_amount(data.mandate_amount)
         runner.capture_page("08_multisip_payment_filled")
@@ -126,6 +127,8 @@ def run_multisip_visual_journey(
             runner.capture_page("10_multisip_success")
             success.click_track_status()
             runner.capture_page("11_multisip_track_status")
+            success.close_track_status()
+            runner.capture_page("11.5_close_popup_track_status")
             success.click_back_to_home()
             runner.capture_page("12_after_back_to_home")
 

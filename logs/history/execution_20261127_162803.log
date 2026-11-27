@@ -1,0 +1,7 @@
+[2026-11-27 16:28:03.884] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 1)
+[2026-11-27 16:28:04.052] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:28:05.473] [STEP   ] [master] [TC_POS_001] Entering PAN on Login page
+[2026-11-27 16:28:05.872] [STEP   ] [master] [TC_POS_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:28:06.231] [STEP   ] [master] [TC_POS_001] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:28:06.562] [STEP   ] [master] [TC_POS_001] Entering Login OTP
+[2026-11-27 16:28:40.832] [FAIL   ] [master] [TC_POS_001] Completed attempt 1 with status FAIL

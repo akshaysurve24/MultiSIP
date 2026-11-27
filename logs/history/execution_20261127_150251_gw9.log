@@ -1,0 +1,30 @@
+[2026-11-27 15:02:51.212] [INFO   ] [gw9] [TC_NEG_012] Starting test case (attempt 1)
+[2026-11-27 15:02:52.182] [STEP   ] [gw9] [TC_NEG_012] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:41.631] [FAIL   ] [gw9] [TC_NEG_012] Completed attempt 1 with status FAIL
+[2026-11-27 15:03:48.608] [INFO   ] [gw9] [TC_NEG_012] Starting test case (attempt 2)
+[2026-11-27 15:03:54.166] [STEP   ] [gw9] [TC_NEG_012] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:04:09.719] [STEP   ] [gw9] [TC_NEG_012] Entering PAN on Login page
+[2026-11-27 15:04:10.403] [STEP   ] [gw9] [TC_NEG_012] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:04:15.459] [STEP   ] [gw9] [TC_NEG_012] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:04:18.094] [STEP   ] [gw9] [TC_NEG_012] Entering Login OTP
+[2026-11-27 15:04:46.355] [FAIL   ] [gw9] [TC_NEG_012] Completed attempt 2 with status FAIL
+[2026-11-27 15:04:55.658] [INFO   ] [gw9] [TC_NEG_012] Starting test case (attempt 3)
+[2026-11-27 15:04:57.353] [STEP   ] [gw9] [TC_NEG_012] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:05:29.028] [FAIL   ] [gw9] [TC_NEG_012] Completed attempt 3 with status FAIL
+[2026-11-27 15:05:32.435] [INFO   ] [gw9] [TC_NEG_013] Starting test case (attempt 1)
+[2026-11-27 15:05:33.111] [STEP   ] [gw9] [TC_NEG_013] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:05:46.081] [STEP   ] [gw9] [TC_NEG_013] Entering PAN on Login page
+[2026-11-27 15:05:48.752] [STEP   ] [gw9] [TC_NEG_013] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:05:53.877] [STEP   ] [gw9] [TC_NEG_013] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:05:55.584] [STEP   ] [gw9] [TC_NEG_013] Entering Login OTP
+[2026-11-27 15:06:20.969] [FAIL   ] [gw9] [TC_NEG_013] Completed attempt 1 with status FAIL
+[2026-11-27 15:06:43.154] [INFO   ] [gw9] [TC_NEG_013] Starting test case (attempt 2)
+[2026-11-27 15:06:44.115] [STEP   ] [gw9] [TC_NEG_013] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:06:52.175] [STEP   ] [gw9] [TC_NEG_013] Entering PAN on Login page
+[2026-11-27 15:06:52.919] [STEP   ] [gw9] [TC_NEG_013] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:06:54.121] [STEP   ] [gw9] [TC_NEG_013] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:06:55.204] [STEP   ] [gw9] [TC_NEG_013] Entering Login OTP
+[2026-11-27 15:07:18.220] [FAIL   ] [gw9] [TC_NEG_013] Completed attempt 2 with status FAIL
+[2026-11-27 15:07:25.833] [INFO   ] [gw9] [TC_NEG_013] Starting test case (attempt 3)
+[2026-11-27 15:07:26.161] [STEP   ] [gw9] [TC_NEG_013] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:07:49.779] [FAIL   ] [gw9] [TC_NEG_013] Completed attempt 3 with status FAIL

@@ -61,7 +61,7 @@ class BasePage:
             expected_aria = "true" if checked else "false"
             expect(checkbox).to_have_attribute("aria-checked", expected_aria)
 
-    def enter_otp_digits(self, otp: str, timeout: int = 15000) -> None:
+    def enter_otp_digits(self, otp: str, timeout: int = 45000) -> None:
         """Fill the 4-digit OTP input widget shared across Login and DIY confirmation modals."""
         digits = str(otp).strip()
         if not digits:

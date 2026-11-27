@@ -1,0 +1,118 @@
+[2026-11-27 14:15:00.445] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 14:15:01.233] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_141500_7V1J | Dynamic trace reference=DIY-141500-128
+[2026-11-27 14:15:01.233] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 14:15:09.739] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\01_01_login_page_2026-11-27.png
+[2026-11-27 14:15:09.740] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Entering PAN on Login page
+[2026-11-27 14:15:10.482] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 14:15:12.149] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 14:15:13.116] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Entering Login OTP
+[2026-11-27 14:15:18.848] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Checking for nominee regulatory popup
+[2026-11-27 14:15:26.886] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Nominee regulatory popup not displayed; continuing
+[2026-11-27 14:15:26.975] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\04_02_dashboard_page_2026-11-27.png
+[2026-11-27 14:15:26.976] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking Transact button
+[2026-11-27 14:15:27.985] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking Multi SIP option
+[2026-11-27 14:15:29.155] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\06_03_multisip_landing_page_2026-11-27.png
+[2026-11-27 14:15:29.155] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 14:15:30.043] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Selecting 'Do it yourself'
+[2026-11-27 14:15:31.504] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\09_04_multisip_diy_initial_2026-11-27.png
+[2026-11-27 14:15:31.505] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking 'Add Funds' container
+[2026-11-27 14:15:32.424] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Selecting 'All Funds' tab
+[2026-11-27 14:15:33.319] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\11_05_explore_all_funds_2026-11-27.png
+[2026-11-27 14:15:33.319] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Adding fund: ABSL Gold Fund
+[2026-11-27 14:15:34.906] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Adding fund: ABSL Infrastructure Fund
+[2026-11-27 14:15:36.489] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Adding fund: ABSL Smallcap Fund
+[2026-11-27 14:15:38.056] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Adding fund: ABSL Midcap Fund
+[2026-11-27 14:15:39.632] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Adding fund: ABSL Flexi Cap Fund
+[2026-11-27 14:15:41.319] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Confirming selected funds
+[2026-11-27 14:15:42.420] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Selecting folio: 1049282443
+[2026-11-27 14:15:44.983] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Setting DIY Terms & Conditions checkbox to True
+[2026-11-27 14:15:46.721] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\15_06_multisip_diy_configured_2026-11-27.png
+[2026-11-27 14:15:46.721] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Waiting for 'Start SIP' button to become enabled
+[2026-11-27 14:15:48.334] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Entering Multi-SIP confirmation OTP
+[2026-11-27 14:15:51.922] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\19_07_multisip_payment_preview_2026-11-27.png
+[2026-11-27 14:15:51.922] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Expanding New One-Time Mandate (ROTM)
+[2026-11-27 14:15:56.345] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Selecting mandate bank: STATE BANK OF INDIA
+[2026-11-27 14:15:57.116] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Entering mandate amount: 70000
+[2026-11-27 14:15:58.022] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\21_08_multisip_payment_filled_2026-11-27.png
+[2026-11-27 14:15:58.023] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking Proceed to payment
+[2026-11-27 14:15:58.899] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Selecting BillDesk simulation status: Success
+[2026-11-27 14:16:03.030] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\24_09_billdesk_simulation_2026-11-27.png
+[2026-11-27 14:16:03.031] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Submitting BillDesk simulation
+[2026-11-27 14:16:10.688] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\26_10_multisip_success_2026-11-27.png
+[2026-11-27 14:16:10.689] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking 'Track Status'
+[2026-11-27 14:16:11.881] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141500\28_11_multisip_track_status_2026-11-27.png
+[2026-11-27 14:16:11.882] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141500_7V1J] Clicking 'Back to Home'
+[2026-11-27 14:16:27.122] [FAIL   ] [master] [debug_multisip_journey] AssertionError: Locator expected to be enabled
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_enabled" with timeout 15000ms
+  - waiting for get_by_role("button", name="Back to Home").first
+
+Aria snapshot:
+- main:
+  - status:
+    - paragraph: SIP installments from 2 Dec 2026 until 2 Oct 2056
+  - paragraph: Consider also investing in,
+  - paragraph: ABSL Multi Asset Allocation Fund
+  - text: HYBRID - Multi Asset Allocation 13.32% 3Y Annualised returns
+  - button "Invest"
+  - paragraph: ABSL Flexi Cap Fund
+  - text: EQUITY - Flexicap 12.61% 3Y Annualised returns
+  - button "Invest"
+  - paragraph: ABSL Balanced Advantage Fund
+  - text: HYBRID - Balanced Advantage 9.53% 3Y Annualised returns
+  - button "Invest"
+  - paragraph: ABSL Large Cap Fund
+  - text: EQUITY - Largecap 7.20% 3Y Annualised returns
+  - button "Invest"
+  - button "View all funds"
+  - img "Promotion 1"
+  - img "Promotion 2"
+  - img "Promotion 3"
+  - button "Go to slide 1"
+  - button "Go to slide 2"
+  - button "Go to slide 3"
+- dialog:
+  - dialog "Transaction Details":
+    - heading "Transaction Details" [level=2]
+    - button "Close dialog":
+      - img
+    - img
+    - text: Success • Multi SIP
+    - paragraph: ABSL Gold Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Infrastructure Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Smallcap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Midcap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Flexi Cap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - text: ₹25,000 2nd of every month
+    - paragraph: Order Status
+    - list "Order status steps":
+      - listitem:
+        - paragraph: Payment received
+        - paragraph: 27 Nov 2026, 02:16 PM
+      - listitem:
+        - paragraph: Order to be approved by CAMS
+      - listitem:
+        - paragraph: Units to be allotted
+    - paragraph: Transaction ID
+    - paragraph: SIP000004658
+    - paragraph: Folio No.
+    - paragraph: "1049282443"
+    - paragraph: Payment Mode
+    - paragraph: One Time Mandate
+    - paragraph: Payment Mode
+    - text: STATE BANK OF INDIA
+    - button "Toggle account number visibility": 20XXXXX8196
+[2026-11-27 14:16:32.068] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_141500_FAIL.zip
+[2026-11-27 14:16:32.135] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

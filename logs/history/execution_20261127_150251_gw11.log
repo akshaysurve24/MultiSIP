@@ -1,0 +1,22 @@
+[2026-11-27 15:02:51.211] [INFO   ] [gw11] [TC_NEG_016] Starting test case (attempt 1)
+[2026-11-27 15:02:52.152] [STEP   ] [gw11] [TC_NEG_016] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:18.242] [FAIL   ] [gw11] [TC_NEG_016] Completed attempt 1 with status FAIL
+[2026-11-27 15:03:44.420] [INFO   ] [gw11] [TC_NEG_016] Starting test case (attempt 2)
+[2026-11-27 15:03:45.061] [STEP   ] [gw11] [TC_NEG_016] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:59.399] [STEP   ] [gw11] [TC_NEG_016] Entering PAN on Login page
+[2026-11-27 15:04:02.499] [STEP   ] [gw11] [TC_NEG_016] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:04:03.959] [STEP   ] [gw11] [TC_NEG_016] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:04:06.553] [STEP   ] [gw11] [TC_NEG_016] Entering Login OTP
+[2026-11-27 15:04:36.141] [FAIL   ] [gw11] [TC_NEG_016] Completed attempt 2 with status FAIL
+[2026-11-27 15:04:52.468] [INFO   ] [gw11] [TC_NEG_016] Starting test case (attempt 3)
+[2026-11-27 15:04:54.069] [STEP   ] [gw11] [TC_NEG_016] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:04:59.344] [STEP   ] [gw11] [TC_NEG_016] Entering PAN on Login page
+[2026-11-27 15:05:00.446] [STEP   ] [gw11] [TC_NEG_016] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:05:07.995] [STEP   ] [gw11] [TC_NEG_016] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:05:10.215] [STEP   ] [gw11] [TC_NEG_016] Entering Login OTP
+[2026-11-27 15:05:38.947] [FAIL   ] [gw11] [TC_NEG_016] Completed attempt 3 with status FAIL
+[2026-11-27 15:06:02.240] [INFO   ] [gw11] [TC_BND_001] Starting test case (attempt 1)
+[2026-11-27 15:06:02.652] [STEP   ] [gw11] [TC_BND_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:06:07.405] [STEP   ] [gw11] [TC_BND_001] Entering PAN on Login page
+[2026-11-27 15:06:08.994] [STEP   ] [gw11] [TC_BND_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:06:10.483] [PASS   ] [gw11] [TC_BND_001] Completed attempt 1 with status PASS

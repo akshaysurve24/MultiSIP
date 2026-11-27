@@ -1,0 +1,114 @@
+[2026-11-27 14:29:46.016] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 14:29:46.763] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_142946_U9X9 | Dynamic trace reference=DIY-142946-267
+[2026-11-27 14:29:46.763] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 14:29:49.010] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\01_01_login_page_2026-11-27.png
+[2026-11-27 14:29:49.011] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Entering PAN on Login page
+[2026-11-27 14:29:49.764] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 14:29:51.376] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 14:29:52.300] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Entering Login OTP
+[2026-11-27 14:29:56.848] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Checking for nominee regulatory popup
+[2026-11-27 14:30:04.883] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Nominee regulatory popup not displayed; continuing
+[2026-11-27 14:30:04.984] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\04_02_dashboard_page_2026-11-27.png
+[2026-11-27 14:30:04.985] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Clicking Transact button
+[2026-11-27 14:30:05.807] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Clicking Multi SIP option
+[2026-11-27 14:30:06.883] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\06_03_multisip_landing_page_2026-11-27.png
+[2026-11-27 14:30:06.884] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 14:30:07.766] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Selecting 'Do it yourself'
+[2026-11-27 14:30:13.222] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\09_04_multisip_diy_initial_2026-11-27.png
+[2026-11-27 14:30:13.222] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Clicking 'Add Funds' container
+[2026-11-27 14:30:14.077] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Selecting 'All Funds' tab
+[2026-11-27 14:30:14.951] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\11_05_explore_all_funds_2026-11-27.png
+[2026-11-27 14:30:14.951] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Adding fund: ABSL Gold Fund
+[2026-11-27 14:30:16.520] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Adding fund: ABSL Infrastructure Fund
+[2026-11-27 14:30:18.102] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Adding fund: ABSL Smallcap Fund
+[2026-11-27 14:30:19.677] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Adding fund: ABSL Midcap Fund
+[2026-11-27 14:30:21.258] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Adding fund: ABSL Flexi Cap Fund
+[2026-11-27 14:30:22.916] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Confirming selected funds
+[2026-11-27 14:30:23.996] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Selecting folio: 1049282443
+[2026-11-27 14:30:26.534] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Setting DIY Terms & Conditions checkbox to True
+[2026-11-27 14:30:28.223] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\15_06_multisip_diy_configured_2026-11-27.png
+[2026-11-27 14:30:28.224] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Waiting for 'Start SIP' button to become enabled
+[2026-11-27 14:30:29.851] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Entering Multi-SIP confirmation OTP
+[2026-11-27 14:30:33.253] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_142946\19_07_multisip_payment_preview_2026-11-27.png
+[2026-11-27 14:30:33.253] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Expanding New One-Time Mandate (ROTM)
+[2026-11-27 14:30:33.271] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Selecting mandate bank: STATE BANK OF INDIA
+[2026-11-27 14:30:36.974] [STEP   ] [master] [MULTISIP_VISUAL_20261127_142946_U9X9] Entering mandate amount: 70000
+[2026-11-27 14:30:47.058] [FAIL   ] [master] [debug_multisip_journey] AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 10000ms
+  - waiting for locator("input[inputmode='numeric']").last
+
+Aria snapshot:
+- banner:
+  - navigation:
+    - link "Aditya Birla Capital":
+      - /url: /mf-investor/
+      - img
+    - button "Profile menu":
+      - img
+      - img
+- main:
+  - button "Go back":
+    - img
+  - heading "Select Payment Method" [level=1]
+  - heading "UPI Autopay" [level=3]:
+    - button "UPI Autopay" [expanded]:
+      - text: UPI Autopay
+      - img
+  - region "UPI Autopay":
+    - heading "New UPI autopay Fast and seamless SIP payment" [level=3]:
+      - button "New UPI autopay Fast and seamless SIP payment" [expanded]:
+        - button "New UPI autopay Fast and seamless SIP payment"
+        - img
+    - region "New UPI autopay Fast and seamless SIP payment":
+      - text: Select Bank Account
+      - button "STATE BANK OF INDIA STATE BANK OF INDIA 20XXXXX8196":
+        - img "STATE BANK OF INDIA"
+        - text: STATE BANK OF INDIA 20XXXXX8196
+        - img
+      - paragraph: "Note:"
+      - paragraph: "Day of Debit: SIP Debit Date - T Day (in case of holiday, amount will be debited on next business day); Day of Unit Allotment: T Day (NAV will be applicable as per the realization of funds)"
+  - heading "One Time Mandate" [level=3]:
+    - button "One Time Mandate":
+      - text: One Time Mandate
+      - img
+  - paragraph:
+    - link "Click here":
+      - /url: https://mutualfund.adityabirlacapital.com/-/media/BSL/Files/Documents/Payment-Modes-Efficiency-new
+    - text: to know the unit allotment details for all payment modes.
+  - complementary:
+    - text: Multi-SIP
+    - button "Edit SIP details": Edit
+    - text: ₹25,000 2nd of every month
+    - paragraph: ABSL Gold Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Infrastructure Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Smallcap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Midcap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - paragraph: ABSL Flexi Cap Fund
+    - paragraph: Direct Plan - Growth
+    - paragraph: ₹5,000
+    - text: Folio 1049282443
+    - status:
+      - paragraph: SIP will be on 2 of every month, starting on 2 Dec 2026.
+    - button "Proceed to payment": Proceed
+- region "Notifications (F8)":
+  - list
+- dialog:
+  - paragraph: Select Bank
+  - button "Add new bank"
+  - button "STATE BANK OF INDIA STATE BANK OF INDIA 20XXXXX8196":
+    - img "STATE BANK OF INDIA"
+    - text: STATE BANK OF INDIA 20XXXXX8196
+    - img
+[2026-11-27 14:30:51.094] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_142946_FAIL.zip
+[2026-11-27 14:30:51.131] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

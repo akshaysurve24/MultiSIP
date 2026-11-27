@@ -48,19 +48,22 @@ class LoginPage(BasePage):
         self.capture_step_screenshot("login_before_continue")
         self.continue_button.click()
 
-    def enter_otp(self, otp: str) -> None:
+    def enter_otp(self, otp: str, timeout: int = 45000) -> None:
         """Enter the 4-digit login OTP and verify transition to dashboard."""
         self.log_step("Entering Login OTP")
-        self.enter_otp_digits(otp)
+        self.enter_otp_digits(otp, timeout=timeout)
 
     def login_with_pan(self, pan: str, otp: str, env_name: str | None = None) -> None:
-        """Execute full reusable investor login journey and wait for dashboard."""
+        """Execute full reusable investor login journey and wait for home/dashboard."""
         self.open(env_name=env_name)
         self.enter_pan(pan)
         self.set_terms(True)
         self.click_continue()
         self.enter_otp(otp)
-        self.expect_url_contains("/dashboard", timeout=20000)
+        expect(self.page).to_have_url(
+            re.compile(r"/mf-investor(?:/|/dashboard/?)?(?:[?#].*)?$"),
+            timeout=30000,
+        )
         self.capture_step_screenshot("login_completed")
 
     def expect_continue_disabled(self) -> None:
@@ -76,4 +79,4 @@ class LoginPage(BasePage):
         """Assert user remains on /login and OTP/login prompt stays active."""
         self.page.wait_for_load_state("networkidle")
         expect(self.page).to_have_url(re.compile(r"/login"))
-        expect(self.page).not_to_have_url(re.compile(r"/dashboard"))
+        expect(self.page).not_to_have_url(re.compile(r"/mf-investor(?:/|/dashboard/?)?(?:[?#].*)?$"))

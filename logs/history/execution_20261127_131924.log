@@ -1,0 +1,9 @@
+[2026-11-27 13:19:24.691] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 13:19:25.418] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_131924_MR2B | Dynamic trace reference=DIY-131924-524
+[2026-11-27 13:19:25.418] [STEP   ] [master] [MULTISIP_VISUAL_20261127_131924_MR2B] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 13:19:29.448] [ERROR  ] [master] [debug_multisip_journey] Error: Page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "https://investoruat.abslmfbeta.com/mf-investor/login", waiting until "domcontentloaded"
+
+[2026-11-27 13:19:29.762] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_131924_ERROR.zip
+[2026-11-27 13:19:29.776] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

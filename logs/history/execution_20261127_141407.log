@@ -1,0 +1,82 @@
+[2026-11-27 14:14:07.155] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 14:14:07.914] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_141407_NFK2 | Dynamic trace reference=DIY-141407-641
+[2026-11-27 14:14:07.915] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 14:14:11.074] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141407\01_01_login_page_2026-11-27.png
+[2026-11-27 14:14:11.074] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Entering PAN on Login page
+[2026-11-27 14:14:11.850] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 14:14:13.690] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 14:14:14.730] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Entering Login OTP
+[2026-11-27 14:14:26.277] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Checking for nominee regulatory popup
+[2026-11-27 14:14:34.326] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Nominee regulatory popup not displayed; continuing
+[2026-11-27 14:14:34.550] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141407\04_02_dashboard_page_2026-11-27.png
+[2026-11-27 14:14:34.551] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Clicking Transact button
+[2026-11-27 14:14:35.522] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Clicking Multi SIP option
+[2026-11-27 14:14:36.765] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_141407\06_03_multisip_landing_page_2026-11-27.png
+[2026-11-27 14:14:36.766] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 14:14:37.912] [STEP   ] [master] [MULTISIP_VISUAL_20261127_141407_NFK2] Selecting 'Do it yourself'
+[2026-11-27 14:14:53.045] [FAIL   ] [master] [debug_multisip_journey] AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 15000ms
+  - waiting for get_by_role("heading", name="Do it yourself").first
+
+Aria snapshot:
+- banner:
+  - button "Toggle Menu":
+    - img
+  - link "ABSL Logo":
+    - /url: /mf-investor/
+    - img "ABSL Logo"
+  - img
+  - textbox "Search":
+    - /placeholder: Search for a fund
+  - button "Transact":
+    - text: Transact
+    - img
+  - img
+  - img
+  - button:
+    - img
+    - img
+- complementary:
+  - button "Home" [disabled]
+  - button "Explore Funds" [disabled]
+  - button "Active Savings New" [disabled]
+  - button "Portfolio" [disabled]
+  - button "Systematic Plans" [disabled]
+  - button "Transactions" [disabled]
+  - button "Statements" [disabled]
+  - button "Mandate" [disabled]
+  - button "Services" [disabled]
+  - status
+- main
+- contentinfo:
+  - paragraph: Disclaimer
+  - paragraph: Aditya Birla Sun Life AMC Limited is the investment manager of Aditya Birla Sun Life Mutual Fund. The Sponsors of Aditya Birla Sun Life Mutual Fund are Aditya Birla Capital Limited, a part of the Aditya Birla Group, which is a premier conglomerate of businesses in India and Sun Life (India) AMC Investments Inc.
+  - link:
+    - /url: https://www.adityabirlacapital.com/?lob=true
+    - img
+  - link "Facebook":
+    - /url: https://www.facebook.com/AdityaBirlaCapital/
+    - img
+  - link "Instagram":
+    - /url: https://www.instagram.com/adityabirlacapital/
+    - img
+  - link "LinkedIn":
+    - /url: https://www.linkedin.com/company/aditya-birla-capital/
+    - img
+  - link "Twitter":
+    - /url: https://twitter.com/abcapital
+    - img
+  - heading "Useful Links" [level=4]
+  - link "Terms & Conditions":
+    - /url: https://mutualfund.adityabirlacapital.com/terms-and-conditions
+  - link "Privacy Policy":
+    - /url: /mf-investor/legal/privacy-policy
+  - paragraph: Get Started with Our App
+  - img "Layout.postLogInFooter.qrCodeAlt"
+- region "Notifications (F8)":
+  - list
+[2026-11-27 14:14:55.867] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_141407_FAIL.zip
+[2026-11-27 14:14:55.908] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

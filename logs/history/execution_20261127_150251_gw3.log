@@ -1,0 +1,22 @@
+[2026-11-27 15:02:51.216] [INFO   ] [gw3] [TC_POS_007] Starting test case (attempt 1)
+[2026-11-27 15:02:52.149] [STEP   ] [gw3] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:22.210] [FAIL   ] [gw3] [TC_POS_007] Completed attempt 1 with status FAIL
+[2026-11-27 15:03:47.279] [INFO   ] [gw3] [TC_POS_007] Starting test case (attempt 2)
+[2026-11-27 15:03:50.688] [STEP   ] [gw3] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:04:01.860] [STEP   ] [gw3] [TC_POS_007] Entering PAN on Login page
+[2026-11-27 15:04:09.153] [STEP   ] [gw3] [TC_POS_007] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:04:11.604] [STEP   ] [gw3] [TC_POS_007] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:04:13.174] [STEP   ] [gw3] [TC_POS_007] Entering Login OTP
+[2026-11-27 15:04:45.074] [FAIL   ] [gw3] [TC_POS_007] Completed attempt 2 with status FAIL
+[2026-11-27 15:04:55.567] [INFO   ] [gw3] [TC_POS_007] Starting test case (attempt 3)
+[2026-11-27 15:04:56.809] [STEP   ] [gw3] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:05:06.448] [STEP   ] [gw3] [TC_POS_007] Entering PAN on Login page
+[2026-11-27 15:05:10.309] [STEP   ] [gw3] [TC_POS_007] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:05:14.080] [STEP   ] [gw3] [TC_POS_007] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:05:17.276] [STEP   ] [gw3] [TC_POS_007] Entering Login OTP
+[2026-11-27 15:05:44.535] [FAIL   ] [gw3] [TC_POS_007] Completed attempt 3 with status FAIL
+[2026-11-27 15:06:09.493] [INFO   ] [gw3] [TC_NEG_001] Starting test case (attempt 1)
+[2026-11-27 15:06:09.923] [STEP   ] [gw3] [TC_NEG_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:06:19.544] [STEP   ] [gw3] [TC_NEG_001] Entering PAN on Login page
+[2026-11-27 15:06:21.384] [STEP   ] [gw3] [TC_NEG_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:06:24.332] [PASS   ] [gw3] [TC_NEG_001] Completed attempt 1 with status PASS

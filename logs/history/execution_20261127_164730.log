@@ -1,0 +1,14 @@
+[2026-11-27 16:47:30.044] [INFO   ] [master] [debug_multisip_journey] Starting visual script 'debug_multisip_journey' | ENV=UAT | HEADLESS=False | SLOW_MO=700ms
+[2026-11-27 16:47:31.023] [INFO   ] [master] [debug_multisip_journey] Visual run ID=MULTISIP_VISUAL_20261127_164730_HHO7 | Dynamic trace reference=DIY-164730-664
+[2026-11-27 16:47:31.024] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 16:47:33.474] [INFO   ] [master] [debug_multisip_journey] Page screenshot saved: D:\MultiSIP\screenshots_videos\scripts\2026-11-27\debug_multisip_journey_164730\01_01_login_page_2026-11-27.png
+[2026-11-27 16:47:33.475] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Entering PAN on Login page
+[2026-11-27 16:47:34.258] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 16:47:36.018] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 16:47:37.052] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Entering Login OTP
+[2026-11-27 16:47:42.426] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Checking for nominee regulatory popup
+[2026-11-27 16:47:50.260] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Nominee regulatory popup not displayed; continuing
+[2026-11-27 16:47:50.262] [STEP   ] [master] [MULTISIP_VISUAL_20261127_164730_HHO7] Clicking Transact button
+[2026-11-27 16:47:50.268] [ERROR  ] [master] [debug_multisip_journey] TargetClosedError: LocatorAssertions.to_be_enabled: Target page, context or browser has been closed
+[2026-11-27 16:47:51.843] [INFO   ] [master] [debug_multisip_journey] Trace archive saved: D:\MultiSIP\traces\scripts\2026-11-27\debug_multisip_journey_2026-11-27_164730_ERROR.zip
+[2026-11-27 16:47:51.861] [INFO   ] [master] [debug_multisip_journey] Allure report generated (builtin-html-fallback): D:\MultiSIP\reports\allure-report\index.html

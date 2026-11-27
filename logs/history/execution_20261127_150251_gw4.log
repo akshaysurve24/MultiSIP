@@ -1,0 +1,21 @@
+[2026-11-27 15:02:51.212] [INFO   ] [gw4] [TC_NEG_002] Starting test case (attempt 1)
+[2026-11-27 15:02:52.179] [STEP   ] [gw4] [TC_NEG_002] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:03:41.842] [FAIL   ] [gw4] [TC_NEG_002] Completed attempt 1 with status FAIL
+[2026-11-27 15:03:50.408] [INFO   ] [gw4] [TC_NEG_002] Starting test case (attempt 2)
+[2026-11-27 15:03:56.475] [STEP   ] [gw4] [TC_NEG_002] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:04:09.004] [STEP   ] [gw4] [TC_NEG_002] Entering PAN on Login page
+[2026-11-27 15:04:14.942] [STEP   ] [gw4] [TC_NEG_002] Setting Login Terms & Conditions checkbox to False
+[2026-11-27 15:04:18.170] [PASS   ] [gw4] [TC_NEG_002] Completed attempt 2 with status PASS
+[2026-11-27 15:04:29.285] [INFO   ] [gw4] [TC_NEG_003] Starting test case (attempt 1)
+[2026-11-27 15:04:30.205] [STEP   ] [gw4] [TC_NEG_003] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:04:54.905] [FAIL   ] [gw4] [TC_NEG_003] Completed attempt 1 with status FAIL
+[2026-11-27 15:04:57.749] [INFO   ] [gw4] [TC_NEG_003] Starting test case (attempt 2)
+[2026-11-27 15:04:59.311] [STEP   ] [gw4] [TC_NEG_003] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:05:14.209] [STEP   ] [gw4] [TC_NEG_003] Entering PAN on Login page
+[2026-11-27 15:05:15.994] [STEP   ] [gw4] [TC_NEG_003] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 15:05:17.951] [STEP   ] [gw4] [TC_NEG_003] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 15:05:20.815] [STEP   ] [gw4] [TC_NEG_003] Entering Login OTP
+[2026-11-27 15:06:04.227] [TIMEOUT] [gw4] [TC_NEG_003] Completed attempt 2 with status TIMEOUT
+[2026-11-27 15:06:34.582] [INFO   ] [gw4] [TC_NEG_003] Starting test case (attempt 3)
+[2026-11-27 15:06:36.814] [STEP   ] [gw4] [TC_NEG_003] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 15:07:00.594] [TIMEOUT] [gw4] [TC_NEG_003] Completed attempt 3 with status TIMEOUT
