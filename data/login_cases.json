@@ -1,0 +1,484 @@
+[
+  {
+    "tc_id": "TC_LOGIN_POS_001",
+    "category": "positive",
+    "markers": [
+      "login",
+      "smoke"
+    ],
+    "test_name": "Valid 10-character PAN with Login Terms accepted enables and submits Continue with PAN",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "accept_login_terms": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_length": 10,
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_POS_002",
+    "category": "positive",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Lowercase valid PAN normalizes to uppercase, enables Continue with PAN, and opens OTP prompt",
+    "inputs": {
+      "pan": "csops7181q",
+      "accept_login_terms": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_length": 10,
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_POS_003",
+    "category": "positive",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Valid PAN with surrounding spaces trims cleanly, enables Continue with PAN, and opens OTP prompt",
+    "inputs": {
+      "pan": "  CSOPS7181Q  ",
+      "accept_login_terms": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_length": 10,
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_POS_004",
+    "category": "positive",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Accepting Login Terms before entering valid PAN enables Continue with PAN and opens OTP prompt",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "accept_login_terms": true,
+      "entry_order": "terms_first",
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_POS_005",
+    "category": "positive",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Toggling Login Terms off and back on re-enables Continue with PAN and opens OTP prompt",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "accept_login_terms": true,
+      "toggle_terms_recheck": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_001",
+    "category": "negative",
+    "markers": [
+      "login",
+      "smoke"
+    ],
+    "test_name": "Empty PAN with Login Terms accepted keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_length": 0,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_002",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Whitespace-only PAN with Login Terms accepted keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "          ",
+      "normalize_pan": false,
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_003",
+    "category": "negative",
+    "markers": [
+      "login",
+      "smoke"
+    ],
+    "test_name": "Valid PAN without accepting Login Terms keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "accept_login_terms": false,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_value": "CSOPS7181Q",
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_004",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Empty PAN with Login Terms unchecked keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "",
+      "accept_login_terms": false,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_length": 0,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_005",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Reversed PAN pattern (digits first, letters last) keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "12345ABCDE",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_006",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "All-numeric 10-digit PAN keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "1234567890",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_007",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "All-alphabetic 10-letter PAN keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "ABCDEFGHIJ",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_008",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Digit in first 5 alphabetic PAN positions keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "1SOPS7181Q",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_009",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Letter in middle 4 numeric PAN positions keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS71A1Q",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_010",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Digit in final alphabetic PAN position keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS71810",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_011",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "PAN containing special character keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOP@7181Q",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_012",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "PAN containing internal space keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS 718Q",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_NEG_013",
+    "category": "negative",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Incomplete 5-character PAN keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_length": 5,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_001",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Minimum 1-character PAN boundary keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "C",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_length": 1,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_002",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Just-below-valid 9-character PAN boundary keeps Continue with PAN disabled",
+    "inputs": {
+      "pan": "CSOPS7181",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "exact_pan_length": 9,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_003",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Exact 10-character valid PAN boundary enables Continue with PAN and opens OTP prompt",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "accept_login_terms": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_length": 10,
+      "exact_pan_value": "CSOPS7181Q",
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_004",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Just-above-max 11-character PAN boundary enforces 10-character maxlength",
+    "inputs": {
+      "pan": "CSOPS7181QX",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "max_pan_length": 10,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_005",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Overflow 15-character PAN boundary enforces 10-character maxlength",
+    "inputs": {
+      "pan": "CSOPS7181QEXTRA",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "max_pan_length": 10,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_006",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Overflow 11-character invalid PAN truncates to max 10 characters and keeps Continue disabled",
+    "inputs": {
+      "pan": "12345ABCDEF",
+      "accept_login_terms": true,
+      "click_continue": false
+    },
+    "expected": {
+      "max_pan_length": 10,
+      "continue_disabled": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_LOGIN_BND_007",
+    "category": "boundary",
+    "markers": [
+      "login"
+    ],
+    "test_name": "Over-length whitespace-padded PAN trims to exact 10 characters, enables Continue, and opens OTP prompt",
+    "inputs": {
+      "pan": "     CSOPS7181Q     ",
+      "accept_login_terms": true,
+      "click_continue": true
+    },
+    "expected": {
+      "exact_pan_length": 10,
+      "exact_pan_value": "CSOPS7181Q",
+      "continue_enabled": true,
+      "otp_prompt_visible": true,
+      "url_contains": "/login"
+    },
+    "enabled": true
+  }
+]

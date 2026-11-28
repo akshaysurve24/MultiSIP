@@ -1,0 +1,113 @@
+"""JSON-driven Multi-SIP Payment Page Pytest suite (with Login -> DIY prerequisite)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import allure
+import pytest
+
+from pages.billdesk_simulation_page import BilldeskSimulationPage
+from pages.dashboard_page import DashboardPage
+from pages.login_page import LoginPage
+from pages.multisip_diy_page import MultiSipDiyPage
+from pages.multisip_landing_page import MultiSipLandingPage
+from pages.multisip_payment_page import MultiSipPaymentPage
+from utils.json_reader import build_pytest_params
+
+TEST_PARAMS = build_pytest_params("multisip_payment_cases.json")
+
+
+def _navigate_to_payment_page(
+    test_artifacts: dict[str, Any],
+    tc_id: str,
+    inputs: dict[str, Any],
+    target_env: str,
+) -> tuple[MultiSipPaymentPage, BilldeskSimulationPage]:
+    """Authenticate and complete DIY setup to arrive on /multi-sip/payment."""
+    page = test_artifacts["page"]
+    logger = test_artifacts["logger"]
+    media = test_artifacts["media"]
+
+    login = LoginPage(page, logger=logger, media=media, tc_id=tc_id)
+    dashboard = DashboardPage(page, logger=logger, media=media, tc_id=tc_id)
+    landing = MultiSipLandingPage(page, logger=logger, media=media, tc_id=tc_id)
+    diy = MultiSipDiyPage(page, logger=logger, media=media, tc_id=tc_id)
+
+    login.login_with_pan(
+        pan=str(inputs["pan"]),
+        otp=str(inputs["otp"]),
+        env_name=target_env,
+    )
+    dashboard.navigate_to_multisip()
+    landing.proceed_to_diy()
+    diy.complete_diy_to_payment(
+        otp=str(inputs["otp"]),
+        funds=list(inputs["funds"]),
+        sip_start_days=int(inputs.get("sip_start_days", 2)),
+        explicit_date=inputs.get("sip_start_date"),
+        step_up_enabled=bool(inputs.get("step_up_enabled", False)),
+        step_up_frequency=str(inputs.get("step_up_frequency", "6 months")),
+        step_up_by=str(inputs.get("step_up_by", "500")),
+        step_up_max_amount=str(inputs.get("step_up_max_amount", "30,900")),
+        folio_number=str(inputs["folio_number"]),
+    )
+
+    return (
+        MultiSipPaymentPage(page, logger=logger, media=media, tc_id=tc_id),
+        BilldeskSimulationPage(page, logger=logger, media=media, tc_id=tc_id),
+    )
+
+
+@pytest.mark.parametrize("test_case", TEST_PARAMS)
+def test_multisip_payment_journey(
+    test_case: dict[str, Any],
+    test_artifacts: dict[str, Any],
+    target_env: str,
+) -> None:
+    """Execute positive, negative, and boundary Multi-SIP Payment page test cases."""
+    tc_id = str(test_case["tc_id"])
+    inputs = dict(test_case["inputs"])
+    expected = dict(test_case["expected"])
+
+    allure.dynamic.title(f"[{tc_id}] {test_case['test_name']}")
+
+    payment, billdesk = _navigate_to_payment_page(test_artifacts, tc_id, inputs, target_env)
+
+    if inputs.get("expand_rotm", True):
+        bank_name = inputs.get("bank_name")
+        resolved_bank = str(bank_name) if bank_name is not None else None
+        initial_amount = inputs.get("initial_invalid_amount")
+        target_amount = inputs.get("mandate_amount")
+
+        if initial_amount is not None:
+            payment.configure_rotm_mandate(
+                bank_name=resolved_bank,
+                mandate_amount=str(initial_amount),
+            )
+            payment.expect_proceed_disabled_or_validation()
+            if target_amount is not None:
+                payment.enter_mandate_amount(str(target_amount))
+        else:
+            payment.configure_rotm_mandate(
+                bank_name=resolved_bank,
+                mandate_amount=str(target_amount) if target_amount is not None else None,
+            )
+
+    if "max_amount_length" in expected:
+        payment.expect_mandate_amount_truncated_to_max(int(expected["max_amount_length"]))
+
+    if expected.get("proceed_blocked"):
+        payment.expect_proceed_disabled_or_validation()
+
+    if expected.get("proceed_enabled"):
+        payment.expect_proceed_enabled()
+
+    if inputs.get("click_proceed", False):
+        payment.click_proceed()
+
+    if expected.get("billdesk_gateway_opened"):
+        billdesk.expect_loaded()
+
+    if "url_contains" in expected:
+        payment.expect_url_contains(str(expected["url_contains"]), timeout=8000)

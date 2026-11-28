@@ -1,0 +1,421 @@
+[
+  {
+    "tc_id": "TC_PAY_POS_001",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "smoke"
+    ],
+    "test_name": "Single-fund Payment Preview with ROTM, State Bank of India, and 25000 mandate opens BillDesk gateway",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "25000",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "billdesk_gateway_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_POS_002",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "smoke"
+    ],
+    "test_name": "Five-fund Payment Preview with ROTM, State Bank of India, and 70000 mandate opens BillDesk gateway",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 4,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "billdesk_gateway_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_POS_003",
+    "category": "positive",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Correcting zero mandate amount to 30000 enables Proceed and opens BillDesk gateway",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "initial_invalid_amount": "0",
+      "mandate_amount": "30000",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "billdesk_gateway_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_001",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "smoke"
+    ],
+    "test_name": "Expanding ROTM without selecting bank or mandate amount blocks Proceed",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": null,
+      "mandate_amount": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_002",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Selecting bank without entering ROTM mandate amount blocks Proceed",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_003",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is empty string",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_004",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is whitespace-only",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "   ",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_005",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "smoke"
+    ],
+    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is zero",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "0",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_006",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is all zeros (0000)",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "0000",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_007",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Payment Preview rejects non-numeric alphabetic text in ROTM mandate amount",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "abc",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_NEG_008",
+    "category": "negative",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Payment Preview rejects special characters in ROTM mandate amount",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "!@#$",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BND_001",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Exact 7-digit max ROTM mandate amount (9999999) enables Proceed and opens BillDesk gateway",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "9999999",
+      "click_proceed": true
+    },
+    "expected": {
+      "max_amount_length": 7,
+      "proceed_enabled": true,
+      "billdesk_gateway_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BND_002",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Just-above-max 8-digit ROTM mandate amount (10000000) enforces 7-digit maxlength",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "10000000",
+      "click_proceed": false
+    },
+    "expected": {
+      "max_amount_length": 7,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BND_003",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Overflow 8-digit ROTM mandate amount (12345678) enforces 7-digit maxlength",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "12345678",
+      "click_proceed": false
+    },
+    "expected": {
+      "max_amount_length": 7,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BND_004",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment"
+    ],
+    "test_name": "Exact 7-digit all-zero ROTM mandate amount (0000000) obeys maxlength and blocks Proceed",
+    "inputs": {
+      "pan": "CSOPS7181Q",
+      "otp": "1234",
+      "funds": [
+        "ABSL Gold Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282443",
+      "expand_rotm": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "0000000",
+      "click_proceed": false
+    },
+    "expected": {
+      "max_amount_length": 7,
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  }
+]

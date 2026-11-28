@@ -1,0 +1,33 @@
+[2026-11-27 20:28:00.722] [INFO   ] [master] [TC_POS_015] Starting test case (attempt 1)
+[2026-11-27 20:28:00.856] [STEP   ] [master] [TC_POS_015] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-27 20:28:02.372] [STEP   ] [master] [TC_POS_015] Entering PAN on Login page
+[2026-11-27 20:28:02.915] [STEP   ] [master] [TC_POS_015] Setting Login Terms & Conditions checkbox to True
+[2026-11-27 20:28:03.374] [STEP   ] [master] [TC_POS_015] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-27 20:28:03.747] [STEP   ] [master] [TC_POS_015] Entering Login OTP
+[2026-11-27 20:28:05.512] [STEP   ] [master] [TC_POS_015] Checking for nominee regulatory popup
+[2026-11-27 20:28:13.539] [STEP   ] [master] [TC_POS_015] Nominee regulatory popup not displayed; continuing
+[2026-11-27 20:28:13.539] [STEP   ] [master] [TC_POS_015] Clicking Transact button
+[2026-11-27 20:28:13.627] [STEP   ] [master] [TC_POS_015] Clicking Multi SIP option
+[2026-11-27 20:28:13.876] [STEP   ] [master] [TC_POS_015] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-27 20:28:13.998] [STEP   ] [master] [TC_POS_015] Selecting 'Do it yourself'
+[2026-11-27 20:28:19.619] [STEP   ] [master] [TC_POS_015] Clicking 'Add Funds' container
+[2026-11-27 20:28:19.875] [STEP   ] [master] [TC_POS_015] Selecting 'All Funds' tab
+[2026-11-27 20:28:20.009] [STEP   ] [master] [TC_POS_015] Adding fund: ABSL Gold Fund
+[2026-11-27 20:28:20.384] [STEP   ] [master] [TC_POS_015] Adding fund: ABSL Infrastructure Fund
+[2026-11-27 20:28:20.589] [STEP   ] [master] [TC_POS_015] Adding fund: ABSL Smallcap Fund
+[2026-11-27 20:28:20.757] [STEP   ] [master] [TC_POS_015] Adding fund: ABSL Midcap Fund
+[2026-11-27 20:28:20.966] [STEP   ] [master] [TC_POS_015] Adding fund: ABSL Flexi Cap Fund
+[2026-11-27 20:28:21.239] [STEP   ] [master] [TC_POS_015] Confirming selected funds
+[2026-11-27 20:28:21.671] [STEP   ] [master] [TC_POS_015] Setting SIP start date (T+4): 03/12/2026
+[2026-11-27 20:28:21.955] [STEP   ] [master] [TC_POS_015] Enabling Step-Up and waiting for step-up options
+[2026-11-27 20:28:22.683] [STEP   ] [master] [TC_POS_015] Selecting folio: 1049282450
+[2026-11-27 20:28:23.119] [STEP   ] [master] [TC_POS_015] Setting DIY Terms & Conditions checkbox to True
+[2026-11-27 20:28:23.375] [STEP   ] [master] [TC_POS_015] Waiting for 'Start SIP' button to become enabled
+[2026-11-27 20:28:23.516] [STEP   ] [master] [TC_POS_015] Entering Multi-SIP confirmation OTP
+[2026-11-27 20:28:25.582] [STEP   ] [master] [TC_POS_015] Expanding New One-Time Mandate (ROTM)
+[2026-11-27 20:28:27.891] [STEP   ] [master] [TC_POS_015] Selecting mandate bank: STATE BANK OF INDIA
+[2026-11-27 20:28:27.985] [STEP   ] [master] [TC_POS_015] Entering mandate amount: 70000
+[2026-11-27 20:28:28.372] [STEP   ] [master] [TC_POS_015] Clicking Proceed to payment
+[2026-11-27 20:28:28.726] [STEP   ] [master] [TC_POS_015] Selecting BillDesk simulation status: Success
+[2026-11-27 20:28:32.393] [STEP   ] [master] [TC_POS_015] Submitting BillDesk simulation
+[2026-11-27 20:28:57.758] [FAIL   ] [master] [TC_POS_015] Completed attempt 1 with status FAIL

@@ -62,15 +62,33 @@ class MultiSipPaymentPage(BasePage):
         expect(bank_btn).to_be_visible(timeout=10000)
         bank_btn.click()
 
-    def enter_mandate_amount(self, amount: str) -> None:
-        """Enter the mandate maximum amount."""
-        self.log_step(f"Entering mandate amount: {amount}")
+    def _resolve_mandate_amount_field(self) -> Locator:
+        """Return the visible numeric mandate amount input."""
         field = self.mandate_amount_input
         if not field.is_visible():
             field = self.page.locator("input[inputmode='numeric']").last
         expect(field).to_be_visible(timeout=10000)
+        return field
+
+    def enter_mandate_amount(self, amount: str) -> None:
+        """Enter the mandate maximum amount."""
+        self.log_step(f"Entering mandate amount: {amount}")
+        field = self._resolve_mandate_amount_field()
         field.fill(str(amount))
         self.capture_step_screenshot("payment_mandate_filled")
+
+    def configure_rotm_mandate(
+        self,
+        bank_name: str | None = None,
+        mandate_amount: str | None = None,
+    ) -> None:
+        """Expand ROTM and optionally select bank and enter mandate amount."""
+        self.expand_new_one_time_mandate()
+        self.expand_new_one_time_mandate_inner()
+        if bank_name:
+            self.select_bank(bank_name)
+        if mandate_amount is not None:
+            self.enter_mandate_amount(mandate_amount)
 
     def click_proceed(self) -> None:
         """Click the Proceed button to launch BillDesk simulation gateway."""
@@ -78,6 +96,16 @@ class MultiSipPaymentPage(BasePage):
         expect(self.proceed_button).to_be_enabled(timeout=10000)
         self.capture_step_screenshot("payment_before_proceed")
         self.proceed_button.click()
+
+    def expect_proceed_enabled(self, timeout: int = 10000) -> None:
+        """Assert 'Proceed' button is enabled on the Payment Preview page."""
+        self.log_step("Verifying 'Proceed' button is enabled")
+        expect(self.proceed_button).to_be_enabled(timeout=timeout)
+
+    def expect_mandate_amount_truncated_to_max(self, max_len: int = 7) -> None:
+        """Assert numeric mandate amount input enforces maxlength attribute."""
+        value = self._resolve_mandate_amount_field().input_value()
+        assert len(value) <= max_len, f"Expected mandate amount length <= {max_len}, got {len(value)}"
 
     def expect_proceed_disabled_or_validation(self) -> None:
         """Assert invalid mandate amount blocks progression away from payment page."""

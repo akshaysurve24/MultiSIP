@@ -180,9 +180,84 @@ class MultiSipDiyPage(BasePage):
         self.expect_url_contains("/multi-sip/payment", timeout=25000)
         self.capture_step_screenshot("diy_otp_redirected_payment")
 
+    def configure_diy(
+        self,
+        funds: list[str],
+        sip_start_days: int = 2,
+        explicit_date: str | None = None,
+        step_up_enabled: bool = False,
+        step_up_frequency: str = "6 months",
+        step_up_by: str = "500",
+        step_up_max_amount: str = "30,900",
+        folio_number: str = "1049282443",
+        accept_terms: bool = True,
+        expected_selected_count: int | None = None,
+    ) -> None:
+        """Execute reusable DIY fund selection, date, optional Step-Up, folio, and T&C."""
+        self.click_add_funds()
+        self.click_all_funds_tab()
+        self.select_funds(funds)
+        if expected_selected_count is not None:
+            self.expect_selected_funds_count(expected_selected_count)
+        self.confirm_add_funds()
+
+        self.set_sip_start_date(days=sip_start_days, explicit_date=explicit_date)
+
+        if step_up_enabled:
+            self.configure_step_up(
+                frequency=step_up_frequency,
+                step_up_by=step_up_by,
+                max_amount=step_up_max_amount,
+            )
+
+        self.select_folio(folio_number)
+        self.set_diy_terms(accept_terms)
+
+    def complete_diy_to_payment(
+        self,
+        otp: str,
+        funds: list[str],
+        sip_start_days: int = 2,
+        explicit_date: str | None = None,
+        step_up_enabled: bool = False,
+        step_up_frequency: str = "6 months",
+        step_up_by: str = "500",
+        step_up_max_amount: str = "30,900",
+        folio_number: str = "1049282443",
+    ) -> None:
+        """Complete DIY configuration and submit OTP to land on /multi-sip/payment."""
+        self.configure_diy(
+            funds=funds,
+            sip_start_days=sip_start_days,
+            explicit_date=explicit_date,
+            step_up_enabled=step_up_enabled,
+            step_up_frequency=step_up_frequency,
+            step_up_by=step_up_by,
+            step_up_max_amount=step_up_max_amount,
+            folio_number=folio_number,
+            accept_terms=True,
+        )
+        self.click_start_sip()
+        self.enter_confirmation_otp(otp)
+
+    def expect_start_sip_enabled(self, timeout: int = 15000) -> None:
+        """Assert 'Start SIP' button is enabled."""
+        self.log_step("Verifying 'Start SIP' button is enabled")
+        expect(self.start_sip_button).to_be_enabled(timeout=timeout)
+
     def expect_start_sip_disabled(self) -> None:
         """Assert 'Start SIP' remains disabled when required consent/inputs are missing."""
         expect(self.start_sip_button).to_be_disabled()
+
+    def expect_selected_funds_count(self, expected_count: int) -> None:
+        """Assert 'Add Funds(N)' button shows expected count and enabled/disabled state."""
+        self.log_step(f"Verifying selected funds count: Add Funds({expected_count})")
+        btn = self.page.get_by_role("button", name=f"Add Funds({expected_count})").first
+        expect(btn).to_be_visible(timeout=10000)
+        if expected_count > 0:
+            expect(btn).to_be_enabled()
+        else:
+            expect(btn).to_be_disabled()
 
     def expect_add_funds_disabled(self) -> None:
         """Assert confirmation button stays disabled when zero funds are selected."""

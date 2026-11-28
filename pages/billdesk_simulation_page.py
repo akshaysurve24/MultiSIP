@@ -18,6 +18,12 @@ class BilldeskSimulationPage(BasePage):
     def submit_button(self) -> Locator:
         return self.page.get_by_role("button", name="Submit")
 
+    def expect_loaded(self, timeout: int = 25000) -> None:
+        """Assert the BillDesk simulation gateway has opened."""
+        self.log_step("Verifying BillDesk simulation gateway opened")
+        expect(self.status_dropdown).to_be_visible(timeout=timeout)
+        self.capture_step_screenshot("billdesk_gateway_opened")
+
     def select_status(self, status: str = "Success") -> None:
         """Choose Success or Failure from the BillDesk status dropdown."""
         self.log_step(f"Selecting BillDesk simulation status: {status}")
