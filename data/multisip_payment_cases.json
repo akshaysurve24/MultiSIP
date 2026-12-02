@@ -1,6 +1,7 @@
 [
   {
     "tc_id": "TC_PAY_POS_001",
+    "browser": "both",
     "category": "positive",
     "markers": [
       "multisip_payment",
@@ -29,6 +30,7 @@
   },
   {
     "tc_id": "TC_PAY_POS_002",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip_payment",
@@ -64,6 +66,7 @@
   },
   {
     "tc_id": "TC_PAY_POS_003",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip_payment"
@@ -92,6 +95,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_001",
+    "browser": "both",
     "category": "negative",
     "markers": [
       "multisip_payment",
@@ -120,6 +124,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_002",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -147,6 +152,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_003",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -174,6 +180,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_004",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -201,6 +208,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_005",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_payment",
@@ -229,6 +237,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_006",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -256,6 +265,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_007",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -283,6 +293,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_008",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_payment"
@@ -310,6 +321,7 @@
   },
   {
     "tc_id": "TC_PAY_BND_001",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "multisip_payment"
@@ -338,6 +350,7 @@
   },
   {
     "tc_id": "TC_PAY_BND_002",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "multisip_payment"
@@ -365,6 +378,7 @@
   },
   {
     "tc_id": "TC_PAY_BND_003",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "multisip_payment"
@@ -392,6 +406,7 @@
   },
   {
     "tc_id": "TC_PAY_BND_004",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "multisip_payment"

@@ -1,0 +1,22 @@
+[2026-11-30 16:40:08.434] [INFO   ] [master] [TC_POS_004] Starting test case (attempt 1)
+[2026-11-30 16:40:08.602] [STEP   ] [master] [TC_POS_004] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 16:40:10.595] [STEP   ] [master] [TC_POS_004] Entering PAN on Login page
+[2026-11-30 16:40:11.042] [STEP   ] [master] [TC_POS_004] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 16:40:11.474] [STEP   ] [master] [TC_POS_004] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 16:40:11.669] [STEP   ] [master] [TC_POS_004] Entering Login OTP
+[2026-11-30 16:40:17.392] [STEP   ] [master] [TC_POS_004] Checking for nominee regulatory popup
+[2026-11-30 16:40:25.411] [STEP   ] [master] [TC_POS_004] Nominee regulatory popup not displayed; continuing
+[2026-11-30 16:40:25.411] [STEP   ] [master] [TC_POS_004] Clicking Transact button
+[2026-11-30 16:40:25.528] [STEP   ] [master] [TC_POS_004] Clicking Multi SIP option
+[2026-11-30 16:40:25.976] [STEP   ] [master] [TC_POS_004] Clicking 'Invest now' on Multi-SIP landing page
+[2026-11-30 16:40:26.363] [STEP   ] [master] [TC_POS_004] Selecting 'Do it yourself'
+[2026-11-30 16:40:30.875] [STEP   ] [master] [TC_POS_004] Clicking 'Add Funds' container
+[2026-11-30 16:40:31.363] [STEP   ] [master] [TC_POS_004] Selecting 'All Funds' tab
+[2026-11-30 16:40:31.572] [STEP   ] [master] [TC_POS_004] Adding fund: ABSL Gold Fund
+[2026-11-30 16:40:31.825] [STEP   ] [master] [TC_POS_004] Adding fund: ABSL Midcap Fund
+[2026-11-30 16:40:32.155] [STEP   ] [master] [TC_POS_004] Confirming selected funds
+[2026-11-30 16:40:32.486] [STEP   ] [master] [TC_POS_004] Setting SIP start date (T+2): 02/12/2026
+[2026-11-30 16:40:32.792] [STEP   ] [master] [TC_POS_004] Selecting folio: 1049282443
+[2026-11-30 16:40:33.673] [STEP   ] [master] [TC_POS_004] Setting DIY Terms & Conditions checkbox to True
+[2026-11-30 16:40:33.944] [STEP   ] [master] [TC_POS_004] Waiting for 'Start SIP' button to become enabled
+[2026-11-30 16:40:49.151] [FAIL   ] [master] [TC_POS_004] Completed attempt 1 with status FAIL

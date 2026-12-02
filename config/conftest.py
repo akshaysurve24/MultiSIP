@@ -17,6 +17,12 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from config.browser_config import (
+    BrowserPool,
+    get_browser_display_name,
+    normalize_browser_mode,
+    resolve_item_browser,
+)
 from config.urls import AppURLs
 from utils.allure_helper import ALLURE_RESULTS_DIR, generate_allure_report
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
@@ -66,12 +72,26 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         default=None,
         help="Override slow_mo delay in milliseconds for tests",
     )
+    group.addoption(
+        "--run-browser",
+        action="store",
+        default=None,
+        help="Browser mode: json (use per-case JSON browser), chrome, or edge (default: json)",
+    )
 
 
 def pytest_configure(config: pytest.Config) -> None:
     """Archive older logs and reset Allure results directory on master node before execution."""
     selected_env = AppURLs.get_env(config.getoption("--env"))
     os.environ["ENV"] = selected_env
+
+    raw_browser_mode = config.getoption("--run-browser") or _get_runtime_setting("BROWSER", "json")
+    try:
+        selected_browser_mode = normalize_browser_mode(raw_browser_mode)
+    except ValueError as exc:
+        raise pytest.UsageError(str(exc)) from exc
+    setattr(config, "_browser_mode", selected_browser_mode)
+    os.environ["TEST_BROWSER_MODE"] = selected_browser_mode
 
     if _is_master_node(config) and not getattr(config.option, "collectonly", False):
         archive_old_logs()
@@ -111,6 +131,16 @@ def _resolve_tc_id(request: pytest.FixtureRequest) -> str:
         if isinstance(tc, dict) and tc.get("tc_id"):
             return str(tc["tc_id"])
     return re.sub(r"[^A-Za-z0-9._-]+", "_", request.node.name).strip("_")
+
+
+def _resolve_artifact_id(request: pytest.FixtureRequest, tc_id: str, browser_display: str) -> str:
+    """Append browser suffix to media/trace IDs when a test case runs on multiple browsers."""
+    callspec = getattr(request.node, "callspec", None)
+    if callspec and "test_case" in callspec.params:
+        tc = callspec.params["test_case"]
+        if isinstance(tc, dict) and tc.get("_multi_browser"):
+            return f"{tc_id}_{browser_display}"
+    return tc_id
 
 
 def _resolve_outcome(item: pytest.Item) -> str:
@@ -170,29 +200,55 @@ def is_headless(pytestconfig: pytest.Config) -> bool:
 
 
 @pytest.fixture(scope="session")
-def browser(
+def browser_mode(pytestconfig: pytest.Config) -> str:
+    """Return resolved browser execution mode ('json', 'chrome', or 'edge')."""
+    cached = getattr(pytestconfig, "_browser_mode", None)
+    if cached:
+        return str(cached)
+    raw = pytestconfig.getoption("--run-browser") or _get_runtime_setting("BROWSER", "json")
+    return normalize_browser_mode(raw)
+
+
+@pytest.fixture(scope="session")
+def browser_pool(
     playwright_instance: Playwright,
     pytestconfig: pytest.Config,
     is_headless: bool,
-) -> Generator[Browser, None, None]:
-    """Launch a Chromium browser per xdist worker respecting headless and slow_mo settings."""
+) -> Generator[BrowserPool, None, None]:
+    """Manage reusable Chrome and Edge Browser instances per xdist worker."""
     slowmo_cli = pytestconfig.getoption("--run-slowmo")
     slow_mo = slowmo_cli if slowmo_cli is not None else int(_get_runtime_setting("SLOW_MO", "0"))
+    chrome_channel = _get_runtime_setting("CHROME_CHANNEL", "") or None
 
-    launch_args = ["--start-maximized"] if not is_headless else []
-    launched = playwright_instance.chromium.launch(
+    pool = BrowserPool(
+        playwright=playwright_instance,
         headless=is_headless,
         slow_mo=slow_mo,
-        args=launch_args,
+        chrome_channel=chrome_channel,
     )
-    yield launched
-    launched.close()
+    try:
+        yield pool
+    finally:
+        pool.close_all()
+
+
+@pytest.fixture(scope="function")
+def browser_name(request: pytest.FixtureRequest, browser_mode: str) -> str:
+    """Resolve deterministic browser ('chrome' or 'edge') for the current test item."""
+    return resolve_item_browser(request.node, mode=browser_mode)
+
+
+@pytest.fixture(scope="function")
+def browser(browser_pool: BrowserPool, browser_name: str) -> Browser:
+    """Provide a reused Chrome or Edge Browser instance for the current test."""
+    return browser_pool.get_browser(browser_name)
 
 
 @pytest.fixture(scope="function")
 def test_artifacts(
     request: pytest.FixtureRequest,
     browser: Browser,
+    browser_name: str,
     is_headless: bool,
     execution_logger: ExecutionLogger,
     worker_id: str,
@@ -201,12 +257,23 @@ def test_artifacts(
     tc_id = _resolve_tc_id(request)
     attempt = int(getattr(request.node, "execution_count", 1))
     timeout_ms = int(_get_runtime_setting("TIMEOUT", "30000"))
+    browser_display = get_browser_display_name(browser_name)
+    artifact_id = _resolve_artifact_id(request, tc_id, browser_display)
 
-    media = MediaManager(mode="tests", identifier=tc_id, attempt=attempt)
-    tracer = TraceManager(mode="tests", identifier=tc_id, attempt=attempt)
-    api_logger = ApiNetworkLogger(context_label=f"{tc_id}_attempt{attempt}", worker_id=worker_id)
+    allure.dynamic.parameter("browser", browser_display)
+    allure.dynamic.label("browser", browser_display)
 
-    execution_logger.info(f"Starting test case (attempt {attempt})", tc_id=tc_id)
+    media = MediaManager(mode="tests", identifier=artifact_id, attempt=attempt)
+    tracer = TraceManager(mode="tests", identifier=artifact_id, attempt=attempt)
+    api_logger = ApiNetworkLogger(
+        context_label=f"{tc_id}_{browser_display}_attempt{attempt}",
+        worker_id=worker_id,
+    )
+
+    execution_logger.info(
+        f"Starting test case (attempt {attempt}) | Browser={browser_display}",
+        tc_id=tc_id,
+    )
 
     context_options: dict[str, Any] = {
         "reduced_motion": "reduce",
@@ -218,28 +285,35 @@ def test_artifacts(
 
     context: BrowserContext = browser.new_context(**context_options)
     context.set_default_timeout(timeout_ms)
-    tracer.start(context)
 
-    page: Page = context.new_page()
-    api_logger.attach(page)
-
-    artifacts = {
-        "tc_id": tc_id,
-        "attempt": attempt,
-        "context": context,
-        "page": page,
-        "media": media,
-        "tracer": tracer,
-        "logger": execution_logger,
-        "api_logger": api_logger,
-    }
-
+    page: Page | None = None
     try:
+        tracer.start(context)
+        page = context.new_page()
+        api_logger.attach(page)
+
+        artifacts = {
+            "tc_id": tc_id,
+            "attempt": attempt,
+            "browser_name": browser_display,
+            "context": context,
+            "page": page,
+            "media": media,
+            "tracer": tracer,
+            "logger": execution_logger,
+            "api_logger": api_logger,
+        }
         yield artifacts
     finally:
         outcome = _resolve_outcome(request.node)
-        final_shot = media.capture_screenshot(page, step_name="final_state", outcome=outcome)
-        execution_logger.outcome(outcome, f"Completed attempt {attempt} with status {outcome}", tc_id=tc_id)
+        final_shot: Path | None = None
+        if page is not None:
+            final_shot = media.capture_screenshot(page, step_name="final_state", outcome=outcome)
+        execution_logger.outcome(
+            outcome,
+            f"Completed attempt {attempt} on {browser_display} with status {outcome}",
+            tc_id=tc_id,
+        )
 
         trace_path = tracer.stop_and_save(context, outcome=outcome)
         try:
@@ -250,13 +324,13 @@ def test_artifacts(
         if final_shot and final_shot.exists():
             allure.attach.file(
                 str(final_shot),
-                name=f"{tc_id}_attempt{attempt}_{outcome}_screenshot",
+                name=f"{tc_id}_{browser_display}_attempt{attempt}_{outcome}_screenshot",
                 attachment_type=allure.attachment_type.PNG,
             )
         if trace_path and trace_path.exists():
             allure.attach.file(
                 str(trace_path),
-                name=f"{tc_id}_attempt{attempt}_{outcome}_trace.zip",
+                name=f"{tc_id}_{browser_display}_attempt{attempt}_{outcome}_trace.zip",
                 extension="zip",
             )
         if execution_logger.log_path.exists():

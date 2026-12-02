@@ -147,6 +147,11 @@ def test_multisip_json_journey(
     if status.lower() == "success":
         billdesk.complete_simulation(status=status, expected_url_fragment="/multi-sip/success")
         success.verify_success_page()
+        success.extract_and_save_transaction(
+            folio_number=str(inputs["folio_number"]),
+            source="tests",
+            env_name=target_env,
+        )
         if expected.get("click_track_status"):
             success.click_track_status()
         if expected.get("close_popup_track_status"):

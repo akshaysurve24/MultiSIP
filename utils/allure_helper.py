@@ -199,7 +199,7 @@ def _build_fallback_html_report() -> Path:
         for lbl in item.get("labels", []):
             l_name = str(lbl.get("name", ""))
             l_val = str(lbl.get("value", ""))
-            if l_name in {"suite", "outcome", "severity", "tag", "host"} and (l_name, l_val) not in seen_labels:
+            if l_name in {"suite", "outcome", "severity", "tag", "host", "browser"} and (l_name, l_val) not in seen_labels:
                 seen_labels.add((l_name, l_val))
                 badges.append(f"<span class='tag'>{html.escape(l_name)}: {html.escape(l_val)}</span>")
         label_badges = " ".join(badges)

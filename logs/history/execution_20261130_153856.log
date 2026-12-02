@@ -1,0 +1,95 @@
+[2026-11-30 15:38:56.250] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 1)
+[2026-11-30 15:38:56.597] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:39:18.076] [FAIL   ] [master] [TC_POS_001] Completed attempt 1 with status FAIL
+[2026-11-30 15:39:20.156] [INFO   ] [master] [TC_POS_001] Starting test case (attempt 2)
+[2026-11-30 15:39:20.303] [STEP   ] [master] [TC_POS_001] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:39:22.020] [STEP   ] [master] [TC_POS_001] Entering PAN on Login page
+[2026-11-30 15:39:22.515] [STEP   ] [master] [TC_POS_001] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:39:22.905] [STEP   ] [master] [TC_POS_001] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:39:23.190] [STEP   ] [master] [TC_POS_001] Entering Login OTP
+[2026-11-30 15:39:26.749] [STEP   ] [master] [TC_POS_001] Checking for nominee regulatory popup
+[2026-11-30 15:39:34.772] [STEP   ] [master] [TC_POS_001] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:39:34.772] [STEP   ] [master] [TC_POS_001] Clicking Transact button
+[2026-11-30 15:39:49.890] [FAIL   ] [master] [TC_POS_001] Completed attempt 2 with status FAIL
+[2026-11-30 15:39:50.797] [INFO   ] [master] [TC_POS_006] Starting test case (attempt 1)
+[2026-11-30 15:39:50.904] [STEP   ] [master] [TC_POS_006] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:39:52.598] [STEP   ] [master] [TC_POS_006] Entering PAN on Login page
+[2026-11-30 15:39:53.039] [STEP   ] [master] [TC_POS_006] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:39:53.735] [STEP   ] [master] [TC_POS_006] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:39:54.109] [STEP   ] [master] [TC_POS_006] Entering Login OTP
+[2026-11-30 15:39:58.635] [STEP   ] [master] [TC_POS_006] Checking for nominee regulatory popup
+[2026-11-30 15:40:06.651] [STEP   ] [master] [TC_POS_006] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:40:06.651] [STEP   ] [master] [TC_POS_006] Clicking Transact button
+[2026-11-30 15:40:21.815] [FAIL   ] [master] [TC_POS_006] Completed attempt 1 with status FAIL
+[2026-11-30 15:40:24.603] [INFO   ] [master] [TC_POS_006] Starting test case (attempt 2)
+[2026-11-30 15:40:24.728] [STEP   ] [master] [TC_POS_006] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:40:26.387] [STEP   ] [master] [TC_POS_006] Entering PAN on Login page
+[2026-11-30 15:40:26.429] [STEP   ] [master] [TC_POS_006] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:40:27.211] [STEP   ] [master] [TC_POS_006] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:40:27.493] [STEP   ] [master] [TC_POS_006] Entering Login OTP
+[2026-11-30 15:40:29.893] [STEP   ] [master] [TC_POS_006] Checking for nominee regulatory popup
+[2026-11-30 15:40:37.914] [STEP   ] [master] [TC_POS_006] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:40:37.914] [STEP   ] [master] [TC_POS_006] Clicking Transact button
+[2026-11-30 15:40:53.047] [FAIL   ] [master] [TC_POS_006] Completed attempt 2 with status FAIL
+[2026-11-30 15:40:53.929] [INFO   ] [master] [TC_POS_005] Starting test case (attempt 1)
+[2026-11-30 15:40:54.049] [STEP   ] [master] [TC_POS_005] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:41:15.383] [FAIL   ] [master] [TC_POS_005] Completed attempt 1 with status FAIL
+[2026-11-30 15:41:17.439] [INFO   ] [master] [TC_POS_005] Starting test case (attempt 2)
+[2026-11-30 15:41:17.556] [STEP   ] [master] [TC_POS_005] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:41:19.199] [STEP   ] [master] [TC_POS_005] Entering PAN on Login page
+[2026-11-30 15:41:19.560] [STEP   ] [master] [TC_POS_005] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:41:20.068] [STEP   ] [master] [TC_POS_005] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:41:20.377] [STEP   ] [master] [TC_POS_005] Entering Login OTP
+[2026-11-30 15:41:22.870] [STEP   ] [master] [TC_POS_005] Checking for nominee regulatory popup
+[2026-11-30 15:41:30.897] [STEP   ] [master] [TC_POS_005] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:41:30.898] [STEP   ] [master] [TC_POS_005] Clicking Transact button
+[2026-11-30 15:41:46.115] [FAIL   ] [master] [TC_POS_005] Completed attempt 2 with status FAIL
+[2026-11-30 15:41:47.462] [INFO   ] [master] [TC_POS_007] Starting test case (attempt 1)
+[2026-11-30 15:41:47.684] [STEP   ] [master] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:42:09.258] [FAIL   ] [master] [TC_POS_007] Completed attempt 1 with status FAIL
+[2026-11-30 15:42:11.367] [INFO   ] [master] [TC_POS_007] Starting test case (attempt 2)
+[2026-11-30 15:42:11.616] [STEP   ] [master] [TC_POS_007] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:42:33.134] [FAIL   ] [master] [TC_POS_007] Completed attempt 2 with status FAIL
+[2026-11-30 15:42:33.243] [INFO   ] [master] [TC_POS_008] Starting test case (attempt 1)
+[2026-11-30 15:42:33.388] [STEP   ] [master] [TC_POS_008] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:42:35.331] [STEP   ] [master] [TC_POS_008] Entering PAN on Login page
+[2026-11-30 15:42:35.916] [STEP   ] [master] [TC_POS_008] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:42:36.721] [STEP   ] [master] [TC_POS_008] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:42:37.153] [STEP   ] [master] [TC_POS_008] Entering Login OTP
+[2026-11-30 15:42:40.940] [STEP   ] [master] [TC_POS_008] Checking for nominee regulatory popup
+[2026-11-30 15:42:48.975] [STEP   ] [master] [TC_POS_008] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:42:48.975] [STEP   ] [master] [TC_POS_008] Clicking Transact button
+[2026-11-30 15:43:04.257] [FAIL   ] [master] [TC_POS_008] Completed attempt 1 with status FAIL
+[2026-11-30 15:43:07.629] [INFO   ] [master] [TC_POS_008] Starting test case (attempt 2)
+[2026-11-30 15:43:07.803] [STEP   ] [master] [TC_POS_008] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:43:09.463] [STEP   ] [master] [TC_POS_008] Entering PAN on Login page
+[2026-11-30 15:43:09.886] [STEP   ] [master] [TC_POS_008] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:43:10.267] [STEP   ] [master] [TC_POS_008] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:43:10.567] [STEP   ] [master] [TC_POS_008] Entering Login OTP
+[2026-11-30 15:43:12.707] [STEP   ] [master] [TC_POS_008] Checking for nominee regulatory popup
+[2026-11-30 15:43:20.726] [STEP   ] [master] [TC_POS_008] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:43:20.727] [STEP   ] [master] [TC_POS_008] Clicking Transact button
+[2026-11-30 15:43:35.967] [FAIL   ] [master] [TC_POS_008] Completed attempt 2 with status FAIL
+[2026-11-30 15:43:36.973] [INFO   ] [master] [TC_POS_009] Starting test case (attempt 1)
+[2026-11-30 15:43:37.135] [STEP   ] [master] [TC_POS_009] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:43:38.836] [STEP   ] [master] [TC_POS_009] Entering PAN on Login page
+[2026-11-30 15:43:39.271] [STEP   ] [master] [TC_POS_009] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:43:39.787] [STEP   ] [master] [TC_POS_009] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:43:40.194] [STEP   ] [master] [TC_POS_009] Entering Login OTP
+[2026-11-30 15:43:44.785] [STEP   ] [master] [TC_POS_009] Checking for nominee regulatory popup
+[2026-11-30 15:43:52.809] [STEP   ] [master] [TC_POS_009] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:43:52.809] [STEP   ] [master] [TC_POS_009] Clicking Transact button
+[2026-11-30 15:44:05.693] [FAIL   ] [master] [TC_POS_009] Completed attempt 1 with status FAIL
+[2026-11-30 15:44:09.368] [INFO   ] [master] [TC_POS_009] Starting test case (attempt 2)
+[2026-11-30 15:44:09.499] [STEP   ] [master] [TC_POS_009] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 15:44:11.492] [STEP   ] [master] [TC_POS_009] Entering PAN on Login page
+[2026-11-30 15:44:11.555] [STEP   ] [master] [TC_POS_009] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 15:44:11.781] [STEP   ] [master] [TC_POS_009] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 15:44:12.018] [STEP   ] [master] [TC_POS_009] Entering Login OTP
+[2026-11-30 15:44:15.796] [STEP   ] [master] [TC_POS_009] Checking for nominee regulatory popup
+[2026-11-30 15:44:15.806] [STEP   ] [master] [TC_POS_009] Nominee regulatory popup not displayed; continuing
+[2026-11-30 15:44:15.807] [STEP   ] [master] [TC_POS_009] Clicking Transact button
+[2026-11-30 15:44:15.907] [FAIL   ] [master] [TC_POS_009] Completed attempt 2 with status FAIL
+[2026-11-30 15:44:16.413] [INFO   ] [master] [TC_POS_010] Starting test case (attempt 1)
+[2026-11-30 15:44:18.823] [INFO   ] [master] [TC_POS_010] Starting test case (attempt 2)
+[2026-11-30 15:44:19.260] [INFO   ] [master] [TC_POS_011] Starting test case (attempt 1)

@@ -125,6 +125,11 @@ def run_multisip_visual_journey(
         if data.billdesk_status.lower() == "success":
             success.verify_success_page()
             runner.capture_page("10_multisip_success")
+            success.extract_and_save_transaction(
+                folio_number=data.folio_number,
+                source="scripts",
+                env_name=runner.active_env,
+            )
             success.click_track_status()
             runner.capture_page("11_multisip_track_status")
             success.close_track_status()

@@ -1,0 +1,15 @@
+[2026-11-30 11:44:30.825] [INFO   ] [gw1] [TC_LOGIN_POS_003] Starting test case (attempt 1)
+[2026-11-30 11:44:31.421] [STEP   ] [gw1] [TC_LOGIN_POS_003] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 11:44:55.279] [FAIL   ] [gw1] [TC_LOGIN_POS_003] Completed attempt 1 with status FAIL
+[2026-11-30 11:44:57.953] [INFO   ] [gw1] [TC_LOGIN_POS_003] Starting test case (attempt 2)
+[2026-11-30 11:44:58.324] [STEP   ] [gw1] [TC_LOGIN_POS_003] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 11:45:31.922] [TIMEOUT] [gw1] [TC_LOGIN_POS_003] Completed attempt 2 with status TIMEOUT
+[2026-11-30 11:45:32.043] [INFO   ] [gw1] [TC_LOGIN_POS_004] Starting test case (attempt 1)
+[2026-11-30 11:45:32.217] [STEP   ] [gw1] [TC_LOGIN_POS_004] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 11:45:35.675] [STEP   ] [gw1] [TC_LOGIN_POS_004] Setting Login Terms & Conditions checkbox to True
+[2026-11-30 11:45:37.103] [STEP   ] [gw1] [TC_LOGIN_POS_004] Verifying 'Continue with PAN' button is disabled
+[2026-11-30 11:45:37.221] [STEP   ] [gw1] [TC_LOGIN_POS_004] Entering PAN on Login page
+[2026-11-30 11:45:37.541] [STEP   ] [gw1] [TC_LOGIN_POS_004] Verifying 'Continue with PAN' button is enabled
+[2026-11-30 11:45:37.624] [STEP   ] [gw1] [TC_LOGIN_POS_004] Waiting for 'Continue with PAN' button to become enabled
+[2026-11-30 11:45:38.155] [STEP   ] [gw1] [TC_LOGIN_POS_004] Verifying OTP prompt appears after Continue with PAN
+[2026-11-30 11:45:41.049] [PASS   ] [gw1] [TC_LOGIN_POS_004] Completed attempt 1 with status PASS

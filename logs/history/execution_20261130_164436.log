@@ -1,0 +1,3 @@
+[2026-11-30 16:44:36.367] [INFO   ] [master] [TC_POS_004] Starting test case (attempt 1)
+[2026-11-30 16:44:36.531] [STEP   ] [master] [TC_POS_004] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login
+[2026-11-30 16:44:57.966] [FAIL   ] [master] [TC_POS_004] Completed attempt 1 with status FAIL

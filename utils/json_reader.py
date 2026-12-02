@@ -8,6 +8,8 @@ from typing import Any
 
 import pytest
 
+from config.browser_config import get_browser_display_name, parse_case_browsers
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 
@@ -31,22 +33,39 @@ def load_json_cases(filename: str) -> list[dict[str, Any]]:
 
 
 def build_pytest_params(filename: str) -> list[Any]:
-    """Convert enabled JSON cases into tagged pytest.param objects with TC_IDs and markers."""
+    """Convert enabled JSON cases into browser-expanded tagged pytest.param objects."""
     cases = load_json_cases(filename)
     params: list[Any] = []
 
     for index, case in enumerate(cases, start=1):
         tc_id = str(case.get("tc_id") or f"TC_{index:03d}")
         category = str(case.get("category", "positive")).strip().lower()
-        marks = []
+        base_marks = []
+        seen_marks: set[str] = set()
         if category in {"positive", "negative", "boundary"}:
-            marks.append(getattr(pytest.mark, category))
+            base_marks.append(getattr(pytest.mark, category))
+            seen_marks.add(category)
 
         for extra_mark in case.get("markers", []):
             marker_name = str(extra_mark).strip()
-            if marker_name and marker_name != category:
-                marks.append(getattr(pytest.mark, marker_name))
+            if marker_name and marker_name not in seen_marks:
+                seen_marks.add(marker_name)
+                base_marks.append(getattr(pytest.mark, marker_name))
 
-        params.append(pytest.param(case, id=tc_id, marks=marks))
+        target_browsers = parse_case_browsers(case.get("browser"), tc_id=tc_id)
+        is_multi_browser = len(target_browsers) > 1
+
+        for target_browser in target_browsers:
+            display = get_browser_display_name(target_browser)
+            case_payload = {
+                **case,
+                "_target_browser": target_browser,
+                "_multi_browser": is_multi_browser,
+            }
+            param_id = f"{tc_id}_{display}" if is_multi_browser else tc_id
+            marks = list(base_marks)
+            if target_browser not in seen_marks:
+                marks.append(getattr(pytest.mark, target_browser))
+            params.append(pytest.param(case_payload, id=param_id, marks=marks))
 
     return params

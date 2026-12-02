@@ -1,6 +1,7 @@
 [
   {
     "tc_id": "TC_POS_001",
+    "browser": "both",
     "category": "positive",
     "markers": [
       "multisip",
@@ -19,7 +20,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -40,6 +41,7 @@
   },
   {
     "tc_id": "TC_POS_002",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -66,6 +68,7 @@
   },
   {
     "tc_id": "TC_POS_003",
+    "browser": "both",
     "category": "positive",
     "markers": [
       "multisip",
@@ -85,6 +88,7 @@
   },
   {
     "tc_id": "TC_POS_004",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -100,7 +104,7 @@
         "ABSL Gold Fund",
         "ABSL Midcap Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 6,
       "step_up_enabled": false,
       "folio_number": "1049282443",
       "accept_diy_terms": true,
@@ -117,6 +121,7 @@
   },
   {
     "tc_id": "TC_POS_005",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -133,7 +138,7 @@
         "ABSL Smallcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "1000",
@@ -153,6 +158,7 @@
   },
   {
     "tc_id": "TC_POS_006",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip"
@@ -167,7 +173,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 5,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -182,6 +188,7 @@
   },
   {
     "tc_id": "TC_POS_007",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -200,7 +207,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -220,6 +227,7 @@
   },
   {
     "tc_id": "TC_POS_008",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -238,7 +246,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -259,6 +267,7 @@
   },
   {
     "tc_id": "TC_POS_009",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -277,7 +286,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -298,6 +307,7 @@
   },
   {
     "tc_id": "TC_POS_010",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -316,7 +326,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -337,6 +347,7 @@
   },
   {
     "tc_id": "TC_POS_011",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -355,7 +366,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -376,6 +387,7 @@
   },
   {
     "tc_id": "TC_POS_012",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -394,7 +406,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -415,6 +427,7 @@
   },
   {
     "tc_id": "TC_POS_013",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -433,7 +446,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -454,6 +467,7 @@
   },
   {
     "tc_id": "TC_POS_014",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -472,7 +486,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -493,6 +507,7 @@
   },
   {
     "tc_id": "TC_POS_015",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -511,7 +526,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -532,6 +547,7 @@
   },
   {
     "tc_id": "TC_POS_016",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -550,7 +566,7 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 4,
+      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -571,6 +587,7 @@
   },
   {
     "tc_id": "TC_NEG_001",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -590,6 +607,7 @@
   },
   {
     "tc_id": "TC_NEG_002",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -609,6 +627,7 @@
   },
   {
     "tc_id": "TC_NEG_003",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -629,6 +648,7 @@
   },
   {
     "tc_id": "TC_NEG_004",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -647,6 +667,7 @@
   },
   {
     "tc_id": "TC_NEG_005",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -671,6 +692,7 @@
   },
   {
     "tc_id": "TC_NEG_006",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -695,6 +717,7 @@
   },
   {
     "tc_id": "TC_NEG_007",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -723,6 +746,7 @@
   },
   {
     "tc_id": "TC_NEG_008",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -742,6 +766,7 @@
   },
   {
     "tc_id": "TC_NEG_009",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -761,6 +786,7 @@
   },
   {
     "tc_id": "TC_NEG_010",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -780,6 +806,7 @@
   },
   {
     "tc_id": "TC_NEG_011",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -800,6 +827,7 @@
   },
   {
     "tc_id": "TC_NEG_012",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -825,6 +853,7 @@
   },
   {
     "tc_id": "TC_NEG_013",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -852,6 +881,7 @@
   },
   {
     "tc_id": "TC_NEG_014",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -876,6 +906,7 @@
   },
   {
     "tc_id": "TC_NEG_015",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip"
@@ -900,6 +931,7 @@
   },
   {
     "tc_id": "TC_NEG_016",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip"
@@ -924,6 +956,7 @@
   },
   {
     "tc_id": "TC_BND_001",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "multisip"
@@ -943,10 +976,11 @@
   },
   {
     "tc_id": "TC_BND_002",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
-      "multisip",
-      "e2e"
+      "multisip"
+  
     ],
     "scope": "e2e_multisip",
     "test_name": "Boundary validation with T+2 date, Step-Up 100/9999999, and 7-digit max ROTM amount 9999999",

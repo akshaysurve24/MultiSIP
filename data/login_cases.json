@@ -1,6 +1,7 @@
 [
   {
     "tc_id": "TC_LOGIN_POS_001",
+    "browser": "both",
     "category": "positive",
     "markers": [
       "login",
@@ -23,6 +24,7 @@
   },
   {
     "tc_id": "TC_LOGIN_POS_002",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "login"
@@ -44,6 +46,7 @@
   },
   {
     "tc_id": "TC_LOGIN_POS_003",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "login"
@@ -65,6 +68,7 @@
   },
   {
     "tc_id": "TC_LOGIN_POS_004",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "login"
@@ -86,6 +90,7 @@
   },
   {
     "tc_id": "TC_LOGIN_POS_005",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "login"
@@ -107,6 +112,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_001",
+    "browser": "both",
     "category": "negative",
     "markers": [
       "login",
@@ -127,6 +133,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_002",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -146,6 +153,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_003",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login",
@@ -166,6 +174,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_004",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -185,6 +194,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_005",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login"
@@ -203,6 +213,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_006",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -221,6 +232,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_007",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login"
@@ -239,6 +251,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_008",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -257,6 +270,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_009",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login"
@@ -275,6 +289,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_010",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -293,6 +308,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_011",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login"
@@ -311,6 +327,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_012",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "login"
@@ -329,6 +346,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_013",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login"
@@ -348,6 +366,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_001",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "login"
@@ -367,6 +386,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_002",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "login"
@@ -386,6 +406,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_003",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "login"
@@ -407,6 +428,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_004",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "login"
@@ -425,6 +447,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_005",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "login"
@@ -443,6 +466,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_006",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "login"
@@ -462,6 +486,7 @@
   },
   {
     "tc_id": "TC_LOGIN_BND_007",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "login"

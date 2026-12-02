@@ -1,6 +1,7 @@
 [
   {
     "tc_id": "TC_DIY_POS_001",
+    "browser": "both",
     "category": "positive",
     "markers": [
       "multisip_diy",
@@ -36,6 +37,7 @@
   },
   {
     "tc_id": "TC_DIY_POS_002",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip_diy",
@@ -64,6 +66,7 @@
   },
   {
     "tc_id": "TC_DIY_POS_003",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip_diy"
@@ -96,6 +99,7 @@
   },
   {
     "tc_id": "TC_DIY_POS_004",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip_diy"
@@ -127,6 +131,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_001",
+    "browser": "both",
     "category": "negative",
     "markers": [
       "multisip_diy",
@@ -146,6 +151,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_002",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_diy",
@@ -173,6 +179,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_003",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_diy"
@@ -200,6 +207,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_004",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_diy"
@@ -229,6 +237,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_005",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_diy"
@@ -256,6 +265,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_006",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_diy"
@@ -283,6 +293,7 @@
   },
   {
     "tc_id": "TC_DIY_NEG_007",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "multisip_diy"
@@ -310,6 +321,7 @@
   },
   {
     "tc_id": "TC_DIY_BND_001",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "multisip_diy"
@@ -337,6 +349,7 @@
   },
   {
     "tc_id": "TC_DIY_BND_002",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "multisip_diy"
@@ -367,6 +380,7 @@
   },
   {
     "tc_id": "TC_DIY_BND_003",
+    "browser": "chromium",
     "category": "boundary",
     "markers": [
       "multisip_diy"
@@ -398,6 +412,7 @@
   },
   {
     "tc_id": "TC_DIY_BND_004",
+    "browser": "edge",
     "category": "boundary",
     "markers": [
       "multisip_diy"

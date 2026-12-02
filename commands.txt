@@ -38,6 +38,19 @@ python -m pytest --env UAT
 #single mulitisp run by test case
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
 
+# Run only Authentication JSON suite in parallel (4 workers):
+python -m pytest tests/tests/test_login_journey.py -n 4 --reruns 2 --env=UAT
+
+# Run only Lumpsum Config (DIY) JSON suite in parallel (4 workers):
+python -m pytest tests/test_multisip_diy_journey.py -n 4 --reruns 2 --env=UAT
+
+# Run only Payment JSON suite in parallel (4 workers):
+python -m pytest tests/test_multisip_payment_journey.py -n 4 --reruns 2 --env=UAT
+
+# Run both Lumpsum Config and Payment suites together in parallel:
+python -m pytest tests/test_multisip_diy_journey.py tests/test_multisip_payment_journey.py  -n 4 --reruns 2 --env=UAT
+
+-----------------------------------------------------------------------------------------------------
 # ------------------------------------------------------------------------------
 # 4. TRACE VIEWER & ALLURE REPORTS
 # ------------------------------------------------------------------------------
