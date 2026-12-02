@@ -95,6 +95,7 @@ class MultiSipSuccessPage(BasePage):
     def close_track_status(self) -> None:
         """Click 'close Track Status popup' button on the success page."""
         self.log_step("closing 'Track Status popup'")
+        expect(self.track_popup_close).to_be_visible(timeout=15000)
         expect(self.track_popup_close).to_be_enabled(timeout=15000)
         self.track_popup_close.click()
         self.capture_step_screenshot("track_status_popup_close")
