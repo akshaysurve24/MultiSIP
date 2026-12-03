@@ -7,6 +7,9 @@
 # ------------------------------------------------------------------------------
 pip install -r config/requirements.txt
 playwright install chromium
+playwright install firefox
+# Optional (if Microsoft Edge is not already installed on Windows):
+# playwright install msedge
 # Optional (for official Allure CLI rendering; built-in HTML fallback works without Java):
 # winget install Qameta.Allure
 
@@ -14,48 +17,136 @@ playwright install chromium
 # 2. STANDALONE VISUAL HEADED SLOW-MOTION SCRIPT (Uses config/.env strictly)
 # ------------------------------------------------------------------------------
 # Default run (uses ENV, SCRIPT_HEADLESS=false, SCRIPT_SLOW_MO=700 from config/.env):
-python -m scripts/debug_multisip_journey.py
 python -m scripts.debug_multisip_journey
+python scripts/debug_multisip_journey.py
 
 # Custom slow-motion speed (ms) and environment override:
-python -m scripts/debug_multisip_journey.py --env UAT --slow-mo 900
-python -m scripts/debug_multisip_journey.py --env PROD --slow-mo 600
+python scripts/debug_multisip_journey.py --env UAT --slow-mo 900
+python scripts/debug_multisip_journey.py --env PROD --slow-mo 600
 
 # ------------------------------------------------------------------------------
-# 3. PARALLEL JSON-DRIVEN PYTEST SUITE (tests/DDjason_jounrey.py)
+# 3. COLLECTION CHECK & FULL SUITE EXECUTION
 # ------------------------------------------------------------------------------
-#only positive- 1 by 1 to avoid otp session issue.
-python -m pytest -m "positive and e2e" --env UAT
-#in headed mode 1by1
-python -m pytest -m "positive and e2e" --run-headless=false --run-slowmo=500 --env UAT
+# Preview all collected tests and JSON browser expansions without executing:
+python -m pytest --collect-only
 
-#only Negative-
-python -m pytest -m "negative" 
-
-#Run the entire test suite sequentially
+# Run the entire test suite sequentially (uses each JSON case's "browser" field):
 python -m pytest --env UAT
 
-#single mulitisp run by test case
+# Run the entire test suite in parallel (4 workers):
+python -m pytest -n 4 --reruns 2 --env UAT
+
+# ------------------------------------------------------------------------------
+# 4. MULTI-SIP E2E SUITE (tests/DDjason_jounrey.py | data/multisip_cases.json)
+# ------------------------------------------------------------------------------
+# Run all 10 positive E2E folio cases (TC_POS_001 through TC_POS_010) sequentially (recommended for OTP session stability):
+python -m pytest tests/DDjason_jounrey.py --env UAT
+python -m pytest -m "positive and e2e" --env UAT
+
+# Run positive E2E cases in headed slow-motion mode:
+python -m pytest -m "positive and e2e" --run-headless=false --run-slowmo=500 --env UAT
+
+# Run positive E2E cases with limited concurrency:
+python -m pytest tests/DDjason_jounrey.py -n 2 --reruns 1 --env UAT
+
+# Run a single E2E test case (no reruns, headed):
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_POS_002" --run-headless=false --reruns 0 --env UAT
 
-# Run only Authentication JSON suite in parallel (4 workers):
-python -m pytest tests/tests/test_login_journey.py -n 4 --reruns 2 --env=UAT
-
-# Run only Lumpsum Config (DIY) JSON suite in parallel (4 workers):
-python -m pytest tests/test_multisip_diy_journey.py -n 4 --reruns 2 --env=UAT
-
-# Run only Payment JSON suite in parallel (4 workers):
-python -m pytest tests/test_multisip_payment_journey.py -n 4 --reruns 2 --env=UAT
-
-# Run both Lumpsum Config and Payment suites together in parallel:
-python -m pytest tests/test_multisip_diy_journey.py tests/test_multisip_payment_journey.py  -n 4 --reruns 2 --env=UAT
-
------------------------------------------------------------------------------------------------------
 # ------------------------------------------------------------------------------
-# 4. TRACE VIEWER & ALLURE REPORTS
+# 5. LOGIN-ONLY JOURNEY TILL CONTINUE (tests/test_login_journey.py | data/login_cases.json)
 # ------------------------------------------------------------------------------
-# Open Playwright Trace Viewer for any test or script .zip trace:
+# Run all login-only cases sequentially or in parallel (4 workers):
+python -m pytest tests/test_login_journey.py --env UAT
+python -m pytest tests/test_login_journey.py -n 4 --reruns 2 --env UAT
+
+# Filter Login cases by category or smoke marker:
+python -m pytest -m "login and positive" --env UAT
+python -m pytest -m "login and negative" --env UAT
+python -m pytest -m "login and boundary" --env UAT
+python -m pytest -m "login and smoke" --env UAT
+
+# Run a single Login case (TC_LOGIN_POS_001 expands to Chrome & Edge):
+python -m pytest -k "TC_LOGIN_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_LOGIN_POS_001_Edge" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_LOGIN_NEG_003" --run-headless=false --reruns 0 --env UAT
+
+# ------------------------------------------------------------------------------
+# 6. MULTI-SIP DIY PAGE SUITE (tests/test_multisip_diy_journey.py | data/multisip_diy_cases.json)
+# ------------------------------------------------------------------------------
+# Run all Multi-SIP DIY page cases sequentially or in parallel:
+python -m pytest tests/test_multisip_diy_journey.py --env UAT
+python -m pytest tests/test_multisip_diy_journey.py -n 4 --reruns 2 --env UAT
+
+# Filter Multi-SIP DIY cases by category or smoke marker:
+python -m pytest -m "multisip_diy and positive" --env UAT
+python -m pytest -m "multisip_diy and negative" --env UAT
+python -m pytest -m "multisip_diy and boundary" --env UAT
+python -m pytest -m "multisip_diy and smoke" --env UAT
+
+# Run a single Multi-SIP DIY test case:
+python -m pytest -k "TC_DIY_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_DIY_NEG_001" --run-headless=false --reruns 0 --env UAT
+
+# ------------------------------------------------------------------------------
+# 7. MULTI-SIP PAYMENT PAGE SUITE (tests/test_multisip_payment_journey.py | data/multisip_payment_cases.json)
+# ------------------------------------------------------------------------------
+# Run all Multi-SIP Payment page cases sequentially or in parallel:
+python -m pytest tests/test_multisip_payment_journey.py --env UAT
+python -m pytest tests/test_multisip_payment_journey.py -n 2 --reruns 2 --env UAT
+python -m pytest tests/test_endtoend_jounrey.py -n 2 --reruns 2 --env UAT
+
+
+# Filter Multi-SIP Payment cases by category or smoke marker:
+python -m pytest -m "multisip_payment and positive" --env UAT
+python -m pytest -m "multisip_payment and negative" --env UAT
+python -m pytest -m "multisip_payment and boundary" --env UAT
+python -m pytest -m "multisip_payment and smoke" --env UAT
+
+# Run a single Multi-SIP Payment test case:
+python -m pytest -k "TC_PAY_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_PAY_NEG_005" --run-headless=false --reruns 0 --env UAT
+
+# Run both Multi-SIP DIY and Payment suites together:
+python -m pytest tests/test_multisip_diy_journey.py tests/test_multisip_payment_journey.py -n 4 --reruns 2 --env UAT
+
+# ------------------------------------------------------------------------------
+# 8. MULTI-BROWSER EXECUTION (Chrome, Edge, Firefox via JSON or CLI Override)
+# ------------------------------------------------------------------------------
+# Run only JSON cases configured for Chrome, Edge, or Firefox:
+python -m pytest -m "chrome" --env UAT
+python -m pytest -m "edge" --env UAT
+python -m pytest -m "firefox" --env UAT
+
+# Combine suite/category markers with browser markers:
+python -m pytest tests/test_login_journey.py -m "edge" --env UAT
+python -m pytest tests/test_multisip_diy_journey.py -m "chrome and smoke" --env UAT
+
+# Force ALL selected tests onto one browser regardless of JSON "browser" setting:
+python -m pytest tests/test_login_journey.py --run-browser=chrome --env UAT
+python -m pytest tests/test_login_journey.py --run-browser=edge --env UAT
+python -m pytest tests/test_login_journey.py --run-browser=firefox --env UAT
+
+# Force Firefox in headed slow-motion mode on a single test:
+python -m pytest -k "TC_POS_001" --run-browser=firefox --run-headless=false --run-slowmo=500 --reruns 0 --env UAT
+
+# ------------------------------------------------------------------------------
+# 9. CROSS-SUITE MARKER FILTERS
+# ------------------------------------------------------------------------------
+python -m pytest -m "smoke" --env UAT
+python -m pytest -m "positive" --env UAT
+python -m pytest -m "negative" --env UAT
+python -m pytest -m "boundary" --env UAT
+
+# ------------------------------------------------------------------------------
+# 10. GENERATED TRANSACTIONS, TRACE VIEWER & ALLURE REPORTS
+# ------------------------------------------------------------------------------
+# View transaction reference numbers saved against Folio numbers (tests & scripts):
+type data\generated_transaction.txt
+
+# Open Playwright Trace Viewer for single-browser, multi-browser, or script .zip traces:
 python -m playwright show-trace traces/tests/TC_POS_001_attempt1_PASS.zip
+python -m playwright show-trace traces/tests/TC_LOGIN_POS_001_Edge_attempt1_PASS.zip
 python -m playwright show-trace traces/scripts/<YYYY-MM-DD>/<trace_file>.zip
 
 # Open auto-generated Allure HTML report:
@@ -64,13 +155,16 @@ start reports/allure-report/index.html
 allure open reports/allure-report
 
 # ------------------------------------------------------------------------------
-# 5. ARCHITECTURAL RECOMMENDATIONS
+# 11. ARCHITECTURAL RECOMMENDATIONS
 # ------------------------------------------------------------------------------
 # - Concurrency on stateful accounts: When running against live UAT where simultaneous
-#   OTP logins for the same PAN can invalidate tokens, limit workers with `-n 2`
-#   or configure distinct PANs per JSON test case in data/multisip_cases.json.
+#   OTP logins for the same PAN can invalidate tokens, run E2E/OTP-authenticated flows
+#   sequentially or limit workers with `-n 2`, or configure distinct PANs per JSON case.
+# - Browser selection: Set `"browser": "chromium"`, `"edge"`, `"firefox"`, `"both"`,
+#   `"all"`, or `["chromium", "edge", "firefox"]` in `data/*.json` per test case, or
+#   override temporarily via `--run-browser=chrome|edge|firefox`.
 # - Keep config/.env untracked in Git (already excluded in .gitignore); share only
 #   config/.env.example in version control.
 # - CI/CD Pipeline: Run `pytest -n auto --reruns 2 --timeout 120 --env UAT` and
-#   publish `reports/allure-report/`, `logs/`, `screenshots_videos/`, and `traces/`
-#   as pipeline build artifacts on every outcome.
+#   publish `reports/allure-report/`, `logs/`, `screenshots_videos/`, `traces/`, and
+#   `data/generated_transaction.txt` as pipeline build artifacts on every outcome.

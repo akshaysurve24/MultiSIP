@@ -13,24 +13,6 @@ class MultiSipPaymentPage(BasePage):
     """Handles New One-Time Mandate expansion, bank selection, amount input, and Proceed."""
 
     @property
-    def outer_otm_accordion(self) -> Locator:
-        return self.page.locator("button[data-radix-collection-item]").filter(
-            has_text=re.compile(r"One Time Mandate", re.I)
-        ).first
-
-    @property
-    def rotm_accordion(self) -> Locator:
-        return self.page.locator("button[data-radix-collection-item]").filter(
-            has_text=re.compile(r"New One-Time Mandate", re.I)
-        ).first
-
-    @property
-    def rotm_button_fallback(self) -> Locator:
-        return self.page.get_by_role(
-            "button", name=re.compile(r"New One-Time Mandate|One Time Mandate", re.I)
-        ).first
-
-    @property
     def mandate_amount_input(self) -> Locator:
         return self.page.locator("input[inputmode='numeric'][maxlength='7']").first
 
@@ -39,21 +21,17 @@ class MultiSipPaymentPage(BasePage):
         return self.page.get_by_role("button", name=re.compile(r"Proceed", re.I)).first
 
     def expand_new_one_time_mandate(self) -> None:
-        """Expand outer One Time Mandate (if present) and New One-Time Mandate (ROTM) accordion."""
-        self.log_step("Expanding New One-Time Mandate (ROTM)")
-        if self.outer_otm_accordion.count() > 0 and self.outer_otm_accordion.is_visible():
-            if self.outer_otm_accordion.get_attribute("aria-expanded") != "true":
-                self.outer_otm_accordion.click()
+        """Expand outer One Time Mandate accordion if not already expanded."""
+        self.log_step("Expanding outter One Time Mandate (ROTM)")
+        outer = self.page.get_by_text("One Time Mandate", exact=True).first
+        outer.click()
 
-    
-        accordion = self.rotm_accordion if self.rotm_accordion.count() > 0 else self.rotm_button_fallback
-        expect(accordion).to_be_visible(timeout=15000)
-        if accordion.get_attribute("aria-expanded") != "true":
-         accordion.click()
-
-    def expand_new_one_time_mandate_inner(self):
-        self.page.get_by_text("New One-Time Mandate", exact=True
-        ).click()
+    def expand_new_one_time_mandate_inner(self) -> None:
+        """Expand inner New One-Time Mandate section."""
+        self.log_step("Expanding inner New One-Time Mandate (ROTM)")
+        inner = self.page.get_by_text("Quick and easy SIP payments", exact=True).first
+        expect(inner).to_be_visible(timeout=15000)
+        inner.click()
 
     def select_bank(self, bank_name: str = "STATE BANK OF INDIA") -> None:
         """Select the bank entry from the mandate bank dropdown."""

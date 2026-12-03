@@ -21,13 +21,13 @@ traces/tests/*
 traces/scripts/*
 
 # Keep folder structure placeholders
-!logs/history/.gitkeep
-!reports/allure-results/.gitkeep
-!reports/allure-report/.gitkeep
-!screenshots_videos/tests/.gitkeep
-!screenshots_videos/scripts/.gitkeep
-!traces/tests/.gitkeep
-!traces/scripts/.gitkeep
+logs/history/
+reports/allure-results/
+reports/allure-report/
+screenshots_videos/tests/
+screenshots_videos/scripts/
+traces/tests/
+traces/scripts/
 
 # IDE
 .vscode/

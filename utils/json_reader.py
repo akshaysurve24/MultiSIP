@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from config.browser_config import get_browser_display_name, parse_case_browsers
+from config.conftest import get_browser_display_name, parse_case_browsers
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"

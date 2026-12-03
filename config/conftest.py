@@ -1,4 +1,4 @@
-"""Pytest configuration, xdist-safe fixtures, retry/timeout hooks, and auto-reporting."""
+"""Pytest configuration, JSON-driven multi-browser pool, xdist-safe fixtures, and reporting."""
 
 from __future__ import annotations
 
@@ -17,12 +17,6 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from config.browser_config import (
-    BrowserPool,
-    get_browser_display_name,
-    normalize_browser_mode,
-    resolve_item_browser,
-)
 from config.urls import AppURLs
 from utils.allure_helper import ALLURE_RESULTS_DIR, generate_allure_report
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
@@ -33,6 +27,22 @@ ENV_PATH = PROJECT_ROOT / "config" / ".env"
 
 # Runtime-only settings from config/.env (never loads MULTISIP_* script test data into tests/)
 _RUNTIME_ENV = dotenv_values(ENV_PATH) if ENV_PATH.exists() else {}
+
+SUPPORTED_BROWSERS: tuple[str, ...] = ("chrome", "edge", "firefox")
+BOTH_BROWSERS: tuple[str, ...] = ("chrome", "edge")
+BROWSER_DISPLAY_NAMES: dict[str, str] = {
+    "chrome": "Chrome",
+    "edge": "Edge",
+    "firefox": "Firefox",
+}
+_BROWSER_ALIASES: dict[str, str] = {
+    "chrome": "chrome",
+    "chromium": "chrome",
+    "edge": "edge",
+    "msedge": "edge",
+    "firefox": "firefox",
+    "ff": "firefox",
+}
 
 
 def _get_runtime_setting(key: str, default: str) -> str:
@@ -50,7 +60,202 @@ def _get_worker_id(config: pytest.Config) -> str:
     return "master"
 
 
-def pytest_addoption(parser: pytest.Parser) -> None:
+def normalize_browser_mode(raw_mode: str | None) -> str:
+    """Validate and normalize CLI/env browser mode ('json', 'chrome', 'edge', or 'firefox')."""
+    cleaned = (raw_mode or "json").strip().lower()
+    if cleaned == "json":
+        return "json"
+    if cleaned in _BROWSER_ALIASES:
+        return _BROWSER_ALIASES[cleaned]
+    valid = "json, chrome, chromium, edge, msedge, firefox, ff"
+    raise ValueError(f"Unsupported browser option '{raw_mode}'. Valid options: {valid}.")
+
+
+def get_browser_display_name(browser_name: str) -> str:
+    """Return human-readable browser name ('Chrome', 'Edge', or 'Firefox') for logs and Allure."""
+    cleaned = str(browser_name).strip().lower()
+    canonical = _BROWSER_ALIASES.get(cleaned, cleaned)
+    return BROWSER_DISPLAY_NAMES.get(canonical, str(browser_name).title())
+
+
+def _expand_browser_token(token: Any, tc_id: str | None = None) -> list[str]:
+    """Normalize a single browser token into canonical list ('chrome'/'edge'/'firefox')."""
+    if not isinstance(token, str):
+        raise ValueError(
+            f"Unsupported browser entry {token!r} for test case '{tc_id or 'unknown'}'. "
+            "Expected 'chromium', 'chrome', 'edge', 'msedge', 'firefox', 'both', or 'all'."
+        )
+    cleaned = token.strip().lower()
+    if cleaned == "both":
+        return list(BOTH_BROWSERS)
+    if cleaned == "all":
+        return list(SUPPORTED_BROWSERS)
+    if cleaned in _BROWSER_ALIASES:
+        return [_BROWSER_ALIASES[cleaned]]
+    raise ValueError(
+        f"Unsupported browser '{token}' for test case '{tc_id or 'unknown'}'. "
+        "Valid values: 'chromium', 'chrome', 'edge', 'msedge', 'firefox', 'both', 'all', "
+        "or ['chromium', 'edge', 'firefox']."
+    )
+
+
+def parse_case_browsers(
+    raw_browser: Any,
+    default: str = "chrome",
+    tc_id: str | None = None,
+) -> list[str]:
+    """Parse a JSON test case's 'browser' field into deduplicated canonical browser names."""
+    if raw_browser is None:
+        return [default]
+
+    tokens: list[Any]
+    if isinstance(raw_browser, str):
+        cleaned = raw_browser.strip()
+        if not cleaned:
+            return [default]
+        tokens = [p.strip() for p in cleaned.split(",") if p.strip()] if "," in cleaned else [cleaned]
+    elif isinstance(raw_browser, (list, tuple)):
+        if not raw_browser:
+            raise ValueError(f"Browser list cannot be empty for test case '{tc_id or 'unknown'}'.")
+        tokens = list(raw_browser)
+    else:
+        raise ValueError(
+            f"Unsupported browser value {raw_browser!r} for test case '{tc_id or 'unknown'}'. "
+            "Expected 'chromium', 'edge', 'firefox', 'both', 'all', or a list of browsers."
+        )
+
+    resolved: list[str] = []
+    for token in tokens:
+        for name in _expand_browser_token(token, tc_id=tc_id):
+            if name not in resolved:
+                resolved.append(name)
+
+    return resolved or [default]
+
+
+def _get_test_case_param(item: pytest.Item) -> dict[str, Any] | None:
+    """Return parametrized JSON test_case payload attached to item, if present."""
+    callspec = getattr(item, "callspec", None)
+    params = getattr(callspec, "params", None) if callspec is not None else None
+    if isinstance(params, dict):
+        tc = params.get("test_case")
+        if isinstance(tc, dict):
+            return tc
+    return None
+
+
+def _resolve_browser_mode(config: pytest.Config) -> str:
+    """Resolve and cache browser mode from CLI (--run-browser) or environment (BROWSER)."""
+    cached = getattr(config, "_browser_mode", None)
+    if cached:
+        return str(cached)
+    raw = config.getoption("--run-browser") or _get_runtime_setting("BROWSER", "json")
+    resolved = normalize_browser_mode(raw)
+    setattr(config, "_browser_mode", resolved)
+    return resolved
+
+
+def _resolve_item_browser(item: pytest.Item, mode: str = "json") -> str:
+    """Resolve concrete browser ('chrome', 'edge', or 'firefox') for the given test item."""
+    normalized_mode = normalize_browser_mode(mode)
+    if normalized_mode in SUPPORTED_BROWSERS:
+        return normalized_mode
+
+    test_case = _get_test_case_param(item)
+    if test_case is not None:
+        if "_target_browser" in test_case:
+            target = str(test_case["_target_browser"]).strip().lower()
+            if target in _BROWSER_ALIASES:
+                return _BROWSER_ALIASES[target]
+        if "browser" in test_case:
+            tc_id = str(test_case.get("tc_id") or item.name)
+            return parse_case_browsers(test_case["browser"], tc_id=tc_id)[0]
+
+    return "chrome"
+
+
+class BrowserPool:
+    """Session-scoped lazy Playwright browser pool reusing Chrome, Edge, and Firefox per worker."""
+
+    def __init__(
+        self,
+        playwright: Playwright,
+        headless: bool,
+        slow_mo: int = 0,
+        chrome_channel: str | None = None,
+    ) -> None:
+        self._playwright = playwright
+        self._headless = headless
+        self._slow_mo = slow_mo
+        self._chrome_channel = chrome_channel
+        self._browsers: dict[str, Browser] = {}
+
+    def _build_launch_kwargs(self, browser_name: str) -> dict[str, Any]:
+        """Build Playwright launch arguments for Chrome, Microsoft Edge, or Firefox."""
+        kwargs: dict[str, Any] = {
+            "headless": self._headless,
+            "slow_mo": self._slow_mo,
+        }
+        if browser_name == "firefox":
+            return kwargs
+
+        kwargs["args"] = ["--start-maximized"] if not self._headless else []
+        if browser_name == "edge":
+            kwargs["channel"] = "msedge"
+        elif browser_name == "chrome" and self._chrome_channel:
+            kwargs["channel"] = self._chrome_channel
+        return kwargs
+
+    def get_browser(self, browser_name: str) -> Browser:
+        """Return a connected Browser for 'chrome', 'edge', or 'firefox', launching lazily once."""
+        normalized = normalize_browser_mode(browser_name)
+        if normalized not in SUPPORTED_BROWSERS:
+            raise ValueError(
+                f"Expected concrete browser 'chrome', 'edge', or 'firefox', got '{browser_name}'."
+            )
+
+        existing = self._browsers.get(normalized)
+        if existing is not None and existing.is_connected():
+            return existing
+
+        launch_kwargs = self._build_launch_kwargs(normalized)
+        browser_type = (
+            self._playwright.firefox if normalized == "firefox" else self._playwright.chromium
+        )
+        try:
+            launched = browser_type.launch(**launch_kwargs)
+        except Exception as exc:
+            display = get_browser_display_name(normalized)
+            hints = {
+                "edge": (
+                    "Ensure Microsoft Edge is installed or run 'playwright install msedge', "
+                    "or pass '--run-browser=chrome' for Chrome-only execution."
+                ),
+                "firefox": (
+                    "Run 'playwright install firefox' to install the Firefox browser binary, "
+                    "or pass '--run-browser=chrome' for Chrome-only execution."
+                ),
+                "chrome": "Run 'playwright install chromium' to install the Chromium browser binary.",
+            }
+            raise RuntimeError(
+                f"Failed to launch {display} browser (headless={self._headless}). {hints[normalized]}"
+            ) from exc
+
+        self._browsers[normalized] = launched
+        return launched
+
+    def close_all(self) -> None:
+        """Close all launched browser instances safely on session teardown."""
+        for instance in list(self._browsers.values()):
+            try:
+                if instance.is_connected():
+                    instance.close()
+            except Exception:
+                pass
+        self._browsers.clear()
+
+
+def pytest_addoption(parser: pytest.Parser, pluginmanager: Any) -> None:
     """Register framework-specific CLI options without colliding with plugin flags."""
     group = parser.getgroup("multisip-framework", "Multi-SIP Automation Framework options")
     group.addoption(
@@ -76,8 +281,15 @@ def pytest_addoption(parser: pytest.Parser) -> None:
         "--run-browser",
         action="store",
         default=None,
-        help="Browser mode: json (use per-case JSON browser), chrome, or edge (default: json)",
+        help="Browser mode: json (use per-case JSON browser), chrome, edge, or firefox (default: json)",
     )
+    if not pluginmanager.has_plugin("playwright"):
+        group.addoption(
+            "--headed",
+            action="store_true",
+            default=False,
+            help="Run browser tests in headed (visible UI) mode",
+        )
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -85,13 +297,10 @@ def pytest_configure(config: pytest.Config) -> None:
     selected_env = AppURLs.get_env(config.getoption("--env"))
     os.environ["ENV"] = selected_env
 
-    raw_browser_mode = config.getoption("--run-browser") or _get_runtime_setting("BROWSER", "json")
     try:
-        selected_browser_mode = normalize_browser_mode(raw_browser_mode)
+        os.environ["TEST_BROWSER_MODE"] = _resolve_browser_mode(config)
     except ValueError as exc:
         raise pytest.UsageError(str(exc)) from exc
-    setattr(config, "_browser_mode", selected_browser_mode)
-    os.environ["TEST_BROWSER_MODE"] = selected_browser_mode
 
     if _is_master_node(config) and not getattr(config.option, "collectonly", False):
         archive_old_logs()
@@ -125,21 +334,17 @@ def pytest_sessionfinish(session: pytest.Session, exitstatus: int) -> None:
 
 def _resolve_tc_id(request: pytest.FixtureRequest) -> str:
     """Extract TC_ID from parametrized JSON test_case or fallback to node name."""
-    callspec = getattr(request.node, "callspec", None)
-    if callspec and "test_case" in callspec.params:
-        tc = callspec.params["test_case"]
-        if isinstance(tc, dict) and tc.get("tc_id"):
-            return str(tc["tc_id"])
+    tc = _get_test_case_param(request.node)
+    if tc is not None and tc.get("tc_id"):
+        return str(tc["tc_id"])
     return re.sub(r"[^A-Za-z0-9._-]+", "_", request.node.name).strip("_")
 
 
 def _resolve_artifact_id(request: pytest.FixtureRequest, tc_id: str, browser_display: str) -> str:
     """Append browser suffix to media/trace IDs when a test case runs on multiple browsers."""
-    callspec = getattr(request.node, "callspec", None)
-    if callspec and "test_case" in callspec.params:
-        tc = callspec.params["test_case"]
-        if isinstance(tc, dict) and tc.get("_multi_browser"):
-            return f"{tc_id}_{browser_display}"
+    tc = _get_test_case_param(request.node)
+    if tc is not None and tc.get("_multi_browser"):
+        return f"{tc_id}_{browser_display}"
     return tc_id
 
 
@@ -201,12 +406,8 @@ def is_headless(pytestconfig: pytest.Config) -> bool:
 
 @pytest.fixture(scope="session")
 def browser_mode(pytestconfig: pytest.Config) -> str:
-    """Return resolved browser execution mode ('json', 'chrome', or 'edge')."""
-    cached = getattr(pytestconfig, "_browser_mode", None)
-    if cached:
-        return str(cached)
-    raw = pytestconfig.getoption("--run-browser") or _get_runtime_setting("BROWSER", "json")
-    return normalize_browser_mode(raw)
+    """Return resolved browser execution mode ('json', 'chrome', 'edge', or 'firefox')."""
+    return _resolve_browser_mode(pytestconfig)
 
 
 @pytest.fixture(scope="session")
@@ -215,7 +416,7 @@ def browser_pool(
     pytestconfig: pytest.Config,
     is_headless: bool,
 ) -> Generator[BrowserPool, None, None]:
-    """Manage reusable Chrome and Edge Browser instances per xdist worker."""
+    """Manage reusable Chrome, Edge, and Firefox Browser instances per xdist worker."""
     slowmo_cli = pytestconfig.getoption("--run-slowmo")
     slow_mo = slowmo_cli if slowmo_cli is not None else int(_get_runtime_setting("SLOW_MO", "0"))
     chrome_channel = _get_runtime_setting("CHROME_CHANNEL", "") or None
@@ -234,13 +435,13 @@ def browser_pool(
 
 @pytest.fixture(scope="function")
 def browser_name(request: pytest.FixtureRequest, browser_mode: str) -> str:
-    """Resolve deterministic browser ('chrome' or 'edge') for the current test item."""
-    return resolve_item_browser(request.node, mode=browser_mode)
+    """Resolve deterministic browser ('chrome', 'edge', or 'firefox') for the current test."""
+    return _resolve_item_browser(request.node, mode=browser_mode)
 
 
 @pytest.fixture(scope="function")
 def browser(browser_pool: BrowserPool, browser_name: str) -> Browser:
-    """Provide a reused Chrome or Edge Browser instance for the current test."""
+    """Provide a reused Chrome, Edge, or Firefox Browser instance for the current test."""
     return browser_pool.get_browser(browser_name)
 
 
@@ -259,16 +460,14 @@ def test_artifacts(
     timeout_ms = int(_get_runtime_setting("TIMEOUT", "30000"))
     browser_display = get_browser_display_name(browser_name)
     artifact_id = _resolve_artifact_id(request, tc_id, browser_display)
+    attempt_label = f"{tc_id}_{browser_display}_attempt{attempt}"
 
     allure.dynamic.parameter("browser", browser_display)
     allure.dynamic.label("browser", browser_display)
 
     media = MediaManager(mode="tests", identifier=artifact_id, attempt=attempt)
     tracer = TraceManager(mode="tests", identifier=artifact_id, attempt=attempt)
-    api_logger = ApiNetworkLogger(
-        context_label=f"{tc_id}_{browser_display}_attempt{attempt}",
-        worker_id=worker_id,
-    )
+    api_logger = ApiNetworkLogger(context_label=attempt_label, worker_id=worker_id)
 
     execution_logger.info(
         f"Starting test case (attempt {attempt}) | Browser={browser_display}",
@@ -278,7 +477,7 @@ def test_artifacts(
     context_options: dict[str, Any] = {
         "reduced_motion": "reduce",
     }
-    if not is_headless:
+    if not is_headless and browser_name != "firefox":
         context_options["no_viewport"] = True
     else:
         context_options["viewport"] = {"width": 1440, "height": 900}
@@ -324,13 +523,13 @@ def test_artifacts(
         if final_shot and final_shot.exists():
             allure.attach.file(
                 str(final_shot),
-                name=f"{tc_id}_{browser_display}_attempt{attempt}_{outcome}_screenshot",
+                name=f"{attempt_label}_{outcome}_screenshot",
                 attachment_type=allure.attachment_type.PNG,
             )
         if trace_path and trace_path.exists():
             allure.attach.file(
                 str(trace_path),
-                name=f"{tc_id}_{browser_display}_attempt{attempt}_{outcome}_trace.zip",
+                name=f"{attempt_label}_{outcome}_trace.zip",
                 extension="zip",
             )
         if execution_logger.log_path.exists():

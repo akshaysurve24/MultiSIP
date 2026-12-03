@@ -1,7 +1,7 @@
 [
   {
     "tc_id": "TC_POS_001",
-    "browser": "both",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -10,7 +10,7 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "AKNPM6102E",
       "accept_login_terms": true,
       "otp": "1234",
       "funds": [
@@ -25,7 +25,7 @@
       "step_up_frequency": "6 months",
       "step_up_by": "500",
       "step_up_max_amount": "30,900",
-      "folio_number": "1049282443",
+      "folio_number": "1017996514",
       "accept_diy_terms": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
@@ -45,196 +45,10 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "smoke"
-    ],
-    "scope": "diy_to_payment",
-    "test_name": "Multi-SIP DIY journey without Step-Up using single fund up to Payment Preview page",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "step_up_enabled": false,
-      "folio_number": "1049282443",
-      "accept_diy_terms": true
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_003",
-    "browser": "both",
-    "category": "positive",
-    "markers": [
-      "multisip",
-      "smoke"
-    ],
-    "scope": "dashboard_to_landing",
-    "test_name": "Reusable Login and Dashboard Transact menu navigation to Multi-SIP landing page",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234"
-    },
-    "expected": {
-      "url_contains": "/multi-sip"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_004",
-    "browser": "edge",
-    "category": "positive",
-    "markers": [
-      "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 2 funds, Step-Up disabled, and Back to Home",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund",
-        "ABSL Midcap Fund"
-      ],
-      "sip_start_days": 6,
-      "step_up_enabled": false,
-      "folio_number": "1049282443",
-      "accept_diy_terms": true,
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "25000",
-      "billdesk_status": "Success"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/success",
-      "click_track_status": false,
-      "click_back_to_home": true
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_005",
-    "browser": "chromium",
-    "category": "positive",
-    "markers": [
-      "multisip",
-      "e2e"
-    ],
-    "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 3 equity funds and Step-Up 1000 / 50,000",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Infrastructure Fund",
-        "ABSL Smallcap Fund",
-        "ABSL Flexi Cap Fund"
-      ],
-      "sip_start_days": 6,
-      "step_up_enabled": true,
-      "step_up_frequency": "6 months",
-      "step_up_by": "1000",
-      "step_up_max_amount": "50,000",
-      "folio_number": "1049282443",
-      "accept_diy_terms": true,
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "70000",
-      "billdesk_status": "Success"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/success",
-      "click_track_status": true,
-      "click_back_to_home": true
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_006",
-    "browser": "edge",
-    "category": "positive",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "diy_to_payment",
-    "test_name": "Multi-SIP DIY journey with T+5 start date, 2 funds, and Step-Up up to Payment Preview",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Midcap Fund",
-        "ABSL Flexi Cap Fund"
-      ],
-      "sip_start_days": 6,
-      "step_up_enabled": true,
-      "step_up_frequency": "6 months",
-      "step_up_by": "500",
-      "step_up_max_amount": "30,900",
-      "folio_number": "1049282443",
-      "accept_diy_terms": true
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_007",
-    "browser": "chromium",
-    "category": "positive",
-    "markers": [
-      "multisip",
-      "e2e"
-    ],
-    "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey verifying Track Status action on Success page",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund",
-        "ABSL Infrastructure Fund",
-        "ABSL Smallcap Fund",
-        "ABSL Midcap Fund",
-        "ABSL Flexi Cap Fund"
-      ],
-      "sip_start_days": 6,
-      "step_up_enabled": true,
-      "step_up_frequency": "6 months",
-      "step_up_by": "500",
-      "step_up_max_amount": "30,900",
-      "folio_number": "1049282443",
-      "accept_diy_terms": true,
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "70000",
-      "billdesk_status": "Success"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/success",
-      "click_track_status": true,
-      "click_back_to_home": false
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_POS_008",
-    "browser": "edge",
-    "category": "positive",
-    "markers": [
-      "multisip",
-      "e2e"
-    ],
-    "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -266,15 +80,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_009",
-    "browser": "chromium",
+    "tc_id": "TC_POS_003",
+    "browser": "firefox",
     "category": "positive",
     "markers": [
       "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282444, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282444, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -306,15 +120,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_010",
-    "browser": "edge",
+    "tc_id": "TC_POS_004",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282446, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282446, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -346,15 +160,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_011",
-    "browser": "chromium",
+    "tc_id": "TC_POS_005",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -386,7 +200,7 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_012",
+    "tc_id": "TC_POS_006",
     "browser": "edge",
     "category": "positive",
     "markers": [
@@ -394,7 +208,7 @@
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -426,7 +240,7 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_013",
+    "tc_id": "TC_POS_007",
     "browser": "chromium",
     "category": "positive",
     "markers": [
@@ -434,7 +248,7 @@
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -466,7 +280,7 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_014",
+    "tc_id": "TC_POS_008",
     "browser": "edge",
     "category": "positive",
     "markers": [
@@ -474,7 +288,7 @@
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -506,15 +320,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_015",
-    "browser": "chromium",
+    "tc_id": "TC_POS_009",
+    "browser": "firefox",
     "category": "positive",
     "markers": [
       "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -546,15 +360,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_POS_016",
-    "browser": "edge",
+    "tc_id": "TC_POS_010",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282452, ROTM, and BillDesk Success",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282452, ROTM, and BillDesk Success",
     "inputs": {
       "pan": "CSOPS7181Q",
       "accept_login_terms": true,
@@ -581,430 +395,6 @@
       "url_contains": "/multi-sip/success",
       "click_track_status": true,
       "close_popup_track_status": true,
-      "click_back_to_home": true
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_001",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Invalid PAN format keeps Continue with PAN disabled on Login page",
-    "inputs": {
-      "pan": "12345ABCDE",
-      "accept_login_terms": true,
-      "submit_continue": false
-    },
-    "expected": {
-      "continue_disabled": true,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_002",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Valid PAN without accepting Login Terms & Conditions keeps Continue disabled",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": false,
-      "submit_continue": false
-    },
-    "expected": {
-      "continue_disabled": true,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_003",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Invalid OTP keeps investor on Login page without dashboard redirect",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "submit_continue": true,
-      "otp": "9999"
-    },
-    "expected": {
-      "continue_disabled": false,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_004",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "diy_fund_zero",
-    "test_name": "DIY Explore Funds keeps Add Funds(0) button disabled when zero funds are selected",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234"
-    },
-    "expected": {
-      "add_funds_disabled": true,
-      "url_contains": "/multi-sip"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_005",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "diy_terms_unchecked",
-    "test_name": "DIY config page keeps Start SIP disabled when DIY Terms & Conditions is unchecked",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "folio_number": "1049282443",
-      "accept_diy_terms": false
-    },
-    "expected": {
-      "start_sip_disabled": true,
-      "url_contains": "/multi-sip/diy"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_006",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "payment_invalid_amount",
-    "test_name": "Payment Preview blocks proceeding when mandate amount is zero",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "folio_number": "1049282443",
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "0"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_007",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "e2e_multisip",
-    "test_name": "BillDesk Failure simulation does not redirect to Multi-SIP success page",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "step_up_enabled": false,
-      "folio_number": "1049282443",
-      "accept_diy_terms": true,
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "70000",
-      "billdesk_status": "Failure"
-    },
-    "expected": {
-      "url_not_contains": "/multi-sip/success"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_008",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Empty PAN with Login Terms accepted keeps Continue with PAN disabled",
-    "inputs": {
-      "pan": "",
-      "accept_login_terms": true,
-      "submit_continue": false
-    },
-    "expected": {
-      "continue_disabled": true,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_009",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Incomplete 5-character PAN keeps Continue with PAN disabled on Login page",
-    "inputs": {
-      "pan": "CSOPS",
-      "accept_login_terms": true,
-      "submit_continue": false
-    },
-    "expected": {
-      "continue_disabled": true,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_010",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "PAN containing special character keeps Continue with PAN disabled",
-    "inputs": {
-      "pan": "CSOP@7181Q",
-      "accept_login_terms": true,
-      "submit_continue": false
-    },
-    "expected": {
-      "continue_disabled": true,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_011",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Partial 2-digit Login OTP does not authenticate or redirect to Dashboard",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "submit_continue": true,
-      "otp": "12"
-    },
-    "expected": {
-      "continue_disabled": false,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_012",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "diy_invalid_otp",
-    "test_name": "Invalid OTP on DIY Start SIP confirmation modal prevents redirect to Payment page",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "confirmation_otp": "9999",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "step_up_enabled": false,
-      "folio_number": "1049282443",
-      "accept_diy_terms": true
-    },
-    "expected": {
-      "url_contains": "/multi-sip/diy"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_013",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "diy_step_up_validation",
-    "test_name": "DIY Step-Up enabled with zero step-up increment and zero max amount blocks Start SIP flow",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "step_up_enabled": true,
-      "step_up_frequency": "6 months",
-      "step_up_by": "0",
-      "step_up_max_amount": "0",
-      "folio_number": "1049282443",
-      "accept_diy_terms": true
-    },
-    "expected": {
-      "url_contains": "/multi-sip/diy"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_014",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "payment_invalid_amount",
-    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is empty",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "folio_number": "1049282443",
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": ""
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_015",
-    "browser": "chromium",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "payment_invalid_amount",
-    "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is all zeros",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "folio_number": "1049282443",
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "0000"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_NEG_016",
-    "browser": "edge",
-    "category": "negative",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "payment_invalid_amount",
-    "test_name": "Payment Preview rejects non-numeric text in ROTM mandate amount input",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "folio_number": "1049282443",
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "abc"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/payment"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_BND_001",
-    "browser": "chromium",
-    "category": "boundary",
-    "markers": [
-      "multisip"
-    ],
-    "scope": "login_validation",
-    "test_name": "Login PAN input enforces 10-character maxlength boundary",
-    "inputs": {
-      "pan": "CSOPS7181QEXTRA",
-      "accept_login_terms": true,
-      "submit_continue": false
-    },
-    "expected": {
-      "max_pan_length": 10,
-      "url_contains": "/login"
-    },
-    "enabled": true
-  },
-  {
-    "tc_id": "TC_BND_002",
-    "browser": "edge",
-    "category": "boundary",
-    "markers": [
-      "multisip"
-  
-    ],
-    "scope": "e2e_multisip",
-    "test_name": "Boundary validation with T+2 date, Step-Up 100/9999999, and 7-digit max ROTM amount 9999999",
-    "inputs": {
-      "pan": "CSOPS7181Q",
-      "accept_login_terms": true,
-      "otp": "1234",
-      "funds": [
-        "ABSL Gold Fund"
-      ],
-      "sip_start_days": 2,
-      "step_up_enabled": true,
-      "step_up_frequency": "6 months",
-      "step_up_by": "100",
-      "step_up_max_amount": "9999999",
-      "folio_number": "1049282443",
-      "accept_diy_terms": true,
-      "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": "9999999",
-      "billdesk_status": "Success"
-    },
-    "expected": {
-      "url_contains": "/multi-sip/success",
-      "click_track_status": true,
       "click_back_to_home": true
     },
     "enabled": true

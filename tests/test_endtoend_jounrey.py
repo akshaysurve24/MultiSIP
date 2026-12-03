@@ -133,7 +133,7 @@ def test_multisip_json_journey(
         return
 
     payment.expand_new_one_time_mandate()
-    payment.expand_new_one_time_mandate_inner()
+    payment.expand_new_one_time_mandate_inner()    
     payment.select_bank(str(inputs["bank_name"]))
     payment.enter_mandate_amount(str(inputs["mandate_amount"]))
 
