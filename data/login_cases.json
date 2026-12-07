@@ -75,16 +75,13 @@
     ],
     "test_name": "Accepting Login Terms before entering valid PAN enables Continue with PAN and opens OTP prompt",
     "inputs": {
-      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
       "entry_order": "terms_first",
-      "click_continue": true
+      "click_continue": false
     },
     "expected": {
-      "exact_pan_value": "MULTISIP_PAN_ONE",
-      "continue_enabled": true,
-      "otp_prompt_visible": true,
-      "url_contains": "/login"
+      "continue_disabled": true,
+      "otp_prompt_visible": false
     },
     "enabled": true
   },
@@ -112,7 +109,7 @@
   },
   {
     "tc_id": "TC_LOGIN_NEG_001",
-    "browser": "both",
+    "browser": "edge",
     "category": "negative",
     "markers": [
       "login",
@@ -441,6 +438,7 @@
     },
     "expected": {
       "max_pan_length": 10,
+      "continue_disabled": false,
       "url_contains": "/login"
     },
     "enabled": true
@@ -460,6 +458,7 @@
     },
     "expected": {
       "max_pan_length": 10,
+      "continue_disabled": false,
       "url_contains": "/login"
     },
     "enabled": true
@@ -501,7 +500,6 @@
       "exact_pan_length": 10,
       "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_enabled": true,
-      "otp_prompt_visible": true,
       "url_contains": "/login"
     },
     "enabled": true

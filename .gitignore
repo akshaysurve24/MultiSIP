@@ -19,6 +19,7 @@ screenshots_videos/tests/*
 screenshots_videos/scripts/*
 traces/tests/*
 traces/scripts/*
+data/*
 
 # Keep folder structure placeholders
 logs/history/
