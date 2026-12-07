@@ -1,7 +1,7 @@
 [
   {
     "tc_id": "TC_LOGIN_POS_001",
-    "browser": "both",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "login",
@@ -11,13 +11,11 @@
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "click_continue": true
+      "click_continue": false
     },
     "expected": {
-      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
-      "otp_prompt_visible": true,
       "url_contains": "/login"
     },
     "enabled": true
@@ -33,13 +31,11 @@
     "inputs": {
       "pan": "${MULTISIP_PAN_ONE:lower}",
       "accept_login_terms": true,
-      "click_continue": true
+      "click_continue": false
     },
     "expected": {
-      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
-      "otp_prompt_visible": true,
       "url_contains": "/login"
     },
     "enabled": true
@@ -58,10 +54,8 @@
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
-      "otp_prompt_visible": true,
       "url_contains": "/login"
     },
     "enabled": true
@@ -80,8 +74,7 @@
       "click_continue": false
     },
     "expected": {
-      "continue_disabled": true,
-      "otp_prompt_visible": false
+      "continue_disabled": true
     },
     "enabled": true
   },

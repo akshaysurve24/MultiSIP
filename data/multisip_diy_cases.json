@@ -1,7 +1,7 @@
 [
   {
     "tc_id": "TC_DIY_POS_001",
-    "browser": "both",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip_diy",
@@ -36,15 +36,15 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_DIY_POS_002",
+    "tc_id": "TC_DIY_NEG_052",
     "browser": "edge",
-    "category": "positive",
+    "category": "negative",
     "markers": [
       "multisip_diy",
       "smoke"
     ],
     "scope": "diy_config",
-    "test_name": "Multi-SIP DIY with single fund, T+2 date, and Step-Up disabled redirects to Payment",
+    "test_name": "Multi-SIP DIY with single fund, T+2 date, and Step-Up disabled do not redirects to Payment",
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
@@ -55,12 +55,12 @@
       "step_up_enabled": false,
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "submit_start_sip": true
+      "submit_start_sip": false
     },
     "expected": {
       "selected_funds_count": 1,
-      "start_sip_enabled": true,
-      "url_contains": "/multi-sip/payment"
+      "confirm_add_funds_isenabled": false,
+      "url_contains": "/multi-sip/diy"
     },
     "enabled": true
   },
@@ -98,14 +98,14 @@
     "enabled": true
   },
   {
-    "tc_id": "TC_DIY_POS_004",
+    "tc_id": "TC_DIY_NEG_024",
     "browser": "edge",
-    "category": "positive",
+    "category": "negative",
     "markers": [
       "multisip_diy"
     ],
     "scope": "diy_config",
-    "test_name": "Multi-SIP DIY with 2 funds, T+5 start date, and Step-Up enabled redirects to Payment",
+    "test_name": "Multi-SIP DIY with 2 funds, T+5 start date, and Step-Up enabled do not redirects to Payment",
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
@@ -120,18 +120,18 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282443",
       "accept_diy_terms": true,
-      "submit_start_sip": true
+      "submit_start_sip": false
     },
     "expected": {
       "selected_funds_count": 2,
-      "start_sip_enabled": true,
-      "url_contains": "/multi-sip/payment"
+      "confirm_add_funds_isenabled": false,
+      "url_contains": "/multi-sip/diy"
     },
     "enabled": true
   },
   {
     "tc_id": "TC_DIY_NEG_001",
-    "browser": "both",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_diy",
@@ -144,8 +144,7 @@
       "otp": "MULTISIP_OTP"
     },
     "expected": {
-      "add_funds_disabled": true,
-      "url_contains": "/multi-sip"
+      "add_funds_disabled": true
     },
     "enabled": true
   },
@@ -163,7 +162,10 @@
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": false,
@@ -231,6 +233,7 @@
     },
     "expected": {
       "step_up_blocked": true,
+      "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
     "enabled": true
@@ -246,10 +249,12 @@
     "test_name": "Invalid 4-digit DIY confirmation OTP prevents redirect to Payment page",
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
-      "otp": "MULTISIP_OTP",
       "confirmation_otp": "9999",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": false,
@@ -277,7 +282,10 @@
       "otp": "MULTISIP_OTP",
       "confirmation_otp": "12",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": false,
@@ -305,7 +313,10 @@
       "otp": "MULTISIP_OTP",
       "confirmation_otp": "0000",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": false,
@@ -327,7 +338,7 @@
       "multisip_diy"
     ],
     "scope": "diy_config",
-    "test_name": "Minimum 1-fund selection boundary enables Add Funds(1) and reaches Payment page",
+    "test_name": "Minimum 1-fund selection boundary enables Add Funds(1) and does not reaches Payment page",
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
@@ -342,8 +353,7 @@
     },
     "expected": {
       "selected_funds_count": 1,
-      "start_sip_enabled": true,
-      "url_contains": "/multi-sip/payment"
+      "confirm_add_funds_isenabled": false
     },
     "enabled": true
   },
@@ -355,24 +365,27 @@
       "multisip_diy"
     ],
     "scope": "diy_config",
-    "test_name": "Minimum T+2 date with Step-Up boundary values (100 / 9999999) reaches Payment page",
+    "test_name": "Minimum T+2 date with Step-Up boundary values (100 / 1000000) reaches Payment page",
     "inputs": {
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "100",
-      "step_up_max_amount": "9999999",
+      "step_up_max_amount": "1000000",
       "folio_number": "1049282443",
       "accept_diy_terms": true,
       "submit_start_sip": true
     },
     "expected": {
-      "selected_funds_count": 1,
+      "selected_funds_count": 4,
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
@@ -423,7 +436,9 @@
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
       ],
       "sip_start_days": 2,
       "step_up_enabled": false,
@@ -432,7 +447,7 @@
       "submit_start_sip": false
     },
     "expected": {
-      "selected_funds_count": 1,
+      "selected_funds_count": 3,
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },

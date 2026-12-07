@@ -98,13 +98,35 @@ class MultiSipDiyPage(BasePage):
 
         self.capture_step_screenshot("diy_funds_selected")
 
-    def confirm_add_funds(self) -> None:
-        """Click the enabled 'Add Funds(N)' button and return to DIY configuration."""
+    def expect_confirm_add_funds_enabled(
+        #FOR JSON TEST only-> it checks  the enabled or disabled state of the add funds buttonhas  minimum funds 1 to 5 digit on button.
+        self,
+        is_enabled: bool = True,
+        timeout: int = 15000,
+    ) -> None:
+        """Assert 'Add Funds(N)' confirm button is enabled (True) or disabled (False)."""
+        state_label = "enabled" if is_enabled else "disabled"
+        self.log_step(f"Verifying 'Add Funds(N)' button is {state_label}")
+        expect(self.confirm_add_funds_button).to_be_visible(timeout=timeout)
+        if is_enabled:
+            expect(self.confirm_add_funds_button).to_be_enabled(timeout=timeout)
+        else:
+            expect(self.confirm_add_funds_button).to_be_disabled()
+
+    def confirm_add_funds(self, expected_enabled: bool | None = None) -> bool:
+        """Verify optional 'Add Funds(N)' state; click to return to DIY when enabled."""
+        if expected_enabled is not None:
+            self.expect_confirm_add_funds_enabled(is_enabled=expected_enabled)
+            if not expected_enabled:
+                self.capture_step_screenshot("diy_confirm_add_funds_disabled")
+                return False
+
         self.log_step("Confirming selected funds")
         expect(self.confirm_add_funds_button).to_be_enabled(timeout=15000)
         self.confirm_add_funds_button.click()
         expect(self.sip_start_date_input).to_be_visible(timeout=15000)
         self.capture_step_screenshot("diy_after_confirm_funds")
+        return True
 
     def set_sip_start_date(self, days: int = 2, explicit_date: str | None = None) -> str:
         """Set SIP start date using T+N business day logic (default T+2) or explicit override."""
@@ -192,14 +214,19 @@ class MultiSipDiyPage(BasePage):
         folio_number: str = "1049282443",
         accept_terms: bool = True,
         expected_selected_count: int | None = None,
-    ) -> None:
+        expected_confirm_add_funds_enabled: bool | None = None,
+    ) -> bool:
         """Execute reusable DIY fund selection, date, optional Step-Up, folio, and T&C."""
         self.click_add_funds()
         self.click_all_funds_tab()
         self.select_funds(funds)
         if expected_selected_count is not None:
-            self.expect_selected_funds_count(expected_selected_count)
-        self.confirm_add_funds()
+            self.expect_selected_funds_count(
+                expected_selected_count,
+                expected_enabled=expected_confirm_add_funds_enabled,
+            )
+        if not self.confirm_add_funds(expected_enabled=expected_confirm_add_funds_enabled):
+            return False
 
         self.set_sip_start_date(days=sip_start_days, explicit_date=explicit_date)
 
@@ -212,6 +239,7 @@ class MultiSipDiyPage(BasePage):
 
         self.select_folio(folio_number)
         self.set_diy_terms(accept_terms)
+        return True
 
     def complete_diy_to_payment(
         self,
@@ -241,37 +269,42 @@ class MultiSipDiyPage(BasePage):
         self.enter_confirmation_otp(otp)
 
     def expect_start_sip_enabled(self, timeout: int = 15000) -> None:
-        """Assert 'Start SIP' button is enabled."""
+        """FOR JSON TEST DATA only- ->only Assert 'Start SIP' button is enabled."""
         self.log_step("Verifying 'Start SIP' button is enabled")
         expect(self.start_sip_button).to_be_enabled(timeout=timeout)
 
     def expect_start_sip_disabled(self) -> None:
-        """Assert 'Start SIP' remains disabled when required consent/inputs are missing."""
+        """Assert FOR JSON TEST DATA only--> Start SIP' remains disabled when required consent/inputs are missing."""
         expect(self.start_sip_button).to_be_disabled()
 
-    def expect_selected_funds_count(self, expected_count: int) -> None:
-        """Assert 'Add Funds(N)' button shows expected count and enabled/disabled state."""
+    def expect_selected_funds_count(
+        self,
+        expected_count: int,
+        expected_enabled: bool | None = None,
+    ) -> None:
+        """Assert FOR JSON TEST DATA only- only->'Add Funds(N)' button shows expected count and enabled/disabled state."""
         self.log_step(f"Verifying selected funds count: Add Funds({expected_count})")
         btn = self.page.get_by_role("button", name=f"Add Funds({expected_count})").first
         expect(btn).to_be_visible(timeout=10000)
-        if expected_count > 0:
+        should_be_enabled = (expected_count > 0) if expected_enabled is None else expected_enabled
+        if should_be_enabled:
             expect(btn).to_be_enabled()
         else:
             expect(btn).to_be_disabled()
 
     def expect_add_funds_disabled(self) -> None:
-        """Assert confirmation button stays disabled when zero funds are selected."""
+        """Assert FOR JSON TEST DATA only-> confirmation button stays disabled when zero funds are selected."""
         btn = self.page.get_by_role("button", name=re.compile(r"^Add Funds\(0\)$")).first
         expect(btn).to_be_disabled()
 
     def expect_diy_otp_rejected(self) -> None:
-        """Assert invalid DIY confirmation OTP stays on /multi-sip/diy without payment redirect."""
+        """Assert FOR JSON TEST DATA only--> invalid DIY confirmation OTP stays on /multi-sip/diy without payment redirect."""
         self.page.wait_for_load_state("networkidle")
         expect(self.page).to_have_url(re.compile(r"/multi-sip/diy"))
         expect(self.page).not_to_have_url(re.compile(r"/multi-sip/payment"))
 
     def expect_diy_blocked_on_step_up(self) -> None:
-        """Assert invalid Step-Up values disable Start SIP or prevent payment redirect."""
+        """Assert -FOR JSON TEST DATA only- invalid Step-Up values disable Start SIP or prevent payment redirect."""
         if self.start_sip_button.is_disabled():
             expect(self.start_sip_button).to_be_disabled()
         else:

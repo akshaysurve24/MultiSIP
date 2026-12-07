@@ -48,7 +48,13 @@ def _execute_diy_config_case(
     expected: dict[str, Any],
 ) -> None:
     """Configure DIY options and assert DIY validation or OTP redirect outcomes."""
-    diy.configure_diy(
+    confirm_add_funds_enabled: bool | None = None
+    for key in ("confirm_add_funds_isenabled", "confirm_add_funds_button_isenabled"):
+        if key in expected:
+            confirm_add_funds_enabled = bool(expected[key])
+            break
+
+    confirmed_funds = diy.configure_diy(
         funds=list(inputs["funds"]),
         sip_start_days=int(inputs.get("sip_start_days", 2)),
         explicit_date=inputs.get("sip_start_date"),
@@ -61,13 +67,19 @@ def _execute_diy_config_case(
         expected_selected_count=(
             int(expected["selected_funds_count"]) if "selected_funds_count" in expected else None
         ),
+        expected_confirm_add_funds_enabled=confirm_add_funds_enabled,
     )
+
+    if not confirmed_funds:
+        if "url_contains" in expected:
+            diy.expect_url_contains(str(expected["url_contains"]))
+        return
 
     if inputs.get("toggle_terms_uncheck", False):
         diy.expect_start_sip_enabled()
         diy.set_diy_terms(False)
 
-    if expected.get("start_sip_disabled"):
+    if expected.get("start_sip_disabled") or expected.get("start_sip_enabled") is False:
         diy.expect_start_sip_disabled()
 
     if expected.get("step_up_blocked"):
