@@ -13,8 +13,8 @@ MultiSIP/
 ├── .gitignore                           # Ignores secrets, caches, logs, media, traces, reports
 ├── commands.txt                         # Ready-to-run CLI commands & recommendations
 ├── config/
-│   ├── .env                             # Extracted Multi-SIP data (STRICTLY for scripts/ only) + env flags
-│   ├── .env.example                     # Safe .env template
+│   ├── .env                             # Local runtime flags, PAN/OTP credentials & script test data (gitignored)
+│   ├── .env.example                     # Safe GitHub .env template (copy to config/.env)
 │   ├── urls.py                          # Centralized UAT & PROD URL resolver
 │   ├── conftest.py                      # Worker-safe fixtures, retries, timeouts, logging, trace, Allure
 │   └── requirements.txt                 # Pinned Playwright, Pytest, xdist, rerunfailures, timeout, Allure
@@ -30,13 +30,14 @@ MultiSIP/
 │   ├── billdesk_simulation_page.py      # BillDesk Success / Failure simulation
 │   └── multisip_success_page.py         # Success verification, Track Status, Back to Home
 ├── utils/
-│   ├── json_reader.py                   # Parses data/*.json into tagged pytest.param cases
+│   ├── env_loader.py                    # Centralized .env loader, runtime settings & JSON PAN/OTP resolver
+│   ├── json_reader.py                   # Parses data/*.json into tagged pytest.param cases (resolves .env vars)
 │   ├── data_generator.py                # Dynamic Faker/T+N generator (STRICTLY for scripts/ only)
 │   ├── logger.py                        # Step logger (PASS/FAIL/ERROR/TIMEOUT) + /api logger + history/
 │   ├── media_manager.py                 # Full-page screenshots (TC_ID vs date/page-wise)
 │   ├── trace_manager.py                 # Playwright Trace Viewer .zip archive manager for all outcomes
 │   ├── allure_helper.py                 # Automatic Allure results + HTML report compiler
-│   └── script_runner.py                 # Visual headed slow-mo runner & strict .env loader for scripts/
+│   └── script_runner.py                 # Visual headed slow-mo runner for scripts/ (uses utils/env_loader.py)
 ├── tests/
 │   └── DDjason_jounrey.py               # JSON-driven parallel Pytest suite (static JSON data only)
 ├── scripts/
@@ -60,10 +61,10 @@ MultiSIP/
 
 | Folder | Test Data Source | Dynamic Data Generator | Execution Mode |
 | :--- | :--- | :--- | :--- |
-| **`tests/`** (`DDjason_jounrey.py`) | **Static JSON only** (`data/multisip_cases.json`) | **Never** | Parallel (`pytest-xdist`), retries (`--reruns`), headless/headed |
-| **`scripts/`** (`debug_multisip_journey.py`) | **Strictly `config/.env`** (`MULTISIP_*` extracted data) | **`utils/data_generator.py`** (run IDs, T+2 date, Faker) | Visual headed slow-motion (`headless=False`, `slow_mo`) |
+| **`tests/`** (`test_*.py`) | **Static JSON (`data/*.json`) + PAN/OTP vars from `config/.env`** | **Never** | Parallel (`pytest-xdist`), retries (`--reruns`), headless/headed |
+| **`scripts/`** (`debug_multisip_journey.py`) | **Strictly `config/.env`** via `utils/env_loader.py` | **`utils/data_generator.py`** (run IDs, T+2 date, Faker) | Visual headed slow-motion (`headless=False`, `slow_mo`) |
 
-> **Important:** Extracted Multi-SIP test data (`MULTISIP_PAN`, `MULTISIP_OTP`, `MULTISIP_FUNDS`, `MULTISIP_SIP_T_PLUS_DAYS`, `MULTISIP_STEP_UP_*`, `MULTISIP_FOLIO_NUMBER`, `MULTISIP_BANK_NAME`, `MULTISIP_MANDATE_AMOUNT`, `MULTISIP_BILLDESK_STATUS`) resides in `config/.env` and is loaded **only** by `utils/script_runner.py` for `scripts/`. `tests/` never reads `MULTISIP_*` values from `.env`.
+> **Important:** All `.env` loading and variable resolution lives in `utils/env_loader.py`. In `data/*.json`, store `.env` variable names (e.g., `MULTISIP_PAN_ONE`, `MULTISIP_PAN_TWO`, `MULTISIP_PAN_THREE`, `MULTISIP_OTP`, or `${VAR:lower}` templates) instead of raw PAN or OTP values. Keep `config/.env` untracked and commit only `config/.env.example`.
 
 ---
 

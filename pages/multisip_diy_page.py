@@ -148,7 +148,7 @@ class MultiSipDiyPage(BasePage):
     def select_folio(self, folio_number: str) -> None:
         """Expand the folio accordion and select the specified folio number."""
         self.log_step(f"Selecting folio: {folio_number}")
-        expect(self.toggle_folio_button).to_be_visible(timeout=10000)
+        expect(self.toggle_folio_button).to_be_visible(timeout=50000)
         self.toggle_folio_button.scroll_into_view_if_needed()
 
         if self.toggle_folio_button.get_attribute("aria-expanded") != "true":
@@ -156,7 +156,7 @@ class MultiSipDiyPage(BasePage):
             expect(self.toggle_folio_button).to_have_attribute("aria-expanded", "true", timeout=8000)
 
         target_folio = self.page.get_by_text(str(folio_number), exact=False).last
-        expect(target_folio).to_be_visible(timeout=10000)
+        expect(target_folio).to_be_visible(timeout=50000)
         target_folio.click()
         self.capture_step_screenshot("diy_folio_selected")
 

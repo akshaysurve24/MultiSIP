@@ -8,11 +8,11 @@
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
+    "test_name": "Minor under guardian folio-End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "AKNPM6102E",
+      "pan": "MULTISIP_PAN_THREE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -41,7 +41,7 @@
   },
   {
     "tc_id": "TC_POS_002",
-    "browser": "edge",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -50,9 +50,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -81,7 +81,7 @@
   },
   {
     "tc_id": "TC_POS_003",
-    "browser": "firefox",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -90,9 +90,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282444, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -105,7 +105,7 @@
       "step_up_frequency": "6 months",
       "step_up_by": "500",
       "step_up_max_amount": "30,900",
-      "folio_number": "1049282444",
+      "folio_number": "1049282443",
       "accept_diy_terms": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
@@ -130,9 +130,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282446, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -170,9 +170,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -201,7 +201,7 @@
   },
   {
     "tc_id": "TC_POS_006",
-    "browser": "edge",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -210,9 +210,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -250,9 +250,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -290,9 +290,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -321,7 +321,7 @@
   },
   {
     "tc_id": "TC_POS_009",
-    "browser": "firefox",
+    "browser": "chromium",
     "category": "positive",
     "markers": [
       "multisip",
@@ -330,9 +330,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -361,7 +361,7 @@
   },
   {
     "tc_id": "TC_POS_010",
-    "browser": "chromium",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -370,9 +370,9 @@
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282452, ROTM, and BillDesk Success",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
-      "otp": "1234",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",

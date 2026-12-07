@@ -9,12 +9,12 @@
     ],
     "test_name": "Valid 10-character PAN with Login Terms accepted enables and submits Continue with PAN",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
       "otp_prompt_visible": true,
@@ -31,12 +31,12 @@
     ],
     "test_name": "Lowercase valid PAN normalizes to uppercase, enables Continue with PAN, and opens OTP prompt",
     "inputs": {
-      "pan": "csops7181q",
+      "pan": "${MULTISIP_PAN_ONE:lower}",
       "accept_login_terms": true,
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
       "otp_prompt_visible": true,
@@ -53,12 +53,12 @@
     ],
     "test_name": "Valid PAN with surrounding spaces trims cleanly, enables Continue with PAN, and opens OTP prompt",
     "inputs": {
-      "pan": "  CSOPS7181Q  ",
+      "pan": "  ${MULTISIP_PAN_ONE}  ",
       "accept_login_terms": true,
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "exact_pan_length": 10,
       "continue_enabled": true,
       "otp_prompt_visible": true,
@@ -75,13 +75,13 @@
     ],
     "test_name": "Accepting Login Terms before entering valid PAN enables Continue with PAN and opens OTP prompt",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
       "entry_order": "terms_first",
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_enabled": true,
       "otp_prompt_visible": true,
       "url_contains": "/login"
@@ -97,13 +97,13 @@
     ],
     "test_name": "Toggling Login Terms off and back on re-enables Continue with PAN and opens OTP prompt",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
       "toggle_terms_recheck": true,
       "click_continue": true
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_enabled": true,
       "otp_prompt_visible": true,
       "url_contains": "/login"
@@ -161,12 +161,12 @@
     ],
     "test_name": "Valid PAN without accepting Login Terms keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": false,
       "click_continue": false
     },
     "expected": {
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_disabled": true,
       "url_contains": "/login"
     },
@@ -258,7 +258,7 @@
     ],
     "test_name": "Digit in first 5 alphabetic PAN positions keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "1SOPS7181Q",
+      "pan": "1ABCD1234F",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -277,7 +277,7 @@
     ],
     "test_name": "Letter in middle 4 numeric PAN positions keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS71A1Q",
+      "pan": "ABCDE12A4F",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -296,7 +296,7 @@
     ],
     "test_name": "Digit in final alphabetic PAN position keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS71810",
+      "pan": "ABCDE12340",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -315,7 +315,7 @@
     ],
     "test_name": "PAN containing special character keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOP@7181Q",
+      "pan": "ABCD@1234F",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -334,7 +334,7 @@
     ],
     "test_name": "PAN containing internal space keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS 718Q",
+      "pan": "ABCDE 123F",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -353,7 +353,7 @@
     ],
     "test_name": "Incomplete 5-character PAN keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS",
+      "pan": "ABCDE",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -373,7 +373,7 @@
     ],
     "test_name": "Minimum 1-character PAN boundary keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "C",
+      "pan": "A",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -393,7 +393,7 @@
     ],
     "test_name": "Just-below-valid 9-character PAN boundary keeps Continue with PAN disabled",
     "inputs": {
-      "pan": "CSOPS7181",
+      "pan": "ABCDE1234",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -413,13 +413,13 @@
     ],
     "test_name": "Exact 10-character valid PAN boundary enables Continue with PAN and opens OTP prompt",
     "inputs": {
-      "pan": "CSOPS7181Q",
+      "pan": "MULTISIP_PAN_ONE",
       "accept_login_terms": true,
       "click_continue": true
     },
     "expected": {
       "exact_pan_length": 10,
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_enabled": true,
       "otp_prompt_visible": true,
       "url_contains": "/login"
@@ -435,7 +435,7 @@
     ],
     "test_name": "Just-above-max 11-character PAN boundary enforces 10-character maxlength",
     "inputs": {
-      "pan": "CSOPS7181QX",
+      "pan": "${MULTISIP_PAN_ONE}X",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -454,7 +454,7 @@
     ],
     "test_name": "Overflow 15-character PAN boundary enforces 10-character maxlength",
     "inputs": {
-      "pan": "CSOPS7181QEXTRA",
+      "pan": "${MULTISIP_PAN_ONE}EXTRA",
       "accept_login_terms": true,
       "click_continue": false
     },
@@ -493,13 +493,13 @@
     ],
     "test_name": "Over-length whitespace-padded PAN trims to exact 10 characters, enables Continue, and opens OTP prompt",
     "inputs": {
-      "pan": "     CSOPS7181Q     ",
+      "pan": "     ${MULTISIP_PAN_ONE}     ",
       "accept_login_terms": true,
       "click_continue": true
     },
     "expected": {
       "exact_pan_length": 10,
-      "exact_pan_value": "CSOPS7181Q",
+      "exact_pan_value": "MULTISIP_PAN_ONE",
       "continue_enabled": true,
       "otp_prompt_visible": true,
       "url_contains": "/login"

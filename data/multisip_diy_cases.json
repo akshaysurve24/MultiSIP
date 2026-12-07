@@ -10,8 +10,8 @@
     "scope": "diy_config",
     "test_name": "Multi-SIP DIY with 5 funds, T+4 date, Step-Up enabled, Folio 1049282443, and Confirmation OTP redirects to Payment",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -46,8 +46,8 @@
     "scope": "diy_config",
     "test_name": "Multi-SIP DIY with single fund, T+2 date, and Step-Up disabled redirects to Payment",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -74,8 +74,8 @@
     "scope": "diy_config",
     "test_name": "Multi-SIP DIY with 3 equity funds and Step-Up 1000 / 50,000 redirects to Payment",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Infrastructure Fund",
         "ABSL Smallcap Fund",
@@ -107,8 +107,8 @@
     "scope": "diy_config",
     "test_name": "Multi-SIP DIY with 2 funds, T+5 start date, and Step-Up enabled redirects to Payment",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
@@ -140,8 +140,8 @@
     "scope": "diy_fund_zero",
     "test_name": "Explore Funds keeps Add Funds(0) disabled when zero funds are selected",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234"
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP"
     },
     "expected": {
       "add_funds_disabled": true,
@@ -160,8 +160,8 @@
     "scope": "diy_config",
     "test_name": "DIY keeps Start SIP disabled when DIY Terms & Conditions is unchecked",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -187,8 +187,8 @@
     "scope": "diy_config",
     "test_name": "Unchecking DIY Terms & Conditions after acceptance disables Start SIP",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -215,8 +215,8 @@
     "scope": "diy_config",
     "test_name": "Step-Up enabled with zero increment and zero max amount blocks Start SIP flow",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -245,8 +245,8 @@
     "scope": "diy_config",
     "test_name": "Invalid 4-digit DIY confirmation OTP prevents redirect to Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "confirmation_otp": "9999",
       "funds": [
         "ABSL Gold Fund"
@@ -273,8 +273,8 @@
     "scope": "diy_config",
     "test_name": "Partial 2-digit DIY confirmation OTP prevents redirect to Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "confirmation_otp": "12",
       "funds": [
         "ABSL Gold Fund"
@@ -301,8 +301,8 @@
     "scope": "diy_config",
     "test_name": "All-zero DIY confirmation OTP prevents redirect to Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "confirmation_otp": "0000",
       "funds": [
         "ABSL Gold Fund"
@@ -329,8 +329,8 @@
     "scope": "diy_config",
     "test_name": "Minimum 1-fund selection boundary enables Add Funds(1) and reaches Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -357,8 +357,8 @@
     "scope": "diy_config",
     "test_name": "Minimum T+2 date with Step-Up boundary values (100 / 9999999) reaches Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -388,8 +388,8 @@
     "scope": "diy_config",
     "test_name": "Five-fund selection enables Add Funds(5) and reaches Payment page",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -420,8 +420,8 @@
     "scope": "diy_config",
     "test_name": "Minimum T+2 date with Step-Up disabled and DIY Terms unchecked keeps Start SIP disabled",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],

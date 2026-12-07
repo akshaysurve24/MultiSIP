@@ -33,6 +33,7 @@ class MultiSipPaymentPage(BasePage):
         expect(inner).to_be_visible(timeout=15000)
         inner.click()
 
+
     def select_bank(self, bank_name: str = "STATE BANK OF INDIA") -> None:
         """Select the bank entry from the mandate bank dropdown."""
         self.log_step(f"Selecting mandate bank: {bank_name}")

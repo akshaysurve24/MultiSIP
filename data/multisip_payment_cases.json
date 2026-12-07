@@ -9,8 +9,8 @@
     ],
     "test_name": "Single-fund Payment Preview with ROTM, State Bank of India, and 25000 mandate opens BillDesk gateway",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -38,8 +38,8 @@
     ],
     "test_name": "Five-fund Payment Preview with ROTM, State Bank of India, and 70000 mandate opens BillDesk gateway",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund",
         "ABSL Infrastructure Fund",
@@ -73,8 +73,8 @@
     ],
     "test_name": "Correcting zero mandate amount to 30000 enables Proceed and opens BillDesk gateway",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -103,8 +103,8 @@
     ],
     "test_name": "Expanding ROTM without selecting bank or mandate amount blocks Proceed",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -131,8 +131,8 @@
     ],
     "test_name": "Selecting bank without entering ROTM mandate amount blocks Proceed",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -159,8 +159,8 @@
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is empty string",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -187,8 +187,8 @@
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is whitespace-only",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -216,8 +216,8 @@
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is zero",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -244,8 +244,8 @@
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is all zeros (0000)",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -272,8 +272,8 @@
     ],
     "test_name": "Payment Preview rejects non-numeric alphabetic text in ROTM mandate amount",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -300,8 +300,8 @@
     ],
     "test_name": "Payment Preview rejects special characters in ROTM mandate amount",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -328,8 +328,8 @@
     ],
     "test_name": "Exact 7-digit max ROTM mandate amount (9999999) enables Proceed and opens BillDesk gateway",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -357,8 +357,8 @@
     ],
     "test_name": "Just-above-max 8-digit ROTM mandate amount (10000000) enforces 7-digit maxlength",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -385,8 +385,8 @@
     ],
     "test_name": "Overflow 8-digit ROTM mandate amount (12345678) enforces 7-digit maxlength",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],
@@ -413,8 +413,8 @@
     ],
     "test_name": "Exact 7-digit all-zero ROTM mandate amount (0000000) obeys maxlength and blocks Proceed",
     "inputs": {
-      "pan": "CSOPS7181Q",
-      "otp": "1234",
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
       "funds": [
         "ABSL Gold Fund"
       ],

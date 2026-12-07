@@ -2,83 +2,19 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from dotenv import dotenv_values
 from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 
 from config.urls import AppURLs
 from utils.allure_helper import generate_allure_report, now_ms, write_script_allure_result
+from utils.env_loader import ENV_FILE_PATH, ScriptEnvData, load_script_env_data
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager
 from utils.trace_manager import TraceManager
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-ENV_FILE_PATH = PROJECT_ROOT / "config" / ".env"
-
-
-@dataclass(frozen=True)
-class ScriptEnvData:
-    """Extracted Multi-SIP test data loaded strictly from config/.env for scripts/."""
-
-    env: str
-    headless: bool
-    slow_mo: int
-    timeout_ms: int
-    pan: str
-    otp: str
-    funds: list[str]
-    sip_t_plus_days: int
-    step_up_enabled: bool
-    step_up_frequency: str
-    step_up_by: str
-    step_up_max_amount: str
-    folio_number: str
-    bank_name: str
-    mandate_amount: str
-    billdesk_status: str
-
-
-def load_script_env_data(env_path: Path = ENV_FILE_PATH) -> ScriptEnvData:
-    """Strictly load extracted Multi-SIP test data from config/.env for scripts/ only."""
-    if not env_path.exists():
-        raise FileNotFoundError(
-            f"Missing {env_path}. Visual scripts in scripts/ strictly require config/.env."
-        )
-
-    values = dotenv_values(env_path)
-
-    def _require(key: str) -> str:
-        val = (values.get(key) or "").strip()
-        if not val:
-            raise ValueError(f"Required .env key '{key}' is missing or empty in {env_path}")
-        return val
-
-    raw_funds = _require("MULTISIP_FUNDS")
-    funds = [item.strip() for item in raw_funds.split(",") if item.strip()]
-    if not funds:
-        raise ValueError("MULTISIP_FUNDS in config/.env must contain at least one fund name.")
-
-    return ScriptEnvData(
-        env=AppURLs.get_env(values.get("ENV")),
-        headless=(values.get("SCRIPT_HEADLESS", "false").strip().lower() in {"true", "1", "yes"}),
-        slow_mo=int(values.get("SCRIPT_SLOW_MO", "700")),
-        timeout_ms=int(values.get("TIMEOUT", "30000")),
-        pan=_require("MULTISIP_PAN"),
-        otp=_require("MULTISIP_OTP"),
-        funds=funds,
-        sip_t_plus_days=int(_require("MULTISIP_SIP_T_PLUS_DAYS")),
-        step_up_enabled=(values.get("MULTISIP_STEP_UP_ENABLED", "true").strip().lower() in {"true", "1", "yes"}),
-        step_up_frequency=_require("MULTISIP_STEP_UP_FREQUENCY"),
-        step_up_by=_require("MULTISIP_STEP_UP_BY"),
-        step_up_max_amount=_require("MULTISIP_STEP_UP_MAX_AMOUNT"),
-        folio_number=_require("MULTISIP_FOLIO_NUMBER"),
-        bank_name=_require("MULTISIP_BANK_NAME"),
-        mandate_amount=_require("MULTISIP_MANDATE_AMOUNT"),
-        billdesk_status=_require("MULTISIP_BILLDESK_STATUS"),
-    )
 
 
 class ScriptRunner:

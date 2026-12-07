@@ -9,13 +9,14 @@ from typing import Any
 import pytest
 
 from config.conftest import get_browser_display_name, parse_case_browsers
+from utils.env_loader import resolve_env_in_data
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 
 
 def load_json_cases(filename: str) -> list[dict[str, Any]]:
-    """Load raw test case dictionaries from a JSON file under data/."""
+    """Load enabled test case dictionaries from data/*.json and resolve .env variables."""
     file_path = Path(filename)
     if not file_path.is_absolute():
         file_path = DATA_DIR / filename
@@ -29,7 +30,14 @@ def load_json_cases(filename: str) -> list[dict[str, Any]]:
     if not isinstance(payload, list):
         raise ValueError(f"Expected a JSON array of test cases in {file_path}")
 
-    return [case for case in payload if case.get("enabled", True)]
+    resolved_cases: list[dict[str, Any]] = []
+    for index, case in enumerate(payload, start=1):
+        if not case.get("enabled", True):
+            continue
+        tc_id = str(case.get("tc_id") or f"TC_{index:03d}")
+        resolved_cases.append(resolve_env_in_data(case, tc_id=tc_id))
+
+    return resolved_cases
 
 
 def build_pytest_params(filename: str) -> list[Any]:

@@ -10,7 +10,6 @@ from typing import Any, Generator
 
 import allure
 import pytest
-from dotenv import dotenv_values
 from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -19,14 +18,10 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from config.urls import AppURLs
 from utils.allure_helper import ALLURE_RESULTS_DIR, generate_allure_report
+from utils.env_loader import get_runtime_setting as _get_runtime_setting
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager
 from utils.trace_manager import TraceManager
-
-ENV_PATH = PROJECT_ROOT / "config" / ".env"
-
-# Runtime-only settings from config/.env (never loads MULTISIP_* script test data into tests/)
-_RUNTIME_ENV = dotenv_values(ENV_PATH) if ENV_PATH.exists() else {}
 
 SUPPORTED_BROWSERS: tuple[str, ...] = ("chrome", "edge", "firefox")
 BOTH_BROWSERS: tuple[str, ...] = ("chrome", "edge")
@@ -43,10 +38,6 @@ _BROWSER_ALIASES: dict[str, str] = {
     "firefox": "firefox",
     "ff": "firefox",
 }
-
-
-def _get_runtime_setting(key: str, default: str) -> str:
-    return (os.getenv(key) or _RUNTIME_ENV.get(key) or default).strip()
 
 
 def _is_master_node(config: pytest.Config) -> bool:
