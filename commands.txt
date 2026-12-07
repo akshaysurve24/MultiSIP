@@ -47,7 +47,7 @@ python -m pytest -m "positive and e2e" --env UAT
 python -m pytest -m "positive and e2e" --run-headless=false --run-slowmo=500 --env UAT
 
 # Run positive E2E cases with limited concurrency:
-python -m pytest tests/DDjason_jounrey.py -n 2 --reruns 1 --env UAT
+python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 4 --env UAT
 
 # Run a single E2E test case (no reruns, headed):
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT

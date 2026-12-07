@@ -59,7 +59,7 @@
     },
     "expected": {
       "selected_funds_count": 1,
-      "confirm_add_funds_isenabled": false,
+      "start_sip_enabled": false,
       "url_contains": "/multi-sip/diy"
     },
     "enabled": true
@@ -124,7 +124,7 @@
     },
     "expected": {
       "selected_funds_count": 2,
-      "confirm_add_funds_isenabled": false,
+      "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
     "enabled": true
