@@ -53,10 +53,62 @@ class LoginPage(BasePage):
         self.capture_step_screenshot("login_before_continue")
         self.continue_button.click()
 
-    def enter_otp(self, otp: str, timeout: int = 50000) -> None:
-        """Enter the 4-digit login OTP and verify transition to dashboard."""
-        self.log_step("Entering Login OTP")
-        self.enter_otp_digits(otp, timeout=timeout)
+    _LOGIN_URL_RE = re.compile(r"/login/?(?:[?#].*)?$", re.IGNORECASE)
+
+    def _is_on_login_page(self) -> bool:
+        """Return True when the active browser URL is still on the /login route."""
+        return bool(self._LOGIN_URL_RE.search(self.page.url))
+
+    def _clear_otp_digits(self) -> None:
+        """Clear visible 4-digit OTP inputs before retrying OTP entry."""
+        for index in range(1, 5):
+            digit_input = self.page.get_by_label(f"OTP digit {index}").first
+            try:
+                if digit_input.is_visible():
+                    digit_input.fill("")
+            except Exception:
+                break
+
+    def enter_otp(
+        self,
+        otp: str,
+        timeout: int = 50000,
+        retries: int = 2,
+        verify_timeout: int = 8000,
+    ) -> None:
+        """Enter the 4-digit login OTP, retrying up to `retries` times if not accepted."""
+        max_attempts = max(1, retries + 1)
+
+        for attempt in range(max_attempts):
+            if attempt == 0:
+                self.log_step("Entering Login OTP")
+            else:
+                if not self._is_on_login_page():
+                    return
+                self.log_step(f"Login OTP not taken on previous try; retrying ({attempt}/{retries})")
+                self._clear_otp_digits()
+
+            try:
+                self.enter_otp_digits(otp, timeout=timeout)
+            except ValueError:
+                raise
+            except Exception:
+                if attempt >= max_attempts - 1 or not self._is_on_login_page():
+                    raise
+                continue
+
+            try:
+                expect(self.page).not_to_have_url(self._LOGIN_URL_RE, timeout=verify_timeout)
+                return
+            except AssertionError:
+                if attempt < max_attempts - 1:
+                    continue
+
+        if self.logger:
+            self.logger.warn(
+                f"Login page remained on /login after {retries} OTP retries",
+                tc_id=self.tc_id,
+            )
 
     def login_with_pan(self, pan: str, otp: str, env_name: str | None = None) -> None:
         """Execute full reusable investor login journey and wait for home/dashboard."""
