@@ -68,6 +68,7 @@ def _execute_diy_config_case(
             int(expected["selected_funds_count"]) if "selected_funds_count" in expected else None
         ),
         expected_confirm_add_funds_enabled=confirm_add_funds_enabled,
+        click_custom_end_date=MultiSipDiyPage.should_click_custom_end_date(inputs, expected),
     )
 
     if not confirmed_funds:

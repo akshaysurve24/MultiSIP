@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime, timedelta
+from typing import Any
 
 from playwright.sync_api import Locator, expect
 
@@ -39,6 +40,10 @@ class MultiSipDiyPage(BasePage):
     @property
     def sip_start_date_input(self) -> Locator:
         return self.page.locator("input[type='text'][inputmode='numeric']").first
+
+    @property
+    def custom_end_date_button(self) -> Locator:
+        return self.page.get_by_role("button", name="Custom", exact=True).first
 
     @property
     def step_up_checkbox(self) -> Locator:
@@ -137,6 +142,27 @@ class MultiSipDiyPage(BasePage):
         self.sip_start_date_input.fill(date_value)
         return date_value
 
+    def click_custom_end_date(self, timeout: int = 10000) -> None:
+        """Click the 'Custom' end-date button on the Multi-SIP DIY page."""
+        self.log_step("Clicking 'Custom' end-date button")
+        expect(self.custom_end_date_button).to_be_visible(timeout=timeout)
+        self.custom_end_date_button.scroll_into_view_if_needed()
+        expect(self.custom_end_date_button).to_be_enabled(timeout=timeout)
+        self.custom_end_date_button.click()
+        self.capture_step_screenshot("diy_custom_end_date_clicked")
+
+    @staticmethod
+    def should_click_custom_end_date(
+        inputs: dict[str, Any],
+        expected: dict[str, Any] | None = None,
+    ) -> bool:
+        """Return whether the DIY 'Custom' end-date button should be clicked for a case."""
+        for source in (inputs, expected or {}):
+            for key in ("iscustom_end_data_btnclicked", "iscustom_end_date_btnclicked"):
+                if key in source:
+                    return bool(source[key])
+        return False
+
     
 
     def configure_step_up(
@@ -215,8 +241,9 @@ class MultiSipDiyPage(BasePage):
         accept_terms: bool = True,
         expected_selected_count: int | None = None,
         expected_confirm_add_funds_enabled: bool | None = None,
+        click_custom_end_date: bool = False,
     ) -> bool:
-        """Execute reusable DIY fund selection, date, optional Step-Up, folio, and T&C."""
+        """Execute reusable DIY fund selection, date, optional Custom end date, Step-Up, folio, and T&C."""
         self.click_add_funds()
         self.click_all_funds_tab()
         self.select_funds(funds)
@@ -229,6 +256,8 @@ class MultiSipDiyPage(BasePage):
             return False
 
         self.set_sip_start_date(days=sip_start_days, explicit_date=explicit_date)
+        if click_custom_end_date:
+            self.click_custom_end_date()
 
         if step_up_enabled:
             self.configure_step_up(
@@ -252,6 +281,7 @@ class MultiSipDiyPage(BasePage):
         step_up_by: str = "500",
         step_up_max_amount: str = "30,900",
         folio_number: str = "1049282443",
+        click_custom_end_date: bool = False,
     ) -> None:
         """Complete DIY configuration and submit OTP to land on /multi-sip/payment."""
         self.configure_diy(
@@ -264,6 +294,7 @@ class MultiSipDiyPage(BasePage):
             step_up_max_amount=step_up_max_amount,
             folio_number=folio_number,
             accept_terms=True,
+            click_custom_end_date=click_custom_end_date,
         )
         self.click_start_sip()
         self.enter_confirmation_otp(otp)

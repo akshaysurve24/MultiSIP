@@ -77,7 +77,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": false
+    "enabled": true
   },
   {
     "tc_id": "TC_POS_003",
@@ -321,7 +321,7 @@
   },
   {
     "tc_id": "TC_POS_009",
-    "browser": "chromium",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip",
@@ -386,6 +386,373 @@
       "step_up_by": "500",
       "step_up_max_amount": "30,900",
       "folio_number": "1049282452",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_011",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282443",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_012",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1042216027 , ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1042216027",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_013",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1042216027, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1042216027",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_014",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282450",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_015",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282449",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_016",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282448",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_017",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282451",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_018",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282445",
+      "accept_diy_terms": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_019",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "iscustom_end_data_btnclicked": true,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282447",
       "accept_diy_terms": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",

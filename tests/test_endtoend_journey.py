@@ -22,8 +22,9 @@ TEST_PARAMS = build_pytest_params("multisip_cases.json")
 def _configure_diy_flow(
     diy: MultiSipDiyPage,
     inputs: dict[str, Any],
+    expected: dict[str, Any] | None = None,
 ) -> None:
-    """Execute reusable DIY fund selection, T+N date, optional Step-Up, and folio selection."""
+    """Execute reusable DIY fund selection, T+N date, optional Custom end date, Step-Up, and folio selection."""
     diy.click_add_funds()
     diy.click_all_funds_tab()
     diy.select_funds(list(inputs["funds"]))
@@ -33,6 +34,8 @@ def _configure_diy_flow(
         days=int(inputs.get("sip_start_days", 2)),
         explicit_date=inputs.get("sip_start_date"),
     )
+    if MultiSipDiyPage.should_click_custom_end_date(inputs, expected):
+        diy.click_custom_end_date()
 
     if inputs.get("step_up_enabled", False):
         diy.configure_step_up(
@@ -106,7 +109,7 @@ def test_multisip_json_journey(
         diy.expect_add_funds_disabled()
         return
 
-    _configure_diy_flow(diy, inputs)
+    _configure_diy_flow(diy, inputs, expected=expected)
 
     if scope == "diy_terms_unchecked":
         diy.set_diy_terms(bool(inputs.get("accept_diy_terms", False)))
