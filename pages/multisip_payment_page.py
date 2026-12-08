@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from typing import Callable
 
 from playwright.sync_api import Locator, expect
 
@@ -13,6 +14,14 @@ class MultiSipPaymentPage(BasePage):
     """Handles New One-Time Mandate expansion, bank selection, amount input, and Proceed."""
 
     @property
+    def outer_mandate_section(self) -> Locator:
+        return self.page.get_by_text("One Time Mandate", exact=True).first
+
+    @property
+    def inner_mandate_section(self) -> Locator:
+        return self.page.get_by_text("Quick and easy SIP payments", exact=True).first
+
+    @property
     def mandate_amount_input(self) -> Locator:
         return self.page.locator("input[inputmode='numeric'][maxlength='7']").first
 
@@ -20,26 +29,86 @@ class MultiSipPaymentPage(BasePage):
     def proceed_button(self) -> Locator:
         return self.page.get_by_role("button", name=re.compile(r"Proceed", re.I)).first
 
-    def expand_new_one_time_mandate(self) -> None:
+    def expand_new_one_time_mandate(self, timeout: int = 15000) -> None:
         """Expand outer One Time Mandate accordion if not already expanded."""
         self.log_step("Expanding outter One Time Mandate (ROTM)")
-        outer = self.page.get_by_text("One Time Mandate", exact=True).first
+        if self.inner_mandate_section.is_visible():
+            return
+        outer = self.outer_mandate_section
+        expect(outer).to_be_visible(timeout=timeout)
+        outer.scroll_into_view_if_needed()
         outer.click()
 
-    def expand_new_one_time_mandate_inner(self) -> None:
+    def expand_new_one_time_mandate_inner(self, timeout: int = 15000) -> None:
         """Expand inner New One-Time Mandate section."""
         self.log_step("Expanding inner New One-Time Mandate (ROTM)")
-        inner = self.page.get_by_text("Quick and easy SIP payments", exact=True).first
-        expect(inner).to_be_visible(timeout=15000)
+        inner = self.inner_mandate_section
+        expect(inner).to_be_visible(timeout=timeout)
+        inner.scroll_into_view_if_needed()
         inner.click()
 
-
-    def select_bank(self, bank_name: str = "STATE BANK OF INDIA") -> None:
-        """Select the bank entry from the mandate bank dropdown."""
+    def _select_bank_once(self, bank_name: str, timeout: int = 10000) -> None:
+        """Wait for the bank button to appear and click it once."""
         self.log_step(f"Selecting mandate bank: {bank_name}")
         bank_btn = self.page.get_by_role("button", name=re.compile(re.escape(bank_name), re.I)).first
-        expect(bank_btn).to_be_visible(timeout=10000)
+        expect(bank_btn).to_be_visible(timeout=timeout)
+        bank_btn.scroll_into_view_if_needed()
         bank_btn.click()
+
+    def _expand_and_select_bank_once(
+        self,
+        bank_name: str | None = None,
+        inner_timeout: int = 15000,
+        bank_timeout: int = 10000,
+    ) -> None:
+        """Run one attempt from outer ROTM expansion through optional bank selection."""
+        self.expand_new_one_time_mandate()
+        self.expand_new_one_time_mandate_inner(timeout=inner_timeout)
+        if bank_name:
+            self._select_bank_once(bank_name, timeout=bank_timeout)
+
+    def _retry_rotm_flow(
+        self,
+        initial_step: Callable[[], None],
+        retry_step: Callable[[], None],
+        retries: int,
+        context_label: str,
+    ) -> None:
+        """Execute an initial ROTM step and retry from expand_new_one_time_mandate() on failure."""
+        max_attempts = max(1, retries + 1)
+        for attempt in range(max_attempts):
+            try:
+                if attempt == 0:
+                    initial_step()
+                else:
+                    self.log_step(
+                        f"{context_label} not reached/visible; retrying from "
+                        f"expand_new_one_time_mandate() ({attempt}/{retries})"
+                    )
+                    retry_step()
+                return
+            except Exception as exc:
+                if attempt >= max_attempts - 1:
+                    raise
+                if self.logger:
+                    self.logger.warn(
+                        f"{context_label} attempt {attempt + 1} failed ({type(exc).__name__}); retrying",
+                        tc_id=self.tc_id,
+                    )
+
+    def select_bank(
+        self,
+        bank_name: str = "STATE BANK OF INDIA",
+        retries: int = 2,
+        timeout: int = 10000,
+    ) -> None:
+        """Select the bank entry from the mandate dropdown, retrying from ROTM expansion on failure."""
+        self._retry_rotm_flow(
+            initial_step=lambda: self._select_bank_once(bank_name, timeout=timeout),
+            retry_step=lambda: self._expand_and_select_bank_once(bank_name, bank_timeout=timeout),
+            retries=retries,
+            context_label=f"select_bank({bank_name})",
+        )
 
     def _resolve_mandate_amount_field(self) -> Locator:
         """Return the visible numeric mandate amount input."""
@@ -60,12 +129,15 @@ class MultiSipPaymentPage(BasePage):
         self,
         bank_name: str | None = None,
         mandate_amount: str | None = None,
+        retries: int = 2,
     ) -> None:
-        """Expand ROTM and optionally select bank and enter mandate amount."""
-        self.expand_new_one_time_mandate()
-        self.expand_new_one_time_mandate_inner()
-        if bank_name:
-            self.select_bank(bank_name)
+        """Expand ROTM and optionally select bank (with retry from outer expand) and enter mandate amount."""
+        self._retry_rotm_flow(
+            initial_step=lambda: self._expand_and_select_bank_once(bank_name),
+            retry_step=lambda: self._expand_and_select_bank_once(bank_name),
+            retries=retries,
+            context_label=f"configure_rotm_mandate({bank_name or 'no_bank'})",
+        )
         if mandate_amount is not None:
             self.enter_mandate_amount(mandate_amount)
 

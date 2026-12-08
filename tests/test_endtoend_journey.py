@@ -135,10 +135,10 @@ def test_multisip_json_journey(
         diy.expect_url_contains(str(expected["url_contains"]))
         return
 
-    payment.expand_new_one_time_mandate()
-    payment.expand_new_one_time_mandate_inner()    
-    payment.select_bank(str(inputs["bank_name"]))
-    payment.enter_mandate_amount(str(inputs["mandate_amount"]))
+    payment.configure_rotm_mandate(
+        bank_name=str(inputs["bank_name"]),
+        mandate_amount=str(inputs["mandate_amount"]),
+    )
 
     if scope == "payment_invalid_amount":
         payment.expect_proceed_disabled_or_validation()
