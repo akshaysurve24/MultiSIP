@@ -12,17 +12,17 @@ if TYPE_CHECKING:
 
 _COOKIE_REJECT_BTN_RE = re.compile(
     r"^(reject(\s+all)?|decline(\s+all)?|deny(\s+all)?|"
-    r"only\s+necessary|necessary\s+only|use\s+necessary(\s+cookies)?|refuse(\s+all)?)$",
+    r"only\s+necessary|necessary\s+only|use\s+necessary(\s+cookies)?|refuse(\s+all)?|Accept All)$",
     re.IGNORECASE,
 )
 
 _COOKIE_PREFER_REJECT_RE = re.compile(
-    r"(reject|decline|deny|necessary|refuse|disagree)",
+    r"(reject|decline|deny|necessary|refuse|disagree|Accept All)",
     re.IGNORECASE,
 )
 
 _COOKIE_FALLBACK_BTN_RE = re.compile(
-    r"(close|dismiss|got\s+it|accept|ok)",
+    r"(close|dismiss|got\s+it|Accept All|ok|Accept All)",
     re.IGNORECASE,
 )
 
