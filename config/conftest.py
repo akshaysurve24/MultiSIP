@@ -18,6 +18,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from config.urls import AppURLs
 from utils.allure_helper import ALLURE_RESULTS_DIR, generate_allure_report
+from utils.cookie_handler import get_chromium_launch_args, register_cookie_popup_handler
 from utils.env_loader import get_runtime_setting as _get_runtime_setting
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager
@@ -190,7 +191,7 @@ class BrowserPool:
         if browser_name == "firefox":
             return kwargs
 
-        kwargs["args"] = ["--start-maximized"] if not self._headless else []
+        kwargs["args"] = get_chromium_launch_args(headless=self._headless)
         if browser_name == "edge":
             kwargs["channel"] = "msedge"
         elif browser_name == "chrome" and self._chrome_channel:
@@ -474,12 +475,14 @@ def test_artifacts(
         context_options["viewport"] = {"width": 1440, "height": 900}
 
     context: BrowserContext = browser.new_context(**context_options)
+    context.clear_cookies()
     context.set_default_timeout(timeout_ms)
 
     page: Page | None = None
     try:
         tracer.start(context)
         page = context.new_page()
+        register_cookie_popup_handler(page, logger=execution_logger, tc_id=tc_id)
         api_logger.attach(page)
 
         artifacts = {

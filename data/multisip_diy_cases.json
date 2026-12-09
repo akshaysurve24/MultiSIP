@@ -932,5 +932,523 @@
       "url_contains": "/multi-sip/diy"
     },
     "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_011",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1042216027 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1042216027",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_012",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282450 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282450",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_013",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282449 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282449",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_014",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282448 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282448",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_015",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282451 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282451",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_016",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282445 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282445",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_POS_017",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Multi-SIP DIY with Add Distributor (ARN 115404, EUIN), 5 funds, T+6 date, Step-Up, and Folio 1049282447 redirects to Payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282447",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": true,
+      "accept_diy_terms": true,
+      "submit_start_sip": true
+    },
+    "expected": {
+      "selected_funds_count": 5,
+      "start_sip_enabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_015",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with ARN 115404, Execution Only unchecked, and no EUIN selected keeps Add Distributor button disabled (Folio 1042216027)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1042216027",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_016",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with invalid ARN 000000 keeps Add Distributor button disabled (Folio 1049282450)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282450",
+      "add_distributor": true,
+      "arn_code": "000000",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_017",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with empty ARN keeps Add Distributor button disabled (Folio 1049282449)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282449",
+      "add_distributor": true,
+      "arn_code": "",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_018",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with ARN 115404, Execution Only unchecked, and no EUIN selected keeps Add Distributor button disabled (Folio 1049282448)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282448",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_019",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with invalid ARN 999999 keeps Add Distributor button disabled (Folio 1049282451)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282451",
+      "add_distributor": true,
+      "arn_code": "999999",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_020",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with empty ARN keeps Add Distributor button disabled (Folio 1049282445)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282445",
+      "add_distributor": true,
+      "arn_code": "",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_DIY_NEG_021",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_diy"
+    ],
+    "scope": "diy_config",
+    "test_name": "Add Distributor with ARN 115404, Execution Only unchecked, and no EUIN selected keeps Add Distributor button disabled (Folio 1049282447)",
+    "inputs": {
+      "pan": "MULTISIP_PAN_ONE",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282447",
+      "add_distributor": true,
+      "arn_code": "115404",
+      "execution_only": false,
+      "select_euin_option": false,
+      "accept_diy_terms": true,
+      "submit_start_sip": false
+    },
+    "expected": {
+      "selected_funds_count": 4,
+      "add_distributor_disabled": true,
+      "url_contains": "/multi-sip/diy"
+    },
+    "enabled": true
   }
 ]

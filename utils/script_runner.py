@@ -9,6 +9,7 @@ from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_
 
 from config.urls import AppURLs
 from utils.allure_helper import generate_allure_report, now_ms, write_script_allure_result
+from utils.cookie_handler import get_chromium_launch_args, register_cookie_popup_handler
 from utils.env_loader import ENV_FILE_PATH, ScriptEnvData, load_script_env_data
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager
@@ -63,16 +64,18 @@ class ScriptRunner:
         self.browser = self._pw.chromium.launch(
             headless=self.headless,
             slow_mo=self.slow_mo,
-            args=["--start-maximized"],
+            args=get_chromium_launch_args(headless=self.headless),
         )
         self.context = self.browser.new_context(
             no_viewport=True,
             reduced_motion="reduce",
         )
+        self.context.clear_cookies()
         self.context.set_default_timeout(self.env_data.timeout_ms)
         self.tracer.start(self.context)
 
         self.page = self.context.new_page()
+        register_cookie_popup_handler(self.page, logger=self.logger)
         self.api_logger.attach(self.page)
         return self
 

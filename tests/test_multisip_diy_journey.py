@@ -54,6 +54,7 @@ def _execute_diy_config_case(
             confirm_add_funds_enabled = bool(expected[key])
             break
 
+    dist = MultiSipDiyPage.extract_distributor_config(inputs, expected)
     confirmed_funds = diy.configure_diy(
         funds=list(inputs["funds"]),
         sip_start_days=int(inputs.get("sip_start_days", 2)),
@@ -69,9 +70,17 @@ def _execute_diy_config_case(
         ),
         expected_confirm_add_funds_enabled=confirm_add_funds_enabled,
         click_custom_end_date=MultiSipDiyPage.should_click_custom_end_date(inputs, expected),
+        add_distributor_enabled=dist["enabled"],
+        arn_code=dist["arn_code"],
+        execution_only=dist["execution_only"],
+        euin=dist["euin"],
+        select_euin_option=dist["select_euin_option"],
+        submit_add_distributor=dist["submit"],
     )
 
     if not confirmed_funds:
+        if expected.get("add_distributor_disabled"):
+            diy.expect_add_distributor_disabled()
         if "url_contains" in expected:
             diy.expect_url_contains(str(expected["url_contains"]))
         return

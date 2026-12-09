@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 
 from playwright.sync_api import Locator, Page, expect
 
+from utils.cookie_handler import dismiss_cookie_popup_if_present
+
 if TYPE_CHECKING:
     from utils.logger import ExecutionLogger
     from utils.media_manager import MediaManager
@@ -40,9 +42,10 @@ class BasePage:
         return None
 
     def open_url(self, url: str) -> None:
-        """Navigate directly to a target URL."""
+        """Navigate directly to a target URL and reject/remove any visible cookie popup."""
         self.log_step(f"Navigating to {url}")
         self.page.goto(url, wait_until="domcontentloaded")
+        dismiss_cookie_popup_if_present(self.page, logger=self.logger, tc_id=self.tc_id)
 
     def expect_url_contains(self, fragment: str, timeout: int = 20000) -> None:
         """Assert using web-first expect() that the active page URL contains fragment."""

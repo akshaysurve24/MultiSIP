@@ -45,6 +45,15 @@ def _configure_diy_flow(
         )
 
     diy.select_folio(str(inputs["folio_number"]))
+    dist = MultiSipDiyPage.extract_distributor_config(inputs, expected)
+    if dist["enabled"]:
+        diy.add_distributor(
+            arn_code=dist["arn_code"],
+            execution_only=dist["execution_only"],
+            euin=dist["euin"],
+            select_euin_option=dist["select_euin_option"],
+            submit=dist["submit"],
+        )
 
 
 @pytest.mark.parametrize("test_case", TEST_PARAMS)
