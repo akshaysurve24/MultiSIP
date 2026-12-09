@@ -37,7 +37,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": false
+    "enabled": true
   },
   {
     "tc_id": "TC_POS_002",
