@@ -8,7 +8,7 @@
       "e2e"
     ],
     "scope": "e2e_multisip",
-    "test_name": "Minor under guardian folio-End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
+    "test_name": "Minor under guardian folio-End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1017996514 d BillDesk Success",
     "inputs": {
       "pan": "MULTISIP_PAN_THREE",
       "accept_login_terms": true,
@@ -105,7 +105,7 @@
       "step_up_frequency": "6 months",
       "step_up_by": "500",
       "step_up_max_amount": "30,900",
-      "folio_number": "1049282443",
+      "folio_number": "1049383444",
       "accept_diy_terms": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
@@ -181,7 +181,7 @@
         "ABSL Flexi Cap Fund"
       ],
       "sip_start_days": 6,
-      "step_up_enabled": true,
+      "step_up_enabled": false,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
       "step_up_max_amount": "30,900",

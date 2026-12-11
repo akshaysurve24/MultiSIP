@@ -29,28 +29,185 @@ class MultiSipPaymentPage(BasePage):
     def proceed_button(self) -> Locator:
         return self.page.get_by_role("button", name=re.compile(r"Proceed", re.I)).first
 
-    def expand_new_one_time_mandate(self, timeout: int = 15000) -> None:
-        """Expand outer One Time Mandate accordion if not already expanded."""
-        self.log_step("Expanding outter One Time Mandate (ROTM)")
-        if self.inner_mandate_section.is_visible():
-            return
-        outer = self.outer_mandate_section
-        expect(outer).to_be_visible(timeout=timeout)
-        outer.scroll_into_view_if_needed()
-        outer.click()
+    def _bank_button(self, bank_name: str) -> Locator:
+        """Return the locator for the bank selection button inside ROTM."""
+        return self.page.get_by_role("button", name=re.compile(re.escape(bank_name), re.I)).first
 
-    def expand_new_one_time_mandate_inner(self, timeout: int = 15000) -> None:
-        """Expand inner New One-Time Mandate section."""
-        self.log_step("Expanding inner New One-Time Mandate (ROTM)")
-        inner = self.inner_mandate_section
-        expect(inner).to_be_visible(timeout=timeout)
-        inner.scroll_into_view_if_needed()
-        inner.click()
+    def _is_numeric_mandate_visible(self) -> bool:
+        """Return True when a numeric mandate amount input is already visible."""
+        return (
+            self.mandate_amount_input.is_visible()
+            or self.page.locator("input[inputmode='numeric']").last.is_visible()
+        )
+
+    @staticmethod
+    def _is_trigger_expanded(trigger: Locator) -> bool:
+        """Return True if trigger or its closest button role ancestor is marked expanded."""
+        button = trigger.locator(
+            "xpath=ancestor-or-self::button[1] | ancestor-or-self::*[@role='button'][1]"
+        ).first
+        for candidate in (trigger, button):
+            try:
+                if candidate.count() == 0:
+                    continue
+                if (
+                    candidate.get_attribute("aria-expanded") == "true"
+                    or candidate.get_attribute("data-state") == "open"
+                ):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    def _wait_for_rotm_container(self, timeout: int = 15000) -> None:
+        """Wait for the Payment Preview ROTM container (collapsed or expanded) to render."""
+        container = (
+            self.outer_mandate_section.or_(self.inner_mandate_section)
+            .or_(self.mandate_amount_input)
+            .first
+        )
+        expect(container).to_be_visible(timeout=timeout)
+
+    def _is_outer_mandate_expanded(self) -> bool:
+        """Return True if the outer One Time Mandate accordion is already expanded."""
+        return (
+            self.inner_mandate_section.is_visible()
+            or self._is_numeric_mandate_visible()
+            or self._is_trigger_expanded(self.outer_mandate_section)
+        )
+
+    def _is_inner_mandate_expanded(self, bank_name: str | None = None) -> bool:
+        """Return True if the inner New One-Time Mandate form is already expanded."""
+        if self._is_numeric_mandate_visible() or self._is_trigger_expanded(self.inner_mandate_section):
+            return True
+        return bool(bank_name and self._bank_button(bank_name).is_visible())
+
+    def _run_with_retries(
+        self,
+        initial_step: Callable[[], None],
+        retry_step: Callable[[], None],
+        retries: int,
+        context_label: str,
+        retry_message: Callable[[int], str] | None = None,
+    ) -> None:
+        """Execute an initial step and retry up to `retries` times on failure."""
+        max_attempts = max(1, retries + 1)
+        for attempt in range(max_attempts):
+            try:
+                if attempt == 0:
+                    initial_step()
+                else:
+                    message = (
+                        retry_message(attempt)
+                        if retry_message is not None
+                        else (
+                            f"{context_label} not reached/visible; retrying from "
+                            f"expand_new_one_time_mandate() ({attempt}/{retries})"
+                        )
+                    )
+                    self.log_step(message)
+                    retry_step()
+                return
+            except Exception as exc:
+                if attempt >= max_attempts - 1:
+                    raise
+                if self.logger:
+                    self.logger.warn(
+                        f"{context_label} attempt {attempt + 1} failed ({type(exc).__name__}); retrying",
+                        tc_id=self.tc_id,
+                    )
+
+    def _expand_accordion_section(
+        self,
+        *,
+        trigger: Locator,
+        is_expanded: Callable[[], bool],
+        expand_label: str,
+        skip_label: str,
+        retry_context: str,
+        verify_locator: Locator | None = None,
+        timeout: int = 15000,
+        retries: int = 2,
+        verify_timeout: int = 5000,
+    ) -> bool:
+        """Skip clicking when already expanded; otherwise click with verification and retries."""
+        if is_expanded():
+            self.log_step(skip_label)
+            return False
+
+        def _click_and_verify() -> None:
+            # Re-check right before clicking so late async rendering does not toggle open state closed.
+            if is_expanded():
+                return
+            expect(trigger).to_be_visible(timeout=timeout)
+            trigger.scroll_into_view_if_needed()
+            trigger.click()
+            if verify_locator is not None:
+                expect(verify_locator).to_be_visible(timeout=verify_timeout)
+
+        def _initial_expand() -> None:
+            self.log_step(expand_label)
+            _click_and_verify()
+
+        self._run_with_retries(
+            initial_step=_initial_expand,
+            retry_step=_click_and_verify,
+            retries=retries,
+            context_label=retry_context,
+            retry_message=lambda attempt: f"{expand_label} not expanded; retrying ({attempt}/{retries})",
+        )
+        return True
+
+    def expand_new_one_time_mandate(
+        self,
+        timeout: int = 15000,
+        retries: int = 2,
+        verify_timeout: int = 8000,
+    ) -> bool:
+        """Skip if outer One Time Mandate is already expanded; otherwise expand with retry logic."""
+        self._wait_for_rotm_container(timeout=timeout)
+        return self._expand_accordion_section(
+            trigger=self.outer_mandate_section,
+            is_expanded=self._is_outer_mandate_expanded,
+            expand_label="Expanding outer One Time Mandate (ROTM)",
+            skip_label="One Time Mandate (ROTM) already expanded; skipping",
+            retry_context="expand_new_one_time_mandate",
+            verify_locator=self.inner_mandate_section.or_(self.mandate_amount_input).first,
+            timeout=timeout,
+            retries=retries,
+            verify_timeout=verify_timeout,
+        )
+
+    def expand_new_one_time_mandate_inner(
+        self,
+        timeout: int = 15000,
+        retries: int = 2,
+        verify_timeout: int = 10000,
+        bank_name: str | None = None,
+    ) -> bool:
+        """Skip if inner New One-Time Mandate is already expanded; otherwise expand with retry logic."""
+        expect(self.inner_mandate_section.or_(self.mandate_amount_input).first).to_be_visible(
+            timeout=timeout
+        )
+        verify_target = (
+            self._bank_button(bank_name).or_(self.mandate_amount_input).first if bank_name else None
+        )
+        return self._expand_accordion_section(
+            trigger=self.inner_mandate_section,
+            is_expanded=lambda: self._is_inner_mandate_expanded(bank_name=bank_name),
+            expand_label="Expanding inner New One-Time Mandate (ROTM)",
+            skip_label="Inner New One-Time Mandate (ROTM) already expanded; skipping",
+            retry_context="expand_new_one_time_mandate_inner",
+            verify_locator=verify_target,
+            timeout=timeout,
+            retries=retries,
+            verify_timeout=verify_timeout,
+        )
 
     def _select_bank_once(self, bank_name: str, timeout: int = 10000) -> None:
         """Wait for the bank button to appear and click it once."""
         self.log_step(f"Selecting mandate bank: {bank_name}")
-        bank_btn = self.page.get_by_role("button", name=re.compile(re.escape(bank_name), re.I)).first
+        bank_btn = self._bank_button(bank_name)
         expect(bank_btn).to_be_visible(timeout=timeout)
         bank_btn.scroll_into_view_if_needed()
         bank_btn.click()
@@ -62,8 +219,14 @@ class MultiSipPaymentPage(BasePage):
         bank_timeout: int = 10000,
     ) -> None:
         """Run one attempt from outer ROTM expansion through optional bank selection."""
-        self.expand_new_one_time_mandate()
-        self.expand_new_one_time_mandate_inner(timeout=inner_timeout)
+        # Inner retry count stays 0 here because _retry_rotm_flow owns outer retries.
+        self.expand_new_one_time_mandate(retries=0)
+        self.expand_new_one_time_mandate_inner(
+            timeout=inner_timeout,
+            retries=0,
+            verify_timeout=bank_timeout,
+            bank_name=bank_name,
+        )
         if bank_name:
             self._select_bank_once(bank_name, timeout=bank_timeout)
 
@@ -75,26 +238,12 @@ class MultiSipPaymentPage(BasePage):
         context_label: str,
     ) -> None:
         """Execute an initial ROTM step and retry from expand_new_one_time_mandate() on failure."""
-        max_attempts = max(1, retries + 1)
-        for attempt in range(max_attempts):
-            try:
-                if attempt == 0:
-                    initial_step()
-                else:
-                    self.log_step(
-                        f"{context_label} not reached/visible; retrying from "
-                        f"expand_new_one_time_mandate() ({attempt}/{retries})"
-                    )
-                    retry_step()
-                return
-            except Exception as exc:
-                if attempt >= max_attempts - 1:
-                    raise
-                if self.logger:
-                    self.logger.warn(
-                        f"{context_label} attempt {attempt + 1} failed ({type(exc).__name__}); retrying",
-                        tc_id=self.tc_id,
-                    )
+        self._run_with_retries(
+            initial_step=initial_step,
+            retry_step=retry_step,
+            retries=retries,
+            context_label=context_label,
+        )
 
     def select_bank(
         self,

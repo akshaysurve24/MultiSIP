@@ -44,14 +44,14 @@ python -m pytest tests/DDjason_jounrey.py --env UAT
 python -m pytest -m "positive and e2e" --env UAT
 
 # Run positive E2E cases in headed slow-motion mode:
-python -m pytest -m "positive and e2e" --run-headless=false --run-slowmo=500 --env UAT
+python -m pytest -m "positive and e2e" --run-headless=false reruns 1 --env UAT
 
 # Run positive E2E cases with limited concurrency:
 python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 4 --env UAT
 
 # Run a single E2E test case (no reruns, headed):
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
-python -m pytest -k "TC_POS_002" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_POS_005" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
 # 5. LOGIN-ONLY JOURNEY TILL CONTINUE (tests/test_login_journey.py | data/login_cases.json)
@@ -85,7 +85,7 @@ python -m pytest -m "multisip_diy and boundary" --env UAT
 python -m pytest -m "multisip_diy and smoke" --env UAT
 
 # Run a single Multi-SIP DIY test case:
-python -m pytest -k "TC_DIY_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
 python -m pytest -k "TC_DIY_NEG_001" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
@@ -94,7 +94,7 @@ python -m pytest -k "TC_DIY_NEG_001" --run-headless=false --reruns 0 --env UAT
 # Run all Multi-SIP Payment page cases sequentially or in parallel:
 python -m pytest tests/test_multisip_payment_journey.py --env UAT
 python -m pytest tests/test_multisip_payment_journey.py -n 2 --reruns 2 --env UAT
-python -m pytest tests/test_endtoend_jounrey.py -n 2 --reruns 2 --env UAT
+python -m pytest tests/test_endtoend_journey.py -n 0 --reruns 1 --env UAT
 
 
 # Filter Multi-SIP Payment cases by category or smoke marker:

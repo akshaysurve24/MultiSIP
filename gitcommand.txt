@@ -1,0 +1,56 @@
+**********Git daily working - commit message and feature branch sub name any required******************
+ 
+Before Start working in git. Run this command daily
+ 
+git status
+git branch
+ 
+ 
+**********************************
+ 
+1.Create feature branch to test new feature-
+(Old command)-
+git checkout -b feature/feature-name-any  
+(with -b is like create new branch and switch)
+or
+(Modern command) -
+git switch -c feature/feature-name-any  
+(with -c is like create new branch and switch)
+ 
+2.make changes and commit to the feature branch -
+git add .
+git commit -m "commit message"
+git push -u origin feature/feature-name-any
+ 
+3.execute test suits and check results and keep on working in the feature branch until it is passed.
+ 
+4. now once passed or working code then switch to the main branch.
+(Older command )
+git checkout main (without -b is the only switch )
+Or we can also use -
+(modern command)
+Git switch main  
+ 
+5. Update main branch to your local repository for  cross verify
+git pull origin main
+ 
+6. now merge the feature branch with the main branch .
+git merge feature/feature-name-any
+ 
+7.once we merge changes in the main branch .then push the main branch to GitHub for final save -
+git push origin main
+ 
+8.delete the feature branch-
+git branch -d feature/feature-name-any
+ 
+and repeat the same process for every feature from start step 1 from creating a feature branch ..
+ 
+**************************************
+To restore you last any commit by commit  hash code.
+ 
+Make sure you are on  the main branch or any working branch where you have pushed the last working code
+ 
+git reset --hard b234567(commit hash code)
+ 
+ 
+*********** End************************
