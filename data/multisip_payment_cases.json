@@ -1,7 +1,7 @@
 [
   {
     "tc_id": "TC_PAY_POS_001",
-    "browser": "both",
+    "browser": "edge",
     "category": "positive",
     "markers": [
       "multisip_payment",
@@ -14,9 +14,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "25000",
@@ -52,7 +52,7 @@
       "step_up_frequency": "6 months",
       "step_up_by": "500",
       "step_up_max_amount": "30,900",
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "70000",
@@ -78,9 +78,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "initial_invalid_amount": "0",
@@ -95,7 +95,7 @@
   },
   {
     "tc_id": "TC_PAY_NEG_001",
-    "browser": "both",
+    "browser": "chromium",
     "category": "negative",
     "markers": [
       "multisip_payment",
@@ -106,14 +106,16 @@
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": null,
-      "mandate_amount": null,
+      "mandate_amount": " ",
       "click_proceed": false
     },
     "expected": {
@@ -136,12 +138,12 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
-      "mandate_amount": null,
+      "mandate_amount": " ",
       "click_proceed": false
     },
     "expected": {
@@ -162,11 +164,13 @@
       "pan": "MULTISIP_PAN_ONE",
       "otp": "MULTISIP_OTP",
       "funds": [
-        "ABSL Gold Fund"
+        "ABSL Gold Fund",
+        "ABSL Flexi Cap Fund",
+        "ABSL Infrastructure Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 5,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "",
@@ -192,9 +196,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "   ",
@@ -221,9 +225,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "0",
@@ -249,9 +253,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "0000",
@@ -277,9 +281,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "abc",
@@ -305,9 +309,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "!@#$",
@@ -333,9 +337,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "9999999",
@@ -362,9 +366,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "10000000",
@@ -390,9 +394,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "12345678",
@@ -418,9 +422,9 @@
       "funds": [
         "ABSL Gold Fund"
       ],
-      "sip_start_days": 2,
+      "sip_start_days": 7,
       "step_up_enabled": false,
-      "folio_number": "1049282443",
+      "folio_number": "1049282447",
       "expand_rotm": true,
       "bank_name": "STATE BANK OF INDIA",
       "mandate_amount": "0000000",
