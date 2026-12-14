@@ -60,6 +60,10 @@ def build_pytest_params(filename: str) -> list[Any]:
                 seen_marks.add(marker_name)
                 base_marks.append(getattr(pytest.mark, marker_name))
 
+        timeout_seconds = case.get("timeout_seconds")
+        if timeout_seconds is not None and int(timeout_seconds) > 0:
+            base_marks.append(pytest.mark.timeout(int(timeout_seconds)))
+
         target_browsers = parse_case_browsers(case.get("browser"), tc_id=tc_id)
         is_multi_browser = len(target_browsers) > 1
 

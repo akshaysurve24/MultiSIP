@@ -144,20 +144,34 @@ def test_multisip_json_journey(
         diy.expect_url_contains(str(expected["url_contains"]))
         return
 
-    payment.configure_rotm_mandate(
-        bank_name=str(inputs["bank_name"]),
-        mandate_amount=str(inputs["mandate_amount"]),
-    )
+    payment_mode = str(inputs.get("payment_mode", "rotm")).strip().lower()
+    is_rupi = payment_mode in {"rupi", "rupu", "upi_autopay"}
 
-    if scope == "payment_invalid_amount":
-        payment.expect_proceed_disabled_or_validation()
-        return
+    if is_rupi:
+        payment.configure_upi_autopay(
+            bank_name=str(inputs.get("bank_name", "HDFC BANK")),
+        )
+        payment.click_upi_proceed()
+        payment.wait_for_upi_qr_and_success(
+            scan_timeout=int(inputs.get("qr_scan_timeout_ms", 600000)),
+        )
+        status = "success"
+    else:
+        payment.configure_rotm_mandate(
+            bank_name=str(inputs["bank_name"]),
+            mandate_amount=str(inputs["mandate_amount"]),
+        )
 
-    payment.click_proceed()
+        if scope == "payment_invalid_amount":
+            payment.expect_proceed_disabled_or_validation()
+            return
 
-    status = str(inputs["billdesk_status"])
+        payment.click_proceed()
+        status = str(inputs["billdesk_status"])
+
     if status.lower() == "success":
-        billdesk.complete_simulation(status=status, expected_url_fragment="/multi-sip/success")
+        if not is_rupi:
+            billdesk.complete_simulation(status=status, expected_url_fragment="/multi-sip/success")
         success.verify_success_page()
         success.extract_and_save_transaction(
             folio_number=str(inputs["folio_number"]),

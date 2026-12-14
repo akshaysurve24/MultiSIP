@@ -1,4 +1,4 @@
-"""Multi-SIP Payment Preview Page Object (ROTM / Bank Mandate)."""
+"""Multi-SIP Payment Preview Page Object (ROTM / UPI Autopay Mandate)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pages.base_page import BasePage
 
 
 class MultiSipPaymentPage(BasePage):
-    """Handles New One-Time Mandate expansion, bank selection, amount input, and Proceed."""
+    """Handles ROTM / UPI Autopay mandate expansion, bank selection, amount input, Proceed, and QR wait."""
 
     @property
     def outer_mandate_section(self) -> Locator:
@@ -28,6 +28,44 @@ class MultiSipPaymentPage(BasePage):
     @property
     def proceed_button(self) -> Locator:
         return self.page.get_by_role("button", name=re.compile(r"Proceed", re.I)).first
+
+    @property
+    def upi_autopay_button(self) -> Locator:
+        exact_btn = self.page.get_by_role("button", name="UPI Autopay", exact=True).first
+        text_btn = (
+            self.page.locator("button")
+            .filter(has=self.page.get_by_text("UPI Autopay", exact=True))
+            .first
+        )
+        return exact_btn.or_(text_btn).first
+
+    @property
+    def new_upi_autopay_button(self) -> Locator:
+        exact_btn = self.page.get_by_role("button", name="New UPI autopay", exact=True).first
+        exact_text_btn = (
+            self.page.locator("button")
+            .filter(has=self.page.get_by_text("New UPI autopay", exact=True))
+            .first
+        )
+        ci_text = self.page.get_by_text(re.compile(r"^\s*New\s+UPI\s+autopay\s*$", re.I)).first
+        return exact_btn.or_(exact_text_btn).or_(ci_text).first
+
+    @property
+    def upi_select_bank_label(self) -> Locator:
+        return self.page.get_by_text("Select Bank Account", exact=True).first
+
+    @property
+    def upi_qr_indicator(self) -> Locator:
+        qr_text = self.page.get_by_text(
+            re.compile(
+                r"(?:Scan.*QR|UPI\s*QR|QR\s*Code|Pay\s*(?:using|with|via)\s*UPI|Approve.*UPI|\b\d{1,2}:\d{2}\b)",
+                re.I,
+            )
+        )
+        qr_media = self.page.locator(
+            "canvas, img[src*='qr' i], img[alt*='qr' i], [aria-label*='qr' i]"
+        )
+        return qr_text.or_(qr_media).first
 
     def _bank_button(self, bank_name: str) -> Locator:
         """Return the locator for the bank selection button inside ROTM."""
@@ -314,3 +352,180 @@ class MultiSipPaymentPage(BasePage):
         else:
             self.proceed_button.click()
             self.expect_url_contains("/multi-sip/payment", timeout=5000)
+
+    def _wait_for_upi_container(self, timeout: int = 15000) -> None:
+        """Wait for the Payment Preview UPI Autopay section (collapsed or expanded) to render."""
+        container = (
+            self.upi_autopay_button.or_(self.new_upi_autopay_button)
+            .or_(self.upi_select_bank_label)
+            .first
+        )
+        expect(container).to_be_visible(timeout=timeout)
+
+    def _is_upi_outer_expanded(self) -> bool:
+        """Return True when the outer UPI Autopay section is already expanded."""
+        return (
+            self.new_upi_autopay_button.is_visible()
+            or self.upi_select_bank_label.is_visible()
+            or self._is_trigger_expanded(self.upi_autopay_button)
+        )
+
+    def _is_upi_inner_expanded(self) -> bool:
+        """Return True when the inner New UPI autopay section is already expanded."""
+        return (
+            self.upi_select_bank_label.is_visible()
+            or self._is_trigger_expanded(self.new_upi_autopay_button)
+        )
+
+    def _resolve_upi_select_bank_trigger(self) -> Locator:
+        """Return the interactive wrapper around the pointer-events-none Select Bank Account label."""
+        label = self.upi_select_bank_label
+        interactive = label.locator(
+            "xpath=ancestor::button[1] | ancestor::*[@role='button' or @role='combobox'][1]"
+        ).first
+        if interactive.count() > 0 and interactive.is_visible():
+            return interactive
+        for role_name in ("combobox", "button"):
+            role_match = self.page.get_by_role(
+                role_name, name=re.compile(r"Select Bank Account", re.I)
+            ).first
+            if role_match.count() > 0 and role_match.is_visible():
+                return role_match
+        return label.locator("xpath=..").first
+
+    def _upi_bank_option(self, bank_name: str) -> Locator:
+        """Return a web-first locator matching bank_name in an open popup list or visible buttons."""
+        pattern = re.compile(re.escape(bank_name), re.I)
+        popup = self.page.locator("[role='dialog']:visible, [role='listbox']:visible").last
+        popup_option = (
+            popup.get_by_role("button", name=pattern)
+            .or_(popup.get_by_role("option", name=pattern))
+            .or_(popup.get_by_text(pattern))
+        )
+        visible_button = self.page.locator("button:visible").filter(has_text=pattern)
+        return popup_option.or_(visible_button).last
+
+    def _resolve_upi_proceed_button(self) -> Locator:
+        """Return the visible Proceed button labeled for UPI Autopay payment submission."""
+        labeled_visible = self.page.locator("button[aria-label='Proceed to payment']:visible")
+        labeled_role = self.page.get_by_role("button", name="Proceed to payment")
+        return labeled_visible.or_(labeled_role).or_(self.proceed_button).last
+
+    def expand_upi_autopay(
+        self,
+        timeout: int = 15000,
+        retries: int = 2,
+        verify_timeout: int = 3000,
+    ) -> bool:
+        """Click 'UPI Autopay' button and wait up to 3s for inner expand, retrying if needed."""
+        self._wait_for_upi_container(timeout=timeout)
+        return self._expand_accordion_section(
+            trigger=self.upi_autopay_button,
+            is_expanded=self._is_upi_outer_expanded,
+            expand_label="Expanding outer UPI Autopay section",
+            skip_label="UPI Autopay already expanded; skipping",
+            retry_context="expand_upi_autopay",
+            verify_locator=self.new_upi_autopay_button.or_(self.upi_select_bank_label).first,
+            timeout=timeout,
+            retries=retries,
+            verify_timeout=verify_timeout,
+        )
+
+    def expand_new_upi_autopay(
+        self,
+        timeout: int = 15000,
+        retries: int = 2,
+        verify_timeout: int = 3000,
+    ) -> bool:
+        """Click 'New UPI autopay' trigger and verify 'Select Bank Account' becomes visible."""
+        expect(self.new_upi_autopay_button.or_(self.upi_select_bank_label).first).to_be_visible(
+            timeout=timeout
+        )
+        return self._expand_accordion_section(
+            trigger=self.new_upi_autopay_button,
+            is_expanded=self._is_upi_inner_expanded,
+            expand_label="Expanding inner New UPI autopay section",
+            skip_label="Inner New UPI autopay already expanded; skipping",
+            retry_context="expand_new_upi_autopay",
+            verify_locator=self.upi_select_bank_label,
+            timeout=timeout,
+            retries=retries,
+            verify_timeout=verify_timeout,
+        )
+
+    def _select_upi_bank_once(self, bank_name: str, timeout: int = 10000) -> None:
+        """Open the 'Select Bank Account' popup list and click the target bank button."""
+        self.log_step(f"Opening 'Select Bank Account' dropdown for UPI Autopay ({bank_name})")
+        expect(self.upi_select_bank_label).to_be_visible(timeout=timeout)
+        trigger = self._resolve_upi_select_bank_trigger()
+        trigger.scroll_into_view_if_needed()
+        trigger.click()
+
+        self.log_step(f"Selecting UPI Autopay bank from popup list: {bank_name}")
+        bank_option = self._upi_bank_option(bank_name)
+        expect(bank_option).to_be_visible(timeout=timeout)
+        bank_option.scroll_into_view_if_needed()
+        bank_option.click()
+        self.capture_step_screenshot("payment_upi_bank_selected")
+
+    def _expand_and_select_upi_bank_once(
+        self,
+        bank_name: str,
+        inner_timeout: int = 15000,
+        bank_timeout: int = 10000,
+    ) -> None:
+        """Run one full attempt from UPI Autopay expansion through popup bank selection."""
+        # Inner retries stay 0 here because _run_with_retries owns outer retries.
+        self.expand_upi_autopay(retries=0)
+        self.expand_new_upi_autopay(timeout=inner_timeout, retries=0)
+        self._select_upi_bank_once(bank_name, timeout=bank_timeout)
+
+    def configure_upi_autopay(
+        self,
+        bank_name: str = "HDFC BANK",
+        retries: int = 2,
+    ) -> None:
+        """Expand UPI Autopay, open New UPI autopay, and choose bank from popup with retries."""
+        self._run_with_retries(
+            initial_step=lambda: self._expand_and_select_upi_bank_once(bank_name),
+            retry_step=lambda: self._expand_and_select_upi_bank_once(bank_name),
+            retries=retries,
+            context_label=f"configure_upi_autopay({bank_name})",
+            retry_message=lambda attempt: (
+                f"UPI Autopay inner/bank selector not visible; retrying from "
+                f"expand_upi_autopay() ({attempt}/{retries})"
+            ),
+        )
+
+    def click_upi_proceed(self, timeout: int = 15000) -> None:
+        """Wait for enabled 'Proceed to payment' button and click it for UPI Autopay."""
+        self.log_step("Clicking Proceed to UPI Autopay QR page")
+        proceed_btn = self._resolve_upi_proceed_button()
+        expect(proceed_btn).to_be_visible(timeout=timeout)
+        expect(proceed_btn).to_be_enabled(timeout=timeout)
+        self.capture_step_screenshot("payment_upi_before_proceed")
+        proceed_btn.click()
+
+    def wait_for_upi_qr_and_success(
+        self,
+        qr_appear_timeout: int = 25000,
+        scan_timeout: int = 600000,
+    ) -> None:
+        """Assert the UPI QR screen appears and wait up to 10 min for manual scan to /multi-sip/success."""
+        self.log_step("Verifying UPI QR code page displayed")
+        payment_re = re.compile(r"/multi-sip/payment/?(?:[?#].*)?$", re.IGNORECASE)
+        qr_or_success = (
+            self.upi_qr_indicator.or_(self.page.get_by_role("button", name="Track Status"))
+            .or_(self.page.get_by_text(re.compile(r"Transaction\s*Reference\s*No\.?", re.I)))
+            .first
+        )
+        try:
+            expect(qr_or_success).to_be_visible(timeout=qr_appear_timeout)
+        except AssertionError:
+            expect(self.page).not_to_have_url(payment_re, timeout=5000)
+
+        self.capture_step_screenshot("upi_qr_code_page")
+        self.log_step(
+            f"Waiting up to {scan_timeout // 1000}s for manual UPI QR scan redirect to /multi-sip/success"
+        )
+        self.expect_url_contains("/multi-sip/success", timeout=scan_timeout)

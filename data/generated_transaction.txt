@@ -31,3 +31,14 @@ Folio No: 1042216027 | Transaction No: SIP000005290 | Source: tests | ID: TC_POS
 Folio No: 1049282452 | Transaction No: SIP000005291 | Source: tests | ID: TC_POS_010 | Env: UAT | Timestamp: 2026-12-11 15:13:35
 Folio No: 1049282448 | Transaction No: SIP000005292 | Source: tests | ID: TC_POS_016 | Env: UAT | Timestamp: 2026-12-11 15:14:00
 Folio No: 1049282445 | Transaction No: SIP000005293 | Source: tests | ID: TC_POS_018 | Env: UAT | Timestamp: 2026-12-11 15:17:23
+Folio No: 1049282445 | Transaction No: SIP000005296 | Source: tests | ID: TC_POS_002 | Env: UAT | Timestamp: 2026-12-11 15:39:09
+Folio No: 1049282446 | Transaction No: SIP000005298 | Source: tests | ID: TC_POS_004 | Env: UAT | Timestamp: 2026-12-11 15:41:32
+Folio No: 1042216027 | Transaction No: SIP000005299 | Source: tests | ID: TC_POS_013 | Env: UAT | Timestamp: 2026-12-11 15:47:17
+Folio No: 1049282450 | Transaction No: SIP000005301 | Source: tests | ID: TC_POS_014 | Env: UAT | Timestamp: 2026-12-11 15:49:53
+Folio No: 1049282448 | Transaction No: SIP000005305 | Source: tests | ID: TC_POS_016 | Env: UAT | Timestamp: 2026-12-11 15:52:34
+Folio No: 1049282451 | Transaction No: SIP000005306 | Source: tests | ID: TC_POS_017 | Env: UAT | Timestamp: 2026-12-11 15:54:25
+Folio No: 1049282447 | Transaction No: SIP000005308 | Source: tests | ID: TC_POS_006 | Env: UAT | Timestamp: 2026-12-11 16:04:22
+Folio No: 1049282448 | Transaction No: SIP000005309 | Source: tests | ID: TC_POS_007 | Env: UAT | Timestamp: 2026-12-11 16:05:07
+Folio No: 1049282452 | Transaction No: SIP000005321 | Source: tests | ID: TC_POS_010 | Env: UAT | Timestamp: 2026-12-11 17:46:32
+Folio No: 1049282445 | Transaction No: SIP000005332 | Source: tests | ID: TC_RUPI_POS_001 | Env: UAT | Timestamp: 2026-12-14 12:15:21
+Folio No: 1049282445 | Transaction No: SIP000005333 | Source: tests | ID: TC_ROTM_POS_002 | Env: UAT | Timestamp: 2026-12-14 12:25:27
