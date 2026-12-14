@@ -104,8 +104,8 @@ python -m pytest -m "multisip_payment and boundary" --env UAT
 python -m pytest -m "multisip_payment and smoke" --env UAT
 
 # Run a single Multi-SIP Payment test case:
-python -m pytest -k "TC_PAY_POS_001" --run-headless=false --reruns 0 --env UAT
-python -m pytest -k "TC_PAY_NEG_005" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_RUPI_POS_001" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_ROTM_POS_002" --run-headless=false --reruns 0 --env UAT
 
 # Run both Multi-SIP DIY and Payment suites together:
 python -m pytest tests/test_multisip_diy_journey.py tests/test_multisip_payment_journey.py -n 4 --reruns 2 --env UAT

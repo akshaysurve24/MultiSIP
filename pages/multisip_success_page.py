@@ -38,7 +38,7 @@ class MultiSipSuccessPage(BasePage):
         """Assert Multi-SIP success URL and primary action buttons are visible."""
         self.expect_url_contains("/multi-sip/success", timeout=20000)
         expect(self.track_status_button).to_be_visible(timeout=15000)
-        self.capture_step_screenshot("multisip_success_page")
+        self.capture_step_screenshot("multisip_success_page", mark_for_allure=True)
 
     def extract_transaction_reference(self, timeout: int = 15000) -> str:
         """Extract the unique Transaction Reference No. (e.g., SIP000004766) from the Success page."""
@@ -62,6 +62,7 @@ class MultiSipSuccessPage(BasePage):
             if match:
                 txn_no = match.group(1).strip()
                 self.log_step(f"Extracted Transaction Reference No.: {txn_no}")
+                self.capture_step_screenshot("transaction_generated", mark_for_allure=True)
                 return txn_no
 
         raise AssertionError("Unable to extract Transaction Reference No. from Success page.")

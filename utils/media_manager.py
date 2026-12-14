@@ -45,12 +45,14 @@ class MediaManager:
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
         self.screenshots: list[Path] = []
+        self.allure_screenshot: Path | None = None
 
     def capture_screenshot(
         self,
         page: Page,
         step_name: str,
         outcome: str | None = None,
+        mark_for_allure: bool = False,
     ) -> Path | None:
         """Capture a full-page screenshot with animations disabled."""
         if page.is_closed():
@@ -72,6 +74,8 @@ class MediaManager:
                 animations="disabled",
             )
             self.screenshots.append(target_path)
+            if mark_for_allure:
+                self.allure_screenshot = target_path
             return target_path
         except Exception:
             return None

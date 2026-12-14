@@ -35,10 +35,14 @@ class BasePage:
         if self.logger:
             self.logger.step(message, tc_id=self.tc_id)
 
-    def capture_step_screenshot(self, label: str) -> Path | None:
+    def capture_step_screenshot(self, label: str, mark_for_allure: bool = False) -> Path | None:
         """Capture a full-page screenshot via MediaManager if available."""
         if self.media:
-            return self.media.capture_screenshot(self.page, step_name=label)
+            return self.media.capture_screenshot(
+                self.page,
+                step_name=label,
+                mark_for_allure=mark_for_allure,
+            )
         return None
 
     def open_url(self, url: str) -> None:

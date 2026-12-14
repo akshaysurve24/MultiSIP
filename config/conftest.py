@@ -499,9 +499,18 @@ def test_artifacts(
         yield artifacts
     finally:
         outcome = _resolve_outcome(request.node)
-        final_shot: Path | None = None
-        if page is not None:
-            final_shot = media.capture_screenshot(page, step_name="final_state", outcome=outcome)
+        if outcome == "PASS" and media.allure_screenshot and media.allure_screenshot.exists():
+            # Attach the transaction-generated page screenshot instead of post-Back-to-Home dashboard.
+            final_shot = media.allure_screenshot
+            shot_name = f"{attempt_label}_{outcome}_transaction_screenshot"
+        else:
+            final_shot = (
+                media.capture_screenshot(page, step_name="final_state", outcome=outcome)
+                if page is not None
+                else None
+            )
+            shot_name = f"{attempt_label}_{outcome}_screenshot"
+
         execution_logger.outcome(
             outcome,
             f"Completed attempt {attempt} on {browser_display} with status {outcome}",
@@ -517,7 +526,7 @@ def test_artifacts(
         if final_shot and final_shot.exists():
             allure.attach.file(
                 str(final_shot),
-                name=f"{attempt_label}_{outcome}_screenshot",
+                name=shot_name,
                 attachment_type=allure.attachment_type.PNG,
             )
         if trace_path and trace_path.exists():
