@@ -807,7 +807,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_021",
@@ -850,7 +850,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_022",
@@ -893,7 +893,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_023",
@@ -936,7 +936,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_024",
@@ -979,7 +979,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_025",
@@ -1022,7 +1022,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_POS_026",
@@ -1056,6 +1056,446 @@
       "execution_only": false,
       "accept_diy_terms": true,
       "bank_name": "STATE BANK OF INDIA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": false
+  },
+  {
+    "tc_id": "TC_POS_027",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282369",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_028",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282371 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282371",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_029",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282372",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_030",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 21 - Tax Status NRI/NRE - Folio 1049282373 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282373",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_031",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 76 - Tax Status PIO - Folio 1049282375 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282375",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_032",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 70 - Tax Status PIO - Folio 1049282374 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282374",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_033",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 2 - Tax Status Resident Minor Under Guardian - Folio 1049282376 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282376",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_034",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282379 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282379",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_035",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282377 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282377",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_036",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 27 - Tax Status NRI-NRE Minor Under Guardian - Folio 1049282380 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282380",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
+      "mandate_amount": "70000",
+      "billdesk_status": "Success"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_POS_037",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282382",
+      "accept_diy_terms": true,
+      "bank_name": "BANK OF MAHARSHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },

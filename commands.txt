@@ -94,7 +94,7 @@ python -m pytest -k "TC_DIY_NEG_001" --run-headless=false --reruns 0 --env UAT
 # Run all Multi-SIP Payment page cases sequentially or in parallel:
 python -m pytest tests/test_multisip_payment_journey.py --env UAT
 python -m pytest tests/test_multisip_payment_journey.py -n 2 --reruns 2 --env UAT
-python -m pytest tests/test_endtoend_journey.py -n 0 --reruns 1 --env UAT
+python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 1 --env UAT
 
 
 # Filter Multi-SIP Payment cases by category or smoke marker:
