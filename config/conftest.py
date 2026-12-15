@@ -38,6 +38,9 @@ _BROWSER_ALIASES: dict[str, str] = {
     "msedge": "edge",
     "firefox": "firefox",
     "ff": "firefox",
+    "f": "firefox",
+    "c": "chromium","chrome",
+    "e": "edge","msedge"
 }
 
 
