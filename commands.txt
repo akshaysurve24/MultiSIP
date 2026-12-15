@@ -3,18 +3,100 @@
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. INSTALLATION & SETUP
+# 1. PYTHON, VIRTUAL ENVIRONMENT & PLAYWRIGHT INSTALLATION (END-TO-END SETUP)
 # ------------------------------------------------------------------------------
-pip install -r config/requirements.txt
-playwright install chromium
-playwright install firefox
-# Optional (if Microsoft Edge is not already installed on Windows):
-# playwright install msedge
-# Optional (for official Allure CLI rendering; built-in HTML fallback works without Java):
+# Step 1.1: Verify Python 3.10+ (tested on Python 3.13) and pip are installed:
+python --version
+python -m pip --version
+# Windows (if Python is not installed yet, or install from python.org with "Add to PATH"):
+# winget install Python.Python.3.13
+
+# Step 1.2: Navigate to the project root folder:
+cd d:\PW_Scripts\New_portal\MultiSIP
+
+# Step 1.3: Create a project virtual environment (.venv):
+python -m venv .venv
+# Windows fallback if multiple Python versions exist:
+# py -3 -m venv .venv
+
+# Step 1.4: Activate the virtual environment:
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# If PowerShell blocks script activation, run once for your user:
+# Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+# Windows Command Prompt (CMD):
+# .venv\Scripts\activate.bat
+# Git Bash / macOS / Linux:
+# source .venv/Scripts/activate
+
+# Confirm the active python executable is inside .venv:
+python -c "import sys; print(sys.executable)"
+
+# Step 1.5: Upgrade pip and install all framework dependencies (config/requirements.txt):
+python -m pip install --upgrade pip
+python -m pip install -r config/requirements.txt
+
+# Step 1.6: Install Playwright browser binaries:
+python -m playwright install chromium
+python -m playwright install firefox
+# Optional (Microsoft Edge, if not already installed on Windows):
+# python -m playwright install msedge
+# Optional (install all default Playwright browsers in one command):
+# python -m playwright install
+# Linux/CI only (installs OS shared libraries required by browsers):
+# python -m playwright install --with-deps chromium firefox
+
+# Step 1.7: Optional Allure CLI (for `allure open`; built-in HTML compiler works without Java):
 # winget install Qameta.Allure
+# allure --version
 
 # ------------------------------------------------------------------------------
-# 2. STANDALONE VISUAL HEADED SLOW-MOTION SCRIPT (Uses config/.env strictly)
+# 2. ENVIRONMENT & .env CONFIGURATION (config/.env)
+# ------------------------------------------------------------------------------
+# Step 2.1: Create local config/.env from the tracked template (config/.env is gitignored):
+# Windows PowerShell:
+Copy-Item config\.env.example config\.env
+# Windows CMD:
+# copy config\.env.example config\.env
+# Git Bash / macOS / Linux:
+# cp config/.env.example config/.env
+
+# Step 2.2: Edit config/.env and populate real UAT/PROD values (resolved by utils/env_loader.py):
+#   Runtime flags:
+#     ENV=UAT                    (UAT -> investoruat.abslmfbeta.com | PROD -> mutualfund.adityabirlacapital.com)
+#     HEADLESS=true              (true/false default for pytest; overridden by --run-headless or --headed)
+#     SCRIPT_HEADLESS=false      (for scripts/debug_multisip_journey.py)
+#     SCRIPT_SLOW_MO=700         (slow-motion delay in ms for scripts/)
+#     TIMEOUT=30000              (default Playwright timeout in ms)
+#     BROWSER=json               (optional: json | chrome | edge | firefox; overridden by --run-browser)
+#   Credentials referenced by data/*.json:
+#     MULTISIP_PAN_ONE=<PAN_1>
+#     MULTISIP_PAN_TWO=<PAN_2>
+#     MULTISIP_PAN_THREE=<PAN_3>
+#     MULTISIP_OTP=<OTP>
+#   Visual script inputs (used strictly by scripts/debug_multisip_journey.py):
+#     MULTISIP_FUNDS, MULTISIP_SIP_T_PLUS_DAYS, MULTISIP_STEP_UP_ENABLED,
+#     MULTISIP_STEP_UP_FREQUENCY, MULTISIP_STEP_UP_BY, MULTISIP_STEP_UP_MAX_AMOUNT,
+#     MULTISIP_FOLIO_NUMBER, MULTISIP_BANK_NAME, MULTISIP_MANDATE_AMOUNT, MULTISIP_BILLDESK_STATUS
+
+# Optional temporary OS environment overrides (OS env takes precedence over config/.env):
+# PowerShell:
+# $env:ENV="UAT"; $env:HEADLESS="false"; $env:BROWSER="chrome"
+# CMD:
+# set ENV=UAT && set HEADLESS=false && set BROWSER=chrome
+# Bash:
+# export ENV=UAT HEADLESS=false BROWSER=chrome
+
+# Step 2.3: Verify installation & test discovery before running against live UAT:
+python -m pytest --version
+python -m playwright --version
+python -m pytest --collect-only
+
+# Deactivate virtual environment when finished:
+# deactivate
+
+# ------------------------------------------------------------------------------
+# 3. STANDALONE VISUAL HEADED SLOW-MOTION SCRIPT (Uses config/.env strictly)
 # ------------------------------------------------------------------------------
 # Default run (uses ENV, SCRIPT_HEADLESS=false, SCRIPT_SLOW_MO=700 from config/.env):
 python -m scripts.debug_multisip_journey
@@ -25,7 +107,7 @@ python scripts/debug_multisip_journey.py --env UAT --slow-mo 900
 python scripts/debug_multisip_journey.py --env PROD --slow-mo 600
 
 # ------------------------------------------------------------------------------
-# 3. COLLECTION CHECK & FULL SUITE EXECUTION
+# 4. COLLECTION CHECK & FULL SUITE EXECUTION
 # ------------------------------------------------------------------------------
 # Preview all collected tests and JSON browser expansions without executing:
 python -m pytest --collect-only
@@ -37,14 +119,20 @@ python -m pytest --env UAT
 python -m pytest -n 4 --reruns 2 --env UAT
 
 # ------------------------------------------------------------------------------
-# 4. MULTI-SIP E2E SUITE (tests/DDjason_jounrey.py | data/multisip_cases.json)
+# 5. MULTI-SIP E2E SUITE (tests/test_endtoend_journey.py | data/multisip_cases.json)
 # ------------------------------------------------------------------------------
-# Run all 10 positive E2E folio cases (TC_POS_001 through TC_POS_010) sequentially (recommended for OTP session stability):
-python -m pytest tests/DDjason_jounrey.py --env UAT
+# Run all enabled E2E cases sequentially (recommended for OTP session stability):
+python -m pytest tests/test_endtoend_journey.py --env UAT
 python -m pytest -m "positive and e2e" --env UAT
 
+# Filter E2E cases by payment mode (Biller, RUPI, ROTM):
+python -m pytest -m "positive and e2e and biller" --env UAT
+python -m pytest -m "positive and e2e and rupi" --env UAT
+python -m pytest -m "positive and e2e and rotm" --env UAT
+
 # Run positive E2E cases in headed slow-motion mode:
-python -m pytest -m "positive and e2e" --run-headless=false reruns 1 --env UAT
+python -m pytest -m "positive and e2e" --run-headless=false --reruns 1 --env UAT
+python -m pytest -m "positive and e2e" --headed --run-slowmo=500 --reruns 0 --env UAT
 
 # Run positive E2E cases with limited concurrency:
 python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 4 --env UAT
@@ -52,9 +140,10 @@ python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 4 --env UAT
 # Run a single E2E test case (no reruns, headed):
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
 python -m pytest -k "TC_POS_005" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_BILLER_POS_006" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
-# 5. LOGIN-ONLY JOURNEY TILL CONTINUE (tests/test_login_journey.py | data/login_cases.json)
+# 6. LOGIN-ONLY JOURNEY TILL CONTINUE (tests/test_login_journey.py | data/login_cases.json)
 # ------------------------------------------------------------------------------
 # Run all login-only cases sequentially or in parallel (4 workers):
 python -m pytest tests/test_login_journey.py --env UAT
@@ -72,7 +161,7 @@ python -m pytest -k "TC_LOGIN_POS_001_Edge" --run-headless=false --reruns 0 --en
 python -m pytest -k "TC_LOGIN_NEG_003" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
-# 6. MULTI-SIP DIY PAGE SUITE (tests/test_multisip_diy_journey.py | data/multisip_diy_cases.json)
+# 7. MULTI-SIP DIY PAGE SUITE (tests/test_multisip_diy_journey.py | data/multisip_diy_cases.json)
 # ------------------------------------------------------------------------------
 # Run all Multi-SIP DIY page cases sequentially or in parallel:
 python -m pytest tests/test_multisip_diy_journey.py --env UAT
@@ -89,29 +178,32 @@ python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
 python -m pytest -k "TC_DIY_NEG_001" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
-# 7. MULTI-SIP PAYMENT PAGE SUITE (tests/test_multisip_payment_journey.py | data/multisip_payment_cases.json)
+# 8. MULTI-SIP PAYMENT PAGE SUITE (tests/test_multisip_payment_journey.py | data/multisip_payment_cases.json)
 # ------------------------------------------------------------------------------
 # Run all Multi-SIP Payment page cases sequentially or in parallel:
 python -m pytest tests/test_multisip_payment_journey.py --env UAT
 python -m pytest tests/test_multisip_payment_journey.py -n 2 --reruns 2 --env UAT
 python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 1 --env UAT
 
-
-# Filter Multi-SIP Payment cases by category or smoke marker:
+# Filter Multi-SIP Payment cases by category, payment mode, or smoke marker:
 python -m pytest -m "multisip_payment and positive" --env UAT
 python -m pytest -m "multisip_payment and negative" --env UAT
 python -m pytest -m "multisip_payment and boundary" --env UAT
 python -m pytest -m "multisip_payment and smoke" --env UAT
+python -m pytest -m "multisip_payment and biller" --env UAT
+python -m pytest -m "multisip_payment and rupi" --env UAT
+python -m pytest -m "multisip_payment and rotm" --env UAT
 
-# Run a single Multi-SIP Payment test case:
+# Run a single Multi-SIP Payment or E2E payment-mode test case:
 python -m pytest -k "TC_RUPI_POS_001" --run-headless=false --reruns 0 --env UAT
 python -m pytest -k "TC_ROTM_POS_002" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_PAY_BILLER_POS_001" --run-headless=false --reruns 0 --env UAT
 
 # Run both Multi-SIP DIY and Payment suites together:
 python -m pytest tests/test_multisip_diy_journey.py tests/test_multisip_payment_journey.py -n 4 --reruns 2 --env UAT
 
 # ------------------------------------------------------------------------------
-# 8. MULTI-BROWSER EXECUTION (Chrome, Edge, Firefox via JSON or CLI Override)
+# 9. MULTI-BROWSER EXECUTION (Chrome, Edge, Firefox via JSON or CLI Override)
 # ------------------------------------------------------------------------------
 # Run only JSON cases configured for Chrome, Edge, or Firefox:
 python -m pytest -m "chrome" --env UAT
@@ -131,7 +223,7 @@ python -m pytest tests/test_login_journey.py --run-browser=firefox --env UAT
 python -m pytest -k "TC_POS_001" --run-browser=firefox --run-headless=false --run-slowmo=500 --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------
-# 9. CROSS-SUITE MARKER FILTERS
+# 10. CROSS-SUITE MARKER FILTERS
 # ------------------------------------------------------------------------------
 python -m pytest -m "smoke" --env UAT
 python -m pytest -m "positive" --env UAT
@@ -139,10 +231,12 @@ python -m pytest -m "negative" --env UAT
 python -m pytest -m "boundary" --env UAT
 
 # ------------------------------------------------------------------------------
-# 10. GENERATED TRANSACTIONS, TRACE VIEWER & ALLURE REPORTS
+# 11. GENERATED TRANSACTIONS, TRACE VIEWER & ALLURE REPORTS
 # ------------------------------------------------------------------------------
 # View transaction reference numbers saved against Folio numbers (tests & scripts):
 type data\generated_transaction.txt
+# PowerShell:
+# Get-Content data\generated_transaction.txt
 
 # Open Playwright Trace Viewer for single-browser, multi-browser, or script .zip traces:
 python -m playwright show-trace traces/tests/TC_POS_001_attempt1_PASS.zip
@@ -155,7 +249,7 @@ start reports/allure-report/index.html
 allure open reports/allure-report
 
 # ------------------------------------------------------------------------------
-# 11. ARCHITECTURAL RECOMMENDATIONS
+# 12. ARCHITECTURAL RECOMMENDATIONS
 # ------------------------------------------------------------------------------
 # - Concurrency on stateful accounts: When running against live UAT where simultaneous
 #   OTP logins for the same PAN can invalidate tokens, run E2E/OTP-authenticated flows
@@ -165,6 +259,6 @@ allure open reports/allure-report
 #   override temporarily via `--run-browser=chrome|edge|firefox`.
 # - Keep config/.env untracked in Git (already excluded in .gitignore); share only
 #   config/.env.example in version control.
-# - CI/CD Pipeline: Run `pytest -n auto --reruns 2 --timeout 120 --env UAT` and
+# - CI/CD Pipeline: Run `python -m pytest -n auto --reruns 2 --timeout 120 --env UAT` and
 #   publish `reports/allure-report/`, `logs/`, `screenshots_videos/`, `traces/`, and
 #   `data/generated_transaction.txt` as pipeline build artifacts on every outcome.

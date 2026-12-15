@@ -146,6 +146,7 @@ def test_multisip_json_journey(
 
     payment_mode = str(inputs.get("payment_mode", "rotm")).strip().lower()
     is_rupi = payment_mode in {"rupi", "rupu", "upi_autopay"}
+    is_biller = payment_mode == "biller"
 
     if is_rupi:
         payment.configure_upi_autopay(
@@ -154,6 +155,14 @@ def test_multisip_json_journey(
         payment.click_upi_proceed()
         payment.wait_for_upi_qr_and_success(
             scan_timeout=int(inputs.get("qr_scan_timeout_ms", 600000)),
+        )
+        status = "success"
+    elif is_biller:
+        payment.configure_biller(
+            bank_name=str(inputs.get("bank_name", "BANK OF MAHARASHTRA")),
+        )
+        payment.click_biller_proceed(
+            expected_url_fragment=str(expected.get("url_contains", "/multi-sip/success")),
         )
         status = "success"
     else:
@@ -170,7 +179,7 @@ def test_multisip_json_journey(
         status = str(inputs["billdesk_status"])
 
     if status.lower() == "success":
-        if not is_rupi:
+        if not is_rupi and not is_biller:
             billdesk.complete_simulation(status=status, expected_url_fragment="/multi-sip/success")
         success.verify_success_page()
         success.extract_and_save_transaction(

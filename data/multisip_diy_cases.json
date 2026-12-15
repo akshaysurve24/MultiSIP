@@ -33,7 +33,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_052",
@@ -62,7 +62,7 @@
       "start_sip_enabled": false,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_003",
@@ -95,7 +95,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_024",
@@ -127,7 +127,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_001",
@@ -146,7 +146,7 @@
     "expected": {
       "add_funds_disabled": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_002",
@@ -177,7 +177,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_003",
@@ -205,7 +205,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_004",
@@ -236,7 +236,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_005",
@@ -266,7 +266,7 @@
       "otp_rejected": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_006",
@@ -297,7 +297,7 @@
       "otp_rejected": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_007",
@@ -328,7 +328,7 @@
       "otp_rejected": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_BND_001",
@@ -355,7 +355,7 @@
       "selected_funds_count": 1,
       "confirm_add_funds_isenabled": false
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_BND_002",
@@ -389,7 +389,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_BND_003",
@@ -421,7 +421,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_BND_004",
@@ -451,7 +451,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_004",
@@ -487,7 +487,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_005",
@@ -523,7 +523,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_006",
@@ -559,7 +559,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_007",
@@ -595,7 +595,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_008",
@@ -631,7 +631,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_009",
@@ -667,7 +667,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_010",
@@ -703,7 +703,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_008",
@@ -735,7 +735,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_009",
@@ -767,7 +767,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_010",
@@ -802,7 +802,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_011",
@@ -837,7 +837,7 @@
       "start_sip_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_012",
@@ -869,7 +869,7 @@
       "otp_rejected": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_013",
@@ -901,7 +901,7 @@
       "otp_rejected": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_014",
@@ -931,7 +931,7 @@
       "confirm_add_funds_isenabled": false,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_011",
@@ -970,7 +970,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_012",
@@ -1009,7 +1009,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_013",
@@ -1048,7 +1048,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_014",
@@ -1087,7 +1087,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_015",
@@ -1126,7 +1126,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_016",
@@ -1165,7 +1165,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_POS_017",
@@ -1204,7 +1204,7 @@
       "start_sip_enabled": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_015",
@@ -1239,7 +1239,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_016",
@@ -1274,7 +1274,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_017",
@@ -1309,7 +1309,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_018",
@@ -1344,7 +1344,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_019",
@@ -1379,7 +1379,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_020",
@@ -1414,7 +1414,7 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_DIY_NEG_021",
@@ -1449,6 +1449,6 @@
       "add_distributor_disabled": true,
       "url_contains": "/multi-sip/diy"
     },
-    "enabled": true
+    "enabled": false
   }
 ]

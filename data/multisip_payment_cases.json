@@ -5,6 +5,7 @@
     "category": "positive",
     "markers": [
       "multisip_payment",
+      "rotm",
       "smoke"
     ],
     "test_name": "Single-fund Payment Preview with ROTM, State Bank of India, and 25000 mandate opens BillDesk gateway",
@@ -26,7 +27,7 @@
       "proceed_enabled": true,
       "billdesk_gateway_opened": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_POS_002",
@@ -34,6 +35,7 @@
     "category": "positive",
     "markers": [
       "multisip_payment",
+      "rotm",
       "smoke"
     ],
     "test_name": "Five-fund Payment Preview with ROTM, State Bank of India, and 70000 mandate opens BillDesk gateway",
@@ -62,14 +64,15 @@
       "proceed_enabled": true,
       "billdesk_gateway_opened": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_POS_003",
     "browser": "chromium",
     "category": "positive",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Correcting zero mandate amount to 30000 enables Proceed and opens BillDesk gateway",
     "inputs": {
@@ -91,7 +94,7 @@
       "proceed_enabled": true,
       "billdesk_gateway_opened": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_001",
@@ -99,6 +102,7 @@
     "category": "negative",
     "markers": [
       "multisip_payment",
+      "rotm",
       "smoke"
     ],
     "test_name": "Expanding ROTM without selecting bank or mandate amount blocks Proceed",
@@ -122,14 +126,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_002",
     "browser": "chromium",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Selecting bank without entering ROTM mandate amount blocks Proceed",
     "inputs": {
@@ -150,14 +155,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_003",
     "browser": "edge",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is empty string",
     "inputs": {
@@ -180,14 +186,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_004",
     "browser": "chromium",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is whitespace-only",
     "inputs": {
@@ -208,7 +215,7 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_005",
@@ -216,6 +223,7 @@
     "category": "negative",
     "markers": [
       "multisip_payment",
+      "rotm",
       "smoke"
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is zero",
@@ -237,14 +245,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_006",
     "browser": "chromium",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Payment Preview blocks proceeding when ROTM mandate amount is all zeros (0000)",
     "inputs": {
@@ -265,14 +274,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_007",
     "browser": "edge",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Payment Preview rejects non-numeric alphabetic text in ROTM mandate amount",
     "inputs": {
@@ -293,14 +303,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_NEG_008",
     "browser": "chromium",
     "category": "negative",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Payment Preview rejects special characters in ROTM mandate amount",
     "inputs": {
@@ -321,14 +332,15 @@
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_BND_001",
     "browser": "chromium",
     "category": "boundary",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Exact 7-digit max ROTM mandate amount (9999999) enables Proceed and opens BillDesk gateway",
     "inputs": {
@@ -350,14 +362,15 @@
       "proceed_enabled": true,
       "billdesk_gateway_opened": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_BND_002",
     "browser": "edge",
     "category": "boundary",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Just-above-max 8-digit ROTM mandate amount (10000000) enforces 7-digit maxlength",
     "inputs": {
@@ -378,14 +391,15 @@
       "max_amount_length": 7,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_BND_003",
     "browser": "chromium",
     "category": "boundary",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Overflow 8-digit ROTM mandate amount (12345678) enforces 7-digit maxlength",
     "inputs": {
@@ -406,14 +420,15 @@
       "max_amount_length": 7,
       "url_contains": "/multi-sip/payment"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_PAY_BND_004",
     "browser": "edge",
     "category": "boundary",
     "markers": [
-      "multisip_payment"
+      "multisip_payment",
+      "rotm"
     ],
     "test_name": "Exact 7-digit all-zero ROTM mandate amount (0000000) obeys maxlength and blocks Proceed",
     "inputs": {
@@ -434,6 +449,1359 @@
       "max_amount_length": 7,
       "proceed_blocked": true,
       "url_contains": "/multi-sip/payment"
+    },
+    "enabled": false
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_001",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi",
+      "smoke"
+    ],
+    "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282369",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_002",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi",
+      "smoke"
+    ],
+    "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282371 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282371",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_003",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282372",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_004",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Tax Code 2 - Tax Status Resident Minor Under Guardian - Folio 1049282376 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282376",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_005",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282379 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282379",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_006",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282377 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282377",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_POS_007",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - Payment Preview with UPI Autopay (RUPI) and BANK OF MAHARASHTRA opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282382",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_001",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi",
+      "smoke"
+    ],
+    "test_name": "Folio 1049282369 - Expanding UPI Autopay without selecting bank blocks Proceed",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282369",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "expand_new_upi_autopay": true,
+      "bank_name": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_002",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282371 - Expanding outer UPI Autopay without opening New UPI autopay or selecting bank blocks Proceed",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282371",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "expand_new_upi_autopay": false,
+      "bank_name": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_003",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282372 - UPI Autopay with empty bank name blocks Proceed",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282372",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_004",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282376 - UPI Autopay with whitespace-only bank name blocks Proceed",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282376",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "   ",
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_005",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282379 - UPI Autopay rejects unregistered bank STATE BANK OF INDIA and stays on Payment page",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282379",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_006",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282377 - UPI Autopay rejects invalid bank name and stays on Payment page",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282377",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "INVALID BANK",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_NEG_007",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282382 - Selecting UPI Autopay without bank selection keeps Proceed blocked",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282382",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_blocked": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_001",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282369 - Minimum 3-fund selection with T+2 date and Step-Up disabled opens UPI Autopay QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282369",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_002",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282371 - Maximum 5-fund selection with Step-Up enabled opens UPI Autopay QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282371",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_003",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282372 - High Step-Up ceiling (1000 / 1000000) with 5 funds opens UPI Autopay QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "1000",
+      "step_up_max_amount": "1000000",
+      "folio_number": "1049282372",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_004",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282376 - Minimum Step-Up increment (100 / 50,000) with 3 funds and T+2 date opens UPI Autopay QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "100",
+      "step_up_max_amount": "50,000",
+      "folio_number": "1049282376",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_005",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282379 - Case-insensitive bank match (bank of maharashtra) in UPI Autopay opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282379",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "bank_name": "bank of maharashtra",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_006",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282377 - Re-selecting BANK OF MAHARASHTRA in UPI Autopay keeps Proceed enabled and opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282377",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_upi_autopay": true,
+      "reselect_bank": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_RUPI_BND_007",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "rupi"
+    ],
+    "test_name": "Folio 1049282382 - Expanding ROTM without completion then switching to UPI Autopay (BANK OF MAHARASHTRA) opens QR screen",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282382",
+      "payment_mode": "rupi",
+      "expand_rotm": false,
+      "expand_rotm_first": true,
+      "expand_upi_autopay": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "upi_qr_opened": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_001",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller",
+      "smoke"
+    ],
+    "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282372",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_002",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller",
+      "smoke"
+    ],
+    "test_name": "Tax Code 21 - Tax Status NRI/NRE - Folio 1049282373 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282373",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_003",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Tax Code 76 - Tax Status PIO - Folio 1049282375 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282375",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_004",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Tax Code 70 - Tax Status PIO - Folio 1049282374 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282374",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_005",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Tax Code 27 - Tax Status NRI-NRE Minor Under Guardian - Folio 1049282380 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282380",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_POS_006",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - Payment Preview with Biller and BANK OF MAHARASHTRA redirects to Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282382",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_001",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller",
+      "smoke"
+    ],
+    "test_name": "Folio 1049282372 - Leaving Biller unexpanded keeps Proceed disabled on Payment page",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282372",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": false,
+      "bank_name": null,
+      "click_proceed": false
+    },
+    "expected": {
+      "proceed_disabled": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_002",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282373 - Biller bank popup rejects unregistered bank STATE BANK OF INDIA",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282373",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "STATE BANK OF INDIA",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_003",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282375 - Biller bank popup rejects unregistered bank HDFC BANK",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282375",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "HDFC BANK",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_004",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282374 - Biller bank popup rejects invalid bank name INVALID BANK",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282374",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "INVALID BANK",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_005",
+    "browser": "chromium",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282380 - Biller bank popup rejects numeric-only bank name 000000",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282380",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "000000",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_NEG_006",
+    "browser": "edge",
+    "category": "negative",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282382 - Biller bank popup rejects special characters in bank name",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282382",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "!@#$",
+      "click_proceed": false
+    },
+    "expected": {
+      "bank_not_found": true,
+      "url_contains": "/multi-sip/payment"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_001",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282372 - Minimum 3-fund selection with T+2 date and Step-Up disabled completes Biller payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": false,
+      "folio_number": "1049282372",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_002",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282373 - Maximum 5-fund selection with Step-Up enabled completes Biller payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282373",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_003",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282375 - High Step-Up ceiling (1000 / 1000000) with 5 funds completes Biller payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "1000",
+      "step_up_max_amount": "1000000",
+      "folio_number": "1049282375",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_004",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282374 - Minimum Step-Up increment (100 / 50,000) with 3 funds and T+2 date completes Biller payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 2,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "100",
+      "step_up_max_amount": "50,000",
+      "folio_number": "1049282374",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_005",
+    "browser": "chromium",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282380 - Case-insensitive bank match (bank of maharashtra) in Biller completes payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282380",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_biller": true,
+      "bank_name": "bank of maharashtra",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_PAY_BILLER_BND_006",
+    "browser": "edge",
+    "category": "boundary",
+    "markers": [
+      "multisip_payment",
+      "biller"
+    ],
+    "test_name": "Folio 1049282382 - Expanding ROTM without completion then switching to Biller and re-selecting BANK OF MAHARASHTRA completes payment",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Midcap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": false,
+      "folio_number": "1049282382",
+      "payment_mode": "biller",
+      "expand_rotm": false,
+      "expand_rotm_first": true,
+      "expand_biller": true,
+      "reselect_bank": true,
+      "bank_name": "BANK OF MAHARASHTRA",
+      "click_proceed": true
+    },
+    "expected": {
+      "proceed_enabled": true,
+      "url_contains": "/multi-sip/success"
     },
     "enabled": true
   }

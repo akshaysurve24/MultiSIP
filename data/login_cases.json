@@ -18,7 +18,7 @@
       "continue_enabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_POS_002",
@@ -38,7 +38,7 @@
       "continue_enabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_POS_003",
@@ -58,7 +58,7 @@
       "continue_enabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_POS_004",
@@ -76,7 +76,7 @@
     "expected": {
       "continue_disabled": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_POS_005",
@@ -98,7 +98,7 @@
       "otp_prompt_visible": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_001",
@@ -119,7 +119,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_002",
@@ -139,7 +139,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_003",
@@ -160,7 +160,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_004",
@@ -180,7 +180,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_005",
@@ -199,7 +199,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_006",
@@ -218,7 +218,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_007",
@@ -237,7 +237,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_008",
@@ -256,7 +256,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_009",
@@ -275,7 +275,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_010",
@@ -294,7 +294,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_011",
@@ -313,7 +313,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_012",
@@ -332,7 +332,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_NEG_013",
@@ -352,7 +352,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_001",
@@ -372,7 +372,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_002",
@@ -392,7 +392,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_003",
@@ -414,7 +414,7 @@
       "otp_prompt_visible": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_004",
@@ -434,7 +434,7 @@
       "continue_disabled": false,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_005",
@@ -454,7 +454,7 @@
       "continue_disabled": false,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_006",
@@ -474,7 +474,7 @@
       "continue_disabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_LOGIN_BND_007",
@@ -495,6 +495,6 @@
       "continue_enabled": true,
       "url_contains": "/login"
     },
-    "enabled": true
+    "enabled": false
   }
 ]

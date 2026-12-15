@@ -74,7 +74,21 @@ def test_multisip_payment_journey(
 
     payment, billdesk = _navigate_to_payment_page(test_artifacts, tc_id, inputs, target_env)
 
-    if inputs.get("expand_rotm", True):
+    payment_mode = str(inputs.get("payment_mode", "rotm")).strip().lower()
+
+    if inputs.get("expand_rotm_first", False):
+        payment.expand_new_one_time_mandate()
+
+    if payment_mode == "biller":
+        if expected.get("bank_not_found"):
+            payment.expect_biller_bank_not_found(str(inputs.get("bank_name", "")))
+        elif inputs.get("expand_biller", True):
+            bank_name = inputs.get("bank_name")
+            resolved_bank = str(bank_name).strip() if isinstance(bank_name, str) and bank_name.strip() else None
+            payment.configure_biller(bank_name=resolved_bank)
+            if inputs.get("reselect_bank") and resolved_bank:
+                payment.configure_biller(bank_name=resolved_bank)
+    elif inputs.get("expand_rotm", True):
         bank_name = inputs.get("bank_name")
         resolved_bank = str(bank_name) if bank_name is not None else None
         initial_amount = inputs.get("initial_invalid_amount")
@@ -97,14 +111,20 @@ def test_multisip_payment_journey(
     if "max_amount_length" in expected:
         payment.expect_mandate_amount_truncated_to_max(int(expected["max_amount_length"]))
 
-    if expected.get("proceed_blocked"):
+    if expected.get("proceed_disabled"):
+        payment.expect_proceed_disabled()
+
+    if expected.get("proceed_blocked") and not expected.get("bank_not_found"):
         payment.expect_proceed_disabled_or_validation()
 
     if expected.get("proceed_enabled"):
         payment.expect_proceed_enabled()
 
     if inputs.get("click_proceed", False):
-        payment.click_proceed()
+        if payment_mode == "biller":
+            payment.click_biller_proceed(expected_url_fragment=str(expected.get("url_contains", "")))
+        else:
+            payment.click_proceed()
 
     if expected.get("billdesk_gateway_opened"):
         billdesk.expect_loaded()

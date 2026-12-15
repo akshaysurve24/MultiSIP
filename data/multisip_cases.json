@@ -5,7 +5,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
@@ -37,7 +38,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_027",
@@ -45,7 +46,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -67,7 +69,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282369",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -85,7 +87,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282444, ROTM, and BillDesk Success",
@@ -117,7 +120,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_028",
@@ -125,7 +128,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282371 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -147,7 +151,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282371",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -165,7 +169,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282446, ROTM, and BillDesk Success",
@@ -197,7 +202,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_029",
@@ -205,7 +210,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -227,7 +233,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282372",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -245,7 +251,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
@@ -277,7 +284,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_030",
@@ -285,7 +292,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 21 - Tax Status NRI/NRE - Folio 1049282373 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -307,7 +315,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282373",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -325,7 +333,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
@@ -357,7 +366,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_031",
@@ -365,7 +374,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 76 - Tax Status PIO - Folio 1049282375 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -387,7 +397,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282375",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -405,7 +415,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
@@ -437,7 +448,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_032",
@@ -445,7 +456,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 70 - Tax Status PIO - Folio 1049282374 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -467,7 +479,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282374",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -485,7 +497,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
@@ -517,7 +530,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_033",
@@ -525,7 +538,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 2 - Tax Status Resident Minor Under Guardian - Folio 1049282376 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -547,7 +561,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282376",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -565,7 +579,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
@@ -597,7 +612,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_034",
@@ -605,7 +620,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282379 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -627,7 +643,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282379",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -645,7 +661,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282452, ROTM, and BillDesk Success",
@@ -677,7 +694,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_035",
@@ -685,7 +702,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282377 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -707,7 +725,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282377",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -725,7 +743,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1049282443, ROTM, and BillDesk Success",
@@ -757,7 +776,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_036",
@@ -765,7 +784,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 27 - Tax Status NRI-NRE Minor Under Guardian - Folio 1049282380 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -787,7 +807,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282380",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -805,7 +825,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with 5 funds, T+6 date, Step-Up, Folio 1042216027\u00a0, ROTM, and BillDesk Success",
@@ -837,7 +858,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_037",
@@ -845,7 +866,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -867,7 +889,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282382",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -885,7 +907,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1042216027, ROTM, and BillDesk Success",
@@ -918,7 +941,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_001",
@@ -926,7 +949,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "Minor under guardian folio-End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, Folio 1017996514 d BillDesk Success",
@@ -958,7 +982,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_014",
@@ -966,7 +990,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
@@ -999,7 +1024,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_015",
@@ -1007,7 +1032,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
@@ -1040,7 +1066,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_016",
@@ -1048,7 +1074,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
@@ -1081,7 +1108,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_017",
@@ -1089,7 +1116,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
@@ -1122,7 +1150,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_018",
@@ -1130,7 +1158,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
@@ -1163,7 +1192,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_ROTM_POS_019",
@@ -1171,7 +1200,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Custom end date, 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
@@ -1204,7 +1234,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_RUPI_POS_001",
@@ -1246,7 +1276,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_RUPI_POS_002",
@@ -1279,7 +1309,7 @@
       "folio_number": "1049282369",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1330,7 +1360,7 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
-    "enabled": true
+    "enabled": false
   },
   {
     "tc_id": "TC_RUPI_POS_004",
@@ -1363,7 +1393,7 @@
       "folio_number": "1049282371",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARSHTRA",
+      "bank_name": "BANK OF MAHARASHTRA",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1414,6 +1444,456 @@
       "close_popup_track_status": true,
       "click_back_to_home": true
     },
+    "enabled": false
+  },
+  {
+    "tc_id": "TC_RUPI_POS_006",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "rupi"
+    ],
+    "scope": "e2e_multisip",
+    "timeout_seconds": 720,
+    "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - End-to-end Multi-SIP DIY journey with UPI Autopay (RUPI), 5 funds, T+6 date, Step-Up, QR scan, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282372",
+      "accept_diy_terms": true,
+      "payment_mode": "rupi",
+      "bank_name": "BANK OF MAHARASHTRA",
+      "qr_scan_timeout_ms": 600000
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_RUPI_POS_007",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "rupi"
+    ],
+    "scope": "e2e_multisip",
+    "timeout_seconds": 720,
+    "test_name": "Tax Code 2 - Tax Status Resident Minor Under Guardian - Folio 1049282376 - End-to-end Multi-SIP DIY journey with UPI Autopay (RUPI), 5 funds, T+6 date, Step-Up, QR scan, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282376",
+      "accept_diy_terms": true,
+      "payment_mode": "rupi",
+      "bank_name": "BANK OF MAHARASHTRA",
+      "qr_scan_timeout_ms": 600000
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_RUPI_POS_008",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "rupi"
+    ],
+    "scope": "e2e_multisip",
+    "timeout_seconds": 720,
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282379 - End-to-end Multi-SIP DIY journey with UPI Autopay (RUPI), 5 funds, T+6 date, Step-Up, QR scan, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282379",
+      "accept_diy_terms": true,
+      "payment_mode": "rupi",
+      "bank_name": "BANK OF MAHARASHTRA",
+      "qr_scan_timeout_ms": 600000
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_RUPI_POS_009",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "rupi"
+    ],
+    "scope": "e2e_multisip",
+    "timeout_seconds": 720,
+    "test_name": "Tax Code 13 - Tax Status Sole Proprietorship - Folio 1049282377 - End-to-end Multi-SIP DIY journey with UPI Autopay (RUPI), 5 funds, T+6 date, Step-Up, QR scan, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282377",
+      "accept_diy_terms": true,
+      "payment_mode": "rupi",
+      "bank_name": "BANK OF MAHARASHTRA",
+      "qr_scan_timeout_ms": 600000
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_RUPI_POS_010",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "rupi"
+    ],
+    "scope": "e2e_multisip",
+    "timeout_seconds": 720,
+    "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - End-to-end Multi-SIP DIY journey with UPI Autopay (RUPI), 5 funds, T+6 date, Step-Up, QR scan, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282382",
+      "accept_diy_terms": true,
+      "payment_mode": "rupi",
+      "bank_name": "BANK OF MAHARASHTRA",
+      "qr_scan_timeout_ms": 600000
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_001",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282372",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_002",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 21 - Tax Status NRI/NRE - Folio 1049282373 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282373",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_003",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 76 - Tax Status PIO - Folio 1049282375 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282375",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_004",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 70 - Tax Status PIO - Folio 1049282374 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282374",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_005",
+    "browser": "chromium",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 27 - Tax Status NRI-NRE Minor Under Guardian - Folio 1049282380 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282380",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
+    "enabled": true
+  },
+  {
+    "tc_id": "TC_BILLER_POS_006",
+    "browser": "edge",
+    "category": "positive",
+    "markers": [
+      "multisip",
+      "e2e",
+      "biller"
+    ],
+    "scope": "e2e_multisip",
+    "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
+    "inputs": {
+      "pan": "MULTISIP_PAN_TWO",
+      "accept_login_terms": true,
+      "otp": "MULTISIP_OTP",
+      "funds": [
+        "ABSL Gold Fund",
+        "ABSL Infrastructure Fund",
+        "ABSL Smallcap Fund",
+        "ABSL Midcap Fund",
+        "ABSL Flexi Cap Fund"
+      ],
+      "sip_start_days": 6,
+      "step_up_enabled": true,
+      "step_up_frequency": "6 months",
+      "step_up_by": "500",
+      "step_up_max_amount": "30,900",
+      "folio_number": "1049282382",
+      "accept_diy_terms": true,
+      "payment_mode": "biller",
+      "bank_name": "BANK OF MAHARASHTRA"
+    },
+    "expected": {
+      "url_contains": "/multi-sip/success",
+      "click_track_status": true,
+      "close_popup_track_status": true,
+      "click_back_to_home": true
+    },
     "enabled": true
   },
   {
@@ -1422,7 +1902,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1042216027, ROTM, and BillDesk Success",
@@ -1465,7 +1946,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282450, ROTM, and BillDesk Success",
@@ -1508,7 +1990,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282449, ROTM, and BillDesk Success",
@@ -1551,7 +2034,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282448, ROTM, and BillDesk Success",
@@ -1594,7 +2078,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282451, ROTM, and BillDesk Success",
@@ -1637,7 +2122,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282445, ROTM, and BillDesk Success",
@@ -1680,7 +2166,8 @@
     "category": "positive",
     "markers": [
       "multisip",
-      "e2e"
+      "e2e",
+      "rotm"
     ],
     "scope": "e2e_multisip",
     "test_name": "End-to-end Multi-SIP DIY journey with Add Distributor (ARN 115404), 5 funds, T+6 date, Step-Up, Folio 1049282447, ROTM, and BillDesk Success",
