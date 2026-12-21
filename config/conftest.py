@@ -21,7 +21,7 @@ from utils.allure_helper import ALLURE_RESULTS_DIR, generate_allure_report
 from utils.cookie_handler import get_chromium_launch_args, register_cookie_popup_handler
 from utils.env_loader import get_runtime_setting as _get_runtime_setting
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
-from utils.media_manager import MediaManager
+from utils.media_manager import MediaManager, archive_old_test_screenshots
 from utils.trace_manager import TraceManager
 
 SUPPORTED_BROWSERS: tuple[str, ...] = ("chrome", "edge", "firefox")
@@ -299,6 +299,7 @@ def pytest_configure(config: pytest.Config) -> None:
 
     if _is_master_node(config) and not getattr(config.option, "collectonly", False):
         archive_old_logs()
+        archive_old_test_screenshots()
         ALLURE_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         for stale in ALLURE_RESULTS_DIR.iterdir():
             if stale.name == ".gitkeep":
@@ -525,6 +526,15 @@ def test_artifacts(
             context.close()
         except Exception:
             pass
+
+        final_shot_name = final_shot.name if final_shot is not None else None
+        final_dir = media.finalize(outcome)
+        if final_shot_name is not None:
+            final_shot = final_dir / final_shot_name
+        execution_logger.info(
+            f"Screenshots folder finalized: {final_dir}",
+            tc_id=tc_id,
+        )
 
         if final_shot and final_shot.exists():
             allure.attach.file(

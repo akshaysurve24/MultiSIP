@@ -139,7 +139,7 @@ python -m pytest tests/test_endtoend_journey.py -n 2 --reruns 4 --env UAT
 
 # Run a single E2E test case (no reruns, headed):
 python -m pytest -k "TC_POS_001" --run-headless=false --reruns 0 --env UAT
-python -m pytest -k "TC_POS_005" --run-headless=false --reruns 0 --env UAT
+python -m pytest -k "TC_ROTM_POS_002" --run-headless=false --reruns 0 --env UAT
 python -m pytest -k "TC_BILLER_POS_006" --run-headless=false --reruns 0 --env UAT
 
 # ------------------------------------------------------------------------------

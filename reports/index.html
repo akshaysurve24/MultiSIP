@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi-SIP Automation Dashboard — UAT</title>
+<style>
+  :root {
+    --md-bg: #f4f6fb;
+    --md-surface: #ffffff;
+    --md-surface-variant: #eef2f8;
+    --md-on-surface: #181c24;
+    --md-muted: #5e6675;
+    --md-outline: #d9e0ec;
+    --md-outline-variant: #e8edf5;
+    --md-primary: #2563eb;
+    --md-primary-container: #dbeafe;
+    --md-on-primary-container: #1e40af;
+    --md-success: #16a34a;
+    --md-success-bg: #dcfce7;
+    --md-success-fg: #14532d;
+    --md-error: #dc2626;
+    --md-error-bg: #fee2e2;
+    --md-error-fg: #7f1d1d;
+    --md-warning: #d97706;
+    --md-warning-bg: #fef3c7;
+    --md-warning-fg: #78350f;
+    --md-elev-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --md-elev-2: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --md-radius: 16px;
+  }
+  [data-theme="dark"] {
+    --md-bg: #0f131a;
+    --md-surface: #171c26;
+    --md-surface-variant: #1f2633;
+    --md-on-surface: #e6ebf4;
+    --md-muted: #98a2b3;
+    --md-outline: #2c3547;
+    --md-outline-variant: #232b3a;
+    --md-primary: #60a5fa;
+    --md-primary-container: #1e3a5f;
+    --md-on-primary-container: #dbeafe;
+    --md-success: #22c55e;
+    --md-success-bg: #133524;
+    --md-success-fg: #86efac;
+    --md-error: #f87171;
+    --md-error-bg: #3b181d;
+    --md-error-fg: #fca5a5;
+    --md-warning: #fbbf24;
+    --md-warning-bg: #3b2b12;
+    --md-warning-fg: #fde68a;
+    --md-elev-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --md-elev-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--md-bg);
+    color: var(--md-on-surface);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .mono { font-family: "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .app-shell { max-width: 1380px; margin: 0 auto; padding: 24px 20px 56px; }
+  .topbar {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: var(--md-elev-1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .topbar::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9, #16a34a);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: var(--md-primary-container); color: var(--md-on-primary-container);
+    display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand-meta { color: var(--md-muted); font-size: 12.5px; margin-top: 3px; }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button, .btn-tonal, .btn-ghost {
+    font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    border-radius: 999px; transition: all 0.16s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-tonal {
+    background: var(--md-surface-variant); color: var(--md-on-surface);
+    border: 1px solid var(--md-outline); padding: 7px 14px;
+  }
+  .btn-tonal:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); border-color: transparent; }
+  .btn-ghost {
+    background: transparent; color: var(--md-primary); border: 1px solid var(--md-outline); padding: 5px 12px;
+  }
+  .btn-ghost:hover { background: var(--md-primary-container); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px; margin-top: 18px;
+  }
+  .kpi-card {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius);
+    padding: 16px 18px;
+    box-shadow: var(--md-elev-1);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--md-elev-2); }
+  .kpi-card.active { border: 2px solid var(--md-primary); }
+  .kpi-top { display: flex; justify-content: space-between; align-items: center; color: var(--md-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 30px; font-weight: 800; margin: 6px 0 2px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 12px; color: var(--md-muted); }
+  .analytics-grid {
+    display: grid; grid-template-columns: 280px 1fr 1fr 1.15fr;
+    gap: 14px; margin-top: 14px;
+  }
+  .donut-card, .breakdown-card, .env-card {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius);
+    padding: 16px 18px;
+    box-shadow: var(--md-elev-1);
+  }
+  .donut-card { display: flex; align-items: center; gap: 16px; }
+  .donut-svg { width: 108px; height: 108px; flex-shrink: 0; }
+  .donut-pct { font-size: 21px; font-weight: 800; fill: var(--md-on-surface); }
+  .donut-sub { font-size: 8.5px; font-weight: 700; fill: var(--md-muted); letter-spacing: 0.06em; }
+  .donut-stats { font-size: 12.5px; color: var(--md-muted); display: flex; flex-direction: column; gap: 4px; }
+  .donut-stats strong { color: var(--md-on-surface); }
+  .breakdown-card h4, .env-card h4 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--md-muted); }
+  .bar-row { margin-bottom: 10px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-weight: 600; }
+  .bar-track { height: 8px; border-radius: 999px; background: var(--md-surface-variant); overflow: hidden; display: flex; }
+  .bar-fill-pass { background: var(--md-success); height: 100%; }
+  .bar-fill-fail { background: var(--md-error); height: 100%; }
+  .env-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 12.5px; }
+  .env-k { color: var(--md-muted); font-weight: 600; }
+  .env-v { word-break: break-all; }
+  .toolbar {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius);
+    padding: 12px 16px;
+    margin-top: 18px;
+    box-shadow: var(--md-elev-1);
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  }
+  .toolbar-left { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex: 1; }
+  .search-input, .select-input {
+    background: var(--md-surface-variant);
+    color: var(--md-on-surface);
+    border: 1px solid var(--md-outline);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input { min-width: 260px; flex: 1; max-width: 400px; }
+  .search-input:focus, .select-input:focus { border-color: var(--md-primary); }
+  .cases-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .case-card {
+    background: var(--md-surface);
+    border: 1px solid var(--md-outline-variant);
+    border-left: 5px solid var(--md-muted);
+    border-radius: var(--md-radius);
+    box-shadow: var(--md-elev-1);
+    overflow: hidden;
+  }
+  .case-card.status-passed { border-left-color: var(--md-success); }
+  .case-card.status-failed { border-left-color: var(--md-error); }
+  .case-card.status-broken { border-left-color: var(--md-warning); }
+  .case-header {
+    padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    cursor: pointer; user-select: none; flex-wrap: wrap;
+  }
+  .case-header:hover { background: var(--md-surface-variant); }
+  .case-left { display: flex; align-items: center; gap: 12px; min-width: 280px; flex: 1; }
+  .case-name { font-weight: 700; font-size: 14px; }
+  .case-sub { font-size: 11.5px; color: var(--md-muted); margin-top: 2px; }
+  .case-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .badge, .chip, .metric-pill, .dur-pill {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .badge-passed, .chip-passed { background: var(--md-success-bg); color: var(--md-success-fg); }
+  .badge-failed, .chip-failed { background: var(--md-error-bg); color: var(--md-error-fg); }
+  .badge-broken, .chip-broken { background: var(--md-warning-bg); color: var(--md-warning-fg); }
+  .badge-skipped, .chip-skipped, .chip-unknown { background: var(--md-surface-variant); color: var(--md-muted); }
+  .chip-neutral { background: var(--md-surface-variant); color: var(--md-on-surface); }
+  .chip-tag { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .chip-retry { background: var(--md-warning-bg); color: var(--md-warning-fg); }
+  .metric-pill { background: transparent; border: 1px solid var(--md-outline); color: var(--md-muted); font-weight: 600; }
+  .dur-pill { background: var(--md-surface-variant); color: var(--md-on-surface); }
+  .chevron { font-size: 14px; color: var(--md-muted); margin-left: 4px; transition: transform 0.15s ease; }
+  .case-card.open .chevron { transform: rotate(180deg); }
+  .case-body { padding: 0 18px 18px; border-top: 1px solid var(--md-outline-variant); }
+  .error-callout {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: var(--md-error-bg); border: 1px solid rgba(220, 38, 38, 0.25);
+  }
+  .error-callout-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .error-msg { font-weight: 700; color: var(--md-error-fg); font-size: 13px; margin-bottom: 8px; }
+  .code-block {
+    margin: 0; padding: 10px 12px; border-radius: 10px;
+    background: var(--md-surface); color: var(--md-on-surface);
+    border: 1px solid var(--md-outline); font-size: 11.5px;
+    max-height: 280px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  }
+  .tabs { display: flex; gap: 6px; margin-top: 14px; border-bottom: 1px solid var(--md-outline-variant); padding-bottom: 10px; flex-wrap: wrap; }
+  .tab-btn {
+    background: transparent; border: 1px solid transparent; color: var(--md-muted);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .tab-btn:hover { background: var(--md-surface-variant); color: var(--md-on-surface); }
+  .tab-btn.active { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .tab-panel { display: none; padding-top: 14px; }
+  .tab-panel.active { display: block; }
+  .timeline { display: flex; flex-direction: column; gap: 8px; border-left: 2px solid var(--md-outline); padding-left: 14px; margin-left: 6px; }
+  .timeline.nested { margin-top: 8px; }
+  .tl-item { position: relative; }
+  .tl-dot {
+    position: absolute; left: -20px; top: 6px; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--md-muted); border: 2px solid var(--md-surface);
+  }
+  .tl-passed > .tl-dot { background: var(--md-success); }
+  .tl-failed > .tl-dot { background: var(--md-error); }
+  .tl-broken > .tl-dot { background: var(--md-warning); }
+  .tl-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+  .tl-title { font-weight: 600; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .shot-card {
+    background: var(--md-surface-variant); border: 1px solid var(--md-outline);
+    border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .shot-card:hover { transform: translateY(-2px); box-shadow: var(--md-elev-2); }
+  .shot-thumb-wrap { height: 145px; overflow: hidden; background: #0b0e14; display: grid; place-items: center; }
+  .shot-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .shot-caption { padding: 8px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-viewer {
+    background: #0d1117; color: #e6edf3; border-radius: 12px; padding: 12px 14px;
+    font-size: 11.5px; max-height: 360px; overflow: auto; border: 1px solid var(--md-outline);
+  }
+  .log-line { padding: 2px 0; white-space: pre-wrap; word-break: break-word; }
+  .log-pass { color: #4ade80; }
+  .log-fail { color: #f87171; }
+  .log-timeout { color: #fbbf24; }
+  .log-step { color: #7dd3fc; }
+  .table-wrap { overflow-x: auto; }
+  .sub-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .sub-table th, .sub-table td { padding: 8px 10px; border-bottom: 1px solid var(--md-outline-variant); text-align: left; vertical-align: top; }
+  .sub-table th { color: var(--md-muted); font-weight: 700; text-transform: uppercase; font-size: 11px; }
+  .url-cell { max-width: 460px; word-break: break-all; }
+  .method-pill { background: var(--md-primary-container); color: var(--md-on-primary-container); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+  .trace-cmd-row, .trace-file-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .trace-cmd-row code { background: var(--md-surface-variant); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--md-outline); font-size: 12px; }
+  .params-box { margin-top: 14px; }
+  .params-box h5 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; color: var(--md-muted); }
+  .artifacts-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .artifact-box {
+    background: var(--md-surface-variant); border: 1px solid var(--md-outline-variant);
+    border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .artifact-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--md-muted); letter-spacing: 0.04em; }
+  .artifact-path { font-size: 11.5px; word-break: break-all; font-weight: 600; }
+  .artifact-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .artifact-preview { height: 76px; border-radius: 8px; overflow: hidden; border: 1px solid var(--md-outline); background: #0b0e14; cursor: pointer; }
+  .artifact-preview img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1080px) {
+    .artifacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .artifacts-grid { grid-template-columns: 1fr; }
+  }
+  .ledger-card {
+    margin-top: 22px; background: var(--md-surface); border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius); padding: 18px 20px; box-shadow: var(--md-elev-1);
+  }
+  .ledger-card h3 { margin: 0 0 12px; font-size: 15px; }
+  .empty-state { color: var(--md-muted); font-size: 12.5px; padding: 10px 2px; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(10, 14, 22, 0.88);
+    display: none; align-items: center; justify-content: center; z-index: 9999; padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    background: var(--md-surface); border-radius: 18px; max-width: 92vw; max-height: 92vh;
+    display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--md-elev-2);
+  }
+  .lightbox-bar {
+    padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+  .lightbox-img-wrap { overflow: auto; background: #0b0e14; display: grid; place-items: center; padding: 10px; }
+  .lightbox-img-wrap img { max-width: 88vw; max-height: 78vh; object-fit: contain; }
+  @media (max-width: 1080px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .analytics-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">SIP</div>
+      <div>
+        <h1>Multi-SIP Test Execution Dashboard</h1>
+        <div class="brand-meta">
+          Env <strong>UAT</strong> ·
+          Scope <strong>json</strong> ·
+          Headless <strong>True</strong> ·
+          Generated <span class="mono">2026-12-21 16:09:38</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn-tonal" onclick="expandAll(true)">Expand All</button>
+      <button type="button" class="btn-tonal" onclick="expandAll(false)">Collapse All</button>
+      <button type="button" class="btn-tonal" onclick="exportCsv()">Export CSV</button>
+      <button type="button" class="btn-tonal" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card active" data-filter="all" onclick="setStatusFilter('all', this)">
+      <div class="kpi-top"><span>Total Runs</span><span>●</span></div>
+      <div class="kpi-val">1</div>
+      <div class="kpi-sub">Pass Rate: 0.0%</div>
+    </div>
+    <div class="kpi-card" data-filter="passed" onclick="setStatusFilter('passed', this)">
+      <div class="kpi-top"><span>Passed</span><span style="color:var(--md-success)">✔</span></div>
+      <div class="kpi-val" style="color:var(--md-success)">0</div>
+      <div class="kpi-sub">Verified scenarios</div>
+    </div>
+    <div class="kpi-card" data-filter="failed" onclick="setStatusFilter('failed', this)">
+      <div class="kpi-top"><span>Failed</span><span style="color:var(--md-error)">✖</span></div>
+      <div class="kpi-val" style="color:var(--md-error)">0</div>
+      <div class="kpi-sub">Assertion / test errors</div>
+    </div>
+    <div class="kpi-card" data-filter="broken" onclick="setStatusFilter('broken', this)">
+      <div class="kpi-top"><span>Broken / Timeout</span><span style="color:var(--md-warning)">▲</span></div>
+      <div class="kpi-val" style="color:var(--md-warning)">1</div>
+      <div class="kpi-sub">Timeouts / infra defects</div>
+    </div>
+    <div class="kpi-card" data-filter="skipped" onclick="setStatusFilter('skipped', this)">
+      <div class="kpi-top"><span>Skipped</span><span>—</span></div>
+      <div class="kpi-val">0</div>
+      <div class="kpi-sub">Env / disabled guards</div>
+    </div>
+  </section>
+
+  <section class="analytics-grid">
+    <div class="donut-card">
+      <svg viewBox='0 0 120 120' class='donut-svg'><circle cx='60' cy='60' r='46' fill='none' stroke='var(--md-surface-variant)' stroke-width='14'/><circle cx='60' cy='60' r='46' fill='none' stroke='var(--md-warning)' stroke-width='14' stroke-dasharray='289.03 289.03' stroke-dashoffset='-0.00' transform='rotate(-90 60 60)' /><text x='60' y='58' text-anchor='middle' class='donut-pct'>0%</text><text x='60' y='74' text-anchor='middle' class='donut-sub'>PASS RATE</text></svg>
+      <div class="donut-stats">
+        <div>Total Time: <strong>46.10s</strong></div>
+        <div>Avg Duration: <strong>46.10s</strong></div>
+        <div>Slowest Run: <strong>46.10s</strong></div>
+        <div>Transactions: <strong>57</strong></div>
+      </div>
+    </div>
+    <div class='breakdown-card'><h4>Browser Coverage</h4><div class='bar-row'>  <div class='bar-meta'><span>CHROME</span><span class='mono'>0/1 passed</span></div>  <div class='bar-track'>    <div class='bar-fill-pass' style='width:0.0%'></div>    <div class='bar-fill-fail' style='width:100.0%'></div>  </div></div></div>
+    <div class='breakdown-card'><h4>Category Breakdown</h4><div class='bar-row'>  <div class='bar-meta'><span>POSITIVE</span><span class='mono'>0/1 passed</span></div>  <div class='bar-track'>    <div class='bar-fill-pass' style='width:0.0%'></div>    <div class='bar-fill-fail' style='width:100.0%'></div>  </div></div></div>
+    <div class="env-card">
+      <h4>Run Environment</h4>
+      <div class="env-kv">
+        <span class="env-k">Base URL</span><span class="env-v mono">https://investoruat.abslmfbeta.com</span>
+        <span class="env-k">Env / Mode</span><span class="env-v">UAT (Headless=True)</span>
+        <span class="env-k">Browser Scope</span><span class="env-v">json</span>
+        <span class="env-k">Screenshots</span><span class="env-v mono">screenshots/tests/</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="toolbar-left">
+      <input id="searchBox" class="search-input" type="search" placeholder="Search test ID, title, error, or log..." oninput="applyFilters()" />
+      <select id="browserFilter" class="select-input" onchange="applyFilters()">
+        <option value="all">All Browsers</option>
+        <option value='chrome'>CHROME</option>
+      </select>
+      <select id="categoryFilter" class="select-input" onchange="applyFilters()">
+        <option value="all">All Categories</option>
+        <option value='positive'>POSITIVE</option>
+      </select>
+    </div>
+    <select id="sortSelect" class="select-input" onchange="sortCases()">
+      <option value="order">Sort: Execution Order</option>
+      <option value="slowest">Sort: Slowest First</option>
+      <option value="fastest">Sort: Fastest First</option>
+      <option value="failed">Sort: Failed First</option>
+    </select>
+  </section>
+
+  <section class="cases-list" id="casesList">
+    <article class='case-card status-broken' data-status='broken' data-browser='chrome' data-category='positive' data-duration='46101' data-index='1'>  <div class='case-header' onclick="toggleCard('case_1')">    <div class='case-left'>      <span class='badge badge-broken'>BROKEN</span>      <div class='case-titles'>        <div class='case-name'>[TC_ROTM_POS_027] Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success</div>        <div class='case-sub mono'>tests.test_endtoend_journey#test_multisip_json_journey · Started 2026-12-21 16:08:49</div>      </div>    </div>    <div class='case-right'>            <span class='chip chip-neutral'>chrome</span>      <span class='chip chip-neutral'>positive</span>      <span class='chip chip-tag'>positive</span><span class='chip chip-tag'>multisip</span><span class='chip chip-tag'>e2e</span><span class='chip chip-tag'>rotm</span><span class='chip chip-tag'>chrome</span>      <span class='metric-pill' title='Steps'>0 steps</span>      <span class='metric-pill' title='Screenshots'>0 shots</span>      <span class='metric-pill' title='/api calls'>33 api</span>      <span class='dur-pill mono'>46.10s</span>      <span class='chevron' aria-hidden='true'>▾</span>    </div>  </div>  <div class='case-body' id='case_1_body' hidden>    <div class='error-callout'>  <div class='error-callout-head'>    <span class='chip chip-broken'>Execution Error</span>    <button type='button' class='btn-ghost' onclick="copyText(this, 'case_1_trace')">Copy Traceback</button>  </div><div class='error-msg'>playwright._impl._errors.TargetClosedError: LocatorAssertions.to_be_visible: Target page, context or browser has been closed</div><pre id='case_1_trace' class='code-block'>test_case = {&#x27;tc_id&#x27;: &#x27;TC_ROTM_POS_027&#x27;, &#x27;browser&#x27;: &#x27;chromium&#x27;, &#x27;category&#x27;: &#x27;positive&#x27;, &#x27;markers&#x27;: [&#x27;multisip&#x27;, &#x27;e2e&#x27;, &#x27;rotm&#x27;], ...}
+test_artifacts = {&#x27;tc_id&#x27;: &#x27;TC_ROTM_POS_027&#x27;, &#x27;attempt&#x27;: 1, &#x27;browser_name&#x27;: &#x27;Chrome&#x27;, &#x27;context&#x27;: &lt;BrowserContext browser=&lt;Browser type=...th=C:\Users\amven41941\AppData\Local\ms-playwright\chromium-1234\chrome-win64\chrome.exe&gt; version=151.0.7922.34&gt;&gt;, ...}
+target_env = &#x27;UAT&#x27;
+
+    @pytest.mark.parametrize(&quot;test_case&quot;, TEST_PARAMS)
+    def test_multisip_json_journey(
+        test_case: dict[str, Any],
+        test_artifacts: dict[str, Any],
+        target_env: str,
+    ) -&gt; None:
+        &quot;&quot;&quot;Execute positive, negative, and boundary Multi-SIP cases driven strictly by JSON data.&quot;&quot;&quot;
+        tc_id = str(test_case[&quot;tc_id&quot;])
+        scope = str(test_case[&quot;scope&quot;])
+        inputs = dict(test_case[&quot;inputs&quot;])
+        expected = dict(test_case[&quot;expected&quot;])
+    
+        page = test_artifacts[&quot;page&quot;]
+        logger = test_artifacts[&quot;logger&quot;]
+        media = test_artifacts[&quot;media&quot;]
+    
+        allure.dynamic.title(f&quot;[{tc_id}] {test_case[&#x27;test_name&#x27;]}&quot;)
+    
+        login = LoginPage(page, logger=logger, media=media, tc_id=tc_id)
+        dashboard = DashboardPage(page, logger=logger, media=media, tc_id=tc_id)
+        landing = MultiSipLandingPage(page, logger=logger, media=media, tc_id=tc_id)
+        diy = MultiSipDiyPage(page, logger=logger, media=media, tc_id=tc_id)
+        payment = MultiSipPaymentPage(page, logger=logger, media=media, tc_id=tc_id)
+        billdesk = BilldeskSimulationPage(page, logger=logger, media=media, tc_id=tc_id)
+        success = MultiSipSuccessPage(page, logger=logger, media=media, tc_id=tc_id)
+    
+        if scope == &quot;login_validation&quot;:
+            login.open(env_name=target_env)
+            login.enter_pan(str(inputs.get(&quot;pan&quot;, &quot;&quot;)))
+            if &quot;max_pan_length&quot; in expected:
+                login.expect_pan_truncated_to_max(int(expected[&quot;max_pan_length&quot;]))
+            login.set_terms(bool(inputs.get(&quot;accept_login_terms&quot;, True)))
+            if expected.get(&quot;continue_disabled&quot;):
+                login.expect_continue_disabled()
+            if inputs.get(&quot;submit_continue&quot;):
+                login.click_continue()
+                login.enter_otp(str(inputs.get(&quot;otp&quot;, &quot;&quot;)))
+                login.expect_login_rejected()
+            elif &quot;url_contains&quot; in expected:
+                login.expect_url_contains(str(expected[&quot;url_contains&quot;]), timeout=8000)
+            return
+    
+        # Shared authenticated setup up to Dashboard / Multi-SIP Landing
+        login.login_with_pan(
+            pan=str(inputs[&quot;pan&quot;]),
+            otp=str(inputs[&quot;otp&quot;]),
+            env_name=target_env,
+        )
+        dashboard.navigate_to_multisip()
+    
+        if scope == &quot;dashboard_to_landing&quot;:
+            landing.expect_url_contains(str(expected[&quot;url_contains&quot;]))
+            return
+    
+        landing.proceed_to_diy()
+    
+        if scope == &quot;diy_fund_zero&quot;:
+            diy.click_add_funds()
+            diy.click_all_funds_tab()
+            diy.expect_add_funds_disabled()
+            return
+    
+        _configure_diy_flow(diy, inputs, expected=expected)
+    
+        if scope == &quot;diy_terms_unchecked&quot;:
+            diy.set_diy_terms(bool(inputs.get(&quot;accept_diy_terms&quot;, False)))
+            diy.expect_start_sip_disabled()
+            return
+    
+        if scope == &quot;diy_step_up_validation&quot;:
+            diy.set_diy_terms(bool(inputs.get(&quot;accept_diy_terms&quot;, True)))
+            diy.expect_diy_blocked_on_step_up()
+            return
+    
+        diy.set_diy_terms(bool(inputs.get(&quot;accept_diy_terms&quot;, True)))
+        diy.click_start_sip()
+    
+        if scope == &quot;diy_invalid_otp&quot;:
+            diy.enter_otp_digits(str(inputs[&quot;confirmation_otp&quot;]))
+            diy.expect_diy_otp_rejected()
+            return
+    
+        diy.enter_confirmation_otp(str(inputs[&quot;otp&quot;]))
+    
+        if scope == &quot;diy_to_payment&quot;:
+            diy.expect_url_contains(str(expected[&quot;url_contains&quot;]))
+            return
+    
+        payment_mode = str(inputs.get(&quot;payment_mode&quot;, &quot;rotm&quot;)).strip().lower()
+        is_rupi = payment_mode in {&quot;rupi&quot;, &quot;rupu&quot;, &quot;upi_autopay&quot;}
+        is_biller = payment_mode == &quot;biller&quot;
+    
+        if is_rupi:
+            payment.configure_upi_autopay(
+                bank_name=str(inputs.get(&quot;bank_name&quot;, &quot;HDFC BANK&quot;)),
+            )
+            payment.click_upi_proceed()
+            payment.wait_for_upi_qr_and_success(
+                scan_timeout=int(inputs.get(&quot;qr_scan_timeout_ms&quot;, 600000)),
+            )
+            status = &quot;success&quot;
+        elif is_biller:
+            payment.configure_biller(
+                bank_name=str(inputs.get(&quot;bank_name&quot;, &quot;BANK OF MAHARASHTRA&quot;)),
+            )
+            payment.click_biller_proceed(
+                expected_url_fragment=str(expected.get(&quot;url_contains&quot;, &quot;/multi-sip/success&quot;)),
+            )
+            status = &quot;success&quot;
+        else:
+&gt;           payment.configure_rotm_mandate(
+                bank_name=str(inputs[&quot;bank_name&quot;]),
+                mandate_amount=str(inputs[&quot;mandate_amount&quot;]),
+            )
+
+tests\test_endtoend_journey.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages\multisip_payment_page.py:330: in configure_rotm_mandate
+    self._retry_rotm_flow(
+pages\multisip_payment_page.py:287: in _retry_rotm_flow
+    self._run_with_retries(
+pages\multisip_payment_page.py:155: in _run_with_retries
+    retry_step()
+pages\multisip_payment_page.py:332: in &lt;lambda&gt;
+    retry_step=lambda: self._expand_and_select_bank_once(bank_name),
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pages\multisip_payment_page.py:269: in _expand_and_select_bank_once
+    self.expand_new_one_time_mandate(retries=0)
+pages\multisip_payment_page.py:214: in expand_new_one_time_mandate
+    self._wait_for_rotm_container(timeout=timeout)
+pages\multisip_payment_page.py:115: in _wait_for_rotm_container
+    expect(container).to_be_visible(timeout=timeout)
+C:\Users\amven41941\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_locator.py:803: in _expect
+    return await self._frame._expect(self._selector, expression, options, title)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\amven41941\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py:206: in _expect
+    raise e
+C:\Users\amven41941\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_frame.py:193: in _expect
+    await self._channel.send(
+C:\Users\amven41941\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl._connection.Connection object at 0x0000027BA9CB8C20&gt;
+cb = &lt;function Channel.send.&lt;locals&gt;.&lt;lambda&gt; at 0x0000027BAA36F420&gt;, is_internal = False
+title = &#x27;Expect &quot;to_be_visible&quot;&#x27;
+
+    async def wrap_api_call(
+        self, cb: Callable[[], Any], is_internal: bool = False, title: str = None
+    ) -&gt; Any:
+        if self._api_zone.get():
+            return await cb()
+        task = asyncio.current_task(self._loop)
+        parsed_st = _attach_api_call_information(
+            getattr(task, &quot;__pw_stack__&quot;, None) or _capture_stack_trace(),
+            is_internal,
+            title,
+        )
+        self._api_zone.set(parsed_st)
+        try:
+            return await cb()
+        except Exception as error:
+&gt;           raise rewrite_error(error, f&quot;{parsed_st[&#x27;apiName&#x27;]}: {error}&quot;) from None
+E           playwright._impl._errors.TargetClosedError: LocatorAssertions.to_be_visible: Target page, context or browser has been closed
+
+C:\Users\amven41941\AppData\Local\Programs\Python\Python313\Lib\site-packages\playwright\_impl\_connection.py:632: TargetClosedError</pre></div>    <div class='artifacts-grid'>  <div class='artifact-box'><div class='artifact-lbl'>Result Screenshot (BROKEN)</div><div class='empty-state'>No screenshot captured</div></div>  <div class='artifact-box'><div class='artifact-lbl'>Screenshot Folder</div><div class='artifact-path mono' id='case_1_sfolder'>TC_ROTM_POS_027_FAIL_20261221_160937</div><div class='artifact-actions'><a class='btn-ghost' href='../screenshots/tests/TC_ROTM_POS_027_FAIL_20261221_160937/' target='_blank'>Open Folder</a><button type='button' class='btn-ghost' onclick="copyText(this, 'case_1_sfolder_full')">Copy Path</button><span id='case_1_sfolder_full' hidden>D:\PW_Scripts\New_portal\MultiSIP\screenshots\tests\TC_ROTM_POS_027_FAIL_20261221_160937</span></div></div>  <div class='artifact-box'><div class='artifact-lbl'>Trace Viewer (.zip)</div><div class='artifact-actions'><a class='btn-ghost' href='../traces/tests/TC_ROTM_POS_027_attempt1_FAIL.zip' download>TC_ROTM_POS_027_attempt1_FAIL.zip</a><button type='button' class='btn-ghost' onclick="copyText(this, 'case_1_quick_cmd')">Copy show-trace</button><span id='case_1_quick_cmd' hidden>python -m playwright show-trace traces/tests/TC_ROTM_POS_027_attempt1_FAIL.zip</span></div></div>  <div class='artifact-box'><div class='artifact-lbl'>Log Files</div><div class='artifact-actions'><a class='btn-ghost' href='allure-results/854f9f55-003e-45e6-a44f-242626741f61-attachment.txt' target='_blank'>execution_log_master</a><a class='btn-ghost' href='allure-results/e1b207f9-31f2-4d7a-8648-c68e66f1b3f7-attachment.txt' target='_blank'>api_network_log</a><a class='btn-ghost' href='../logs/execution_20261221_160849.log' target='_blank'>execution_20261221_160849.log</a><a class='btn-ghost' href='../logs/api_2026-12-21.log' target='_blank'>api_2026-12-21.log</a></div></div></div>    <div class='tabs' role='tablist'>      <button type='button' class='tab-btn active' onclick="switchTab('case_1', 'steps', this)">Steps Timeline (0)</button>      <button type='button' class='tab-btn' onclick="switchTab('case_1', 'shots', this)">Screenshots (0)</button>      <button type='button' class='tab-btn' onclick="switchTab('case_1', 'logs', this)">Execution Logs</button>      <button type='button' class='tab-btn' onclick="switchTab('case_1', 'api', this)">/api Network (33)</button>      <button type='button' class='tab-btn' onclick="switchTab('case_1', 'trace', this)">Trace &amp; Params</button>    </div>    <div class='tab-panel active' id='case_1_tab_steps'><div class='empty-state'>No nested Allure steps recorded for this case.</div></div>    <div class='tab-panel' id='case_1_tab_shots'><div class='empty-state'>No screenshots captured for this test case.</div></div>    <div class='tab-panel' id='case_1_tab_logs'><div class='log-viewer mono'><div class='log-line'>[2026-12-21 16:08:49.376] [INFO   ] [master] [TC_ROTM_POS_027] Starting test case (attempt 1) | Browser=Chrome</div><div class='log-line log-step'>[2026-12-21 16:08:49.660] [STEP   ] [master] [TC_ROTM_POS_027] Navigating to https://investoruat.abslmfbeta.com/mf-investor/login</div><div class='log-line log-step'>[2026-12-21 16:08:53.006] [STEP   ] [master] [TC_ROTM_POS_027] Rejected cookie consent popup</div><div class='log-line log-step'>[2026-12-21 16:08:53.616] [STEP   ] [master] [TC_ROTM_POS_027] Entering PAN on Login page</div><div class='log-line log-step'>[2026-12-21 16:08:53.715] [STEP   ] [master] [TC_ROTM_POS_027] Setting Login Terms &amp; Conditions checkbox to True</div><div class='log-line log-step'>[2026-12-21 16:08:54.160] [STEP   ] [master] [TC_ROTM_POS_027] Waiting for &#x27;Continue with PAN&#x27; button to become enabled</div><div class='log-line log-step'>[2026-12-21 16:08:54.704] [STEP   ] [master] [TC_ROTM_POS_027] Entering Login OTP</div><div class='log-line log-step'>[2026-12-21 16:09:01.856] [STEP   ] [master] [TC_ROTM_POS_027] Checking for nominee regulatory popup</div><div class='log-line log-step'>[2026-12-21 16:09:09.889] [STEP   ] [master] [TC_ROTM_POS_027] Nominee regulatory popup not displayed; continuing</div><div class='log-line log-step'>[2026-12-21 16:09:09.889] [STEP   ] [master] [TC_ROTM_POS_027] Clicking Transact button</div><div class='log-line log-step'>[2026-12-21 16:09:10.022] [STEP   ] [master] [TC_ROTM_POS_027] Clicking Multi SIP option</div><div class='log-line log-step'>[2026-12-21 16:09:10.671] [STEP   ] [master] [TC_ROTM_POS_027] Clicking &#x27;Invest now&#x27; on Multi-SIP landing page</div><div class='log-line log-step'>[2026-12-21 16:09:10.919] [STEP   ] [master] [TC_ROTM_POS_027] Selecting &#x27;Do it yourself&#x27;</div><div class='log-line log-step'>[2026-12-21 16:09:12.158] [STEP   ] [master] [TC_ROTM_POS_027] Clicking &#x27;Add Funds&#x27; container</div><div class='log-line log-step'>[2026-12-21 16:09:12.772] [STEP   ] [master] [TC_ROTM_POS_027] Selecting &#x27;All Funds&#x27; tab</div><div class='log-line log-step'>[2026-12-21 16:09:13.176] [STEP   ] [master] [TC_ROTM_POS_027] Adding fund: ABSL Gold Fund</div><div class='log-line log-step'>[2026-12-21 16:09:13.717] [STEP   ] [master] [TC_ROTM_POS_027] Adding fund: ABSL Infrastructure Fund</div><div class='log-line log-step'>[2026-12-21 16:09:14.206] [STEP   ] [master] [TC_ROTM_POS_027] Adding fund: ABSL Smallcap Fund</div><div class='log-line log-step'>[2026-12-21 16:09:14.615] [STEP   ] [master] [TC_ROTM_POS_027] Adding fund: ABSL Midcap Fund</div><div class='log-line log-step'>[2026-12-21 16:09:14.995] [STEP   ] [master] [TC_ROTM_POS_027] Adding fund: ABSL Flexi Cap Fund</div><div class='log-line log-step'>[2026-12-21 16:09:15.524] [STEP   ] [master] [TC_ROTM_POS_027] Confirming selected funds</div><div class='log-line log-step'>[2026-12-21 16:09:16.077] [STEP   ] [master] [TC_ROTM_POS_027] Setting SIP start date (T+6): 29/12/2026</div><div class='log-line log-step'>[2026-12-21 16:09:16.379] [STEP   ] [master] [TC_ROTM_POS_027] Enabling Step-Up and waiting for step-up options</div><div class='log-line log-step'>[2026-12-21 16:09:17.479] [STEP   ] [master] [TC_ROTM_POS_027] Selecting folio: 1049282369</div><div class='log-line log-step'>[2026-12-21 16:09:18.105] [STEP   ] [master] [TC_ROTM_POS_027] Setting DIY Terms &amp; Conditions checkbox to True</div><div class='log-line log-step'>[2026-12-21 16:09:18.480] [STEP   ] [master] [TC_ROTM_POS_027] Waiting for &#x27;Start SIP&#x27; button to become enabled</div><div class='log-line log-step'>[2026-12-21 16:09:18.781] [STEP   ] [master] [TC_ROTM_POS_027] Entering Multi-SIP confirmation OTP</div><div class='log-line log-timeout'>[2026-12-21 16:09:35.744] [WARN   ] [master] [TC_ROTM_POS_027] configure_rotm_mandate(BANK OF MAHARASHTRA) attempt 1 failed (AssertionError); retrying</div><div class='log-line log-step'>[2026-12-21 16:09:35.745] [STEP   ] [master] [TC_ROTM_POS_027] configure_rotm_mandate(BANK OF MAHARASHTRA) not reached/visible; retrying from expand_new_one_time_mandate() (1/2)</div><div class='log-line log-timeout'>[2026-12-21 16:09:35.749] [WARN   ] [master] [TC_ROTM_POS_027] configure_rotm_mandate(BANK OF MAHARASHTRA) attempt 2 failed (TargetClosedError); retrying</div><div class='log-line log-step'>[2026-12-21 16:09:35.750] [STEP   ] [master] [TC_ROTM_POS_027] configure_rotm_mandate(BANK OF MAHARASHTRA) not reached/visible; retrying from expand_new_one_time_mandate() (2/2)</div><div class='log-line log-fail'>[2026-12-21 16:09:36.125] [FAIL   ] [master] [TC_ROTM_POS_027] Completed attempt 1 on Chrome with status FAIL</div><div class='log-line'>[2026-12-21 16:09:37.693] [INFO   ] [master] [TC_ROTM_POS_027] Screenshots folder finalized: D:\PW_Scripts\New_portal\MultiSIP\screenshots\tests\TC_ROTM_POS_027_FAIL_20261221_160937</div></div></div>    <div class='tab-panel' id='case_1_tab_api'><div class='table-wrap'><table class='sub-table'><thead><tr><th>#</th><th>Method</th><th>Endpoint</th><th>Status</th><th>Latency</th><th>Inspect</th></tr></thead><tbody><tr><td class='mono'>1</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://api.dpdp.adityabirlacapital.com/cookie-banner/v1/user-interaction/events/5bfa8e312c1f/792fd527-bfd3-491c-af25-35ba53c17efb</td><td><span class='chip chip-failed'>FAILED</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;net::ERR_FAILED&quot;
+}</pre></details></td></tr><tr><td class='mono'>2</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/identityservice/api/v1/session/init</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;clientPublicKey\&quot;: \&quot;BNvHBreb4LFmdhALnijmfed5Ae80mlydNZx9tacX7UdtTtEqnb3L9eFHwDCfiTHGkLzFbjBXz+5K3sFRtWPocxs=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;sessionId\&quot;: \&quot;S-56554ac3e1b15ecb42ea234a0648d2b8\&quot;, \&quot;serverPublicKey\&quot;: \&quot;BLitt4dqQ8+EPbMgjX62SKies8bXLNknQLiy2BSO4XAKH9X7fvz45hicD5kgklykwIb4C+Kf7bLey3tk12yOVaA=\&quot;, \&quot;expiresInSec\&quot;: 1800, \&quot;expiresAt\&quot;: 1797851325920, \&quot;expiresAtSec\&quot;: 1797851325}&quot;
+}</pre></details></td></tr><tr><td class='mono'>3</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://api.dpdp.adityabirlacapital.com/cookie-banner/v1/consent/5bfa8e312c1f/792fd527-bfd3-491c-af25-35ba53c17efb</td><td><span class='chip chip-failed'>FAILED</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;net::ERR_FAILED&quot;
+}</pre></details></td></tr><tr><td class='mono'>4</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/kycservice/api/v1/kyc/kra/cams/pan/verify</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;txCYrR8TDnmAqMDsFiExmR26EyjUwnlwtHzpK9tyWxhbFGbGSp0a/5BuCCs1v44XzT9fJneD7Ml103EzxIpYtNJ/6aTH+qrhHcprtxOpDpd/8lrF9ptGgAg6\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;BvcmwIs0+lfP5oGvUb5BDHo2y9iyEi6XEccWpKvhJOty+CQjXL9AIsnsEk8qKCM6M9YINbirfanjT5Rxvi2i2vv1e1MXDhjrLavoLvQ0dlU2D+4HlpoMVipfpr4wwwQK9CgmcA9vKGNFTLuiEItrs8NTyJZ00xt3E89pudaj5k5AP+FAr+XfljqrV840iYQftBQNC/CaTCxi2rOJTS6XG9Xud1i/JJaWNntFDgDWqq6Db+HHc/gn2EJiEUB0b2n2jr3eUbYKyQ9v/WKQh3h5VIY3aRnXerTLfemECHYDj2hgQc2k6jVD3S6hH7qLEd1z0M68POQCXwggvH6Ro8mBHztiNnxMSnqq3M0f9RFXwl9a1pETbnWZzyoFcl1Z/Shc162bC6CNg6YNcf+xs4DMPLB88Y9nlUJ+pWfUVz6sO+Kr6UuG/ghoOPQeCmhMmDHklbjGGVALKRPyZWHmsnr2oZMZixmig7ceS35efNi...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>5</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/PrimaryFolioAuthentication/GetPrimaryFoliobyPan</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;Ooz6Q5cryJgeKY3HOvAj/ru0blBG4SsQBnSWq0VJgrCfm/AbNO44wU6kngQMcA49So9wDfDA5z55LMoEH25xRnb2kw==\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;vLheUeeOBwMwBtXXaqz2LzRPvXbJVY1BBjvSfMOq0C921OXSx1pxbbVycVMHpQ5tgG14QeWvOZjS5/suu5pvEHbm4p1c2Ygb19W1pNv7vDeyer75V+kjKkYl9TmCwqzUq/XXbraLTF8ljeBCX6zkOH0=\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>6</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Authentication/GenerateOtp</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;utgJelspYOfBtlnOoLiNwlQbQYo9p9faaiZllliBgaw8ctLATlAXedoBAnfRSZIyyIBxX7UJrNckujiebD7CREYwphch/DeR10glexhjkV16FefNy52Cg2dapx8vbYuBYjHVTEJ56U9z/0Py+QoxelNEQ36F5vLO10FW/0JfFXSd0res\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;+/qhHGN9RJxXLUc/0wy9jpBXg6ZBjG2ws5g9kEC3Y0R1+UtZD/kATvP1lfa9W1aPTDAvM6oRfiFVlxX/ZPbXjCrEDjiJwGV0D93G9m2jU55t+wr4mkdSMWkPz6KHgHVORe369ZSoe6IamVad+gP0\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>7</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Authentication/ValidateOtp</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;QGP5wiGUUk9yr1OePsBecIIfFZ8TfEPd6O72wDbRIDZEjdG+byC2tooUuXzv3NH7/0W282OriSDIiBiQczt7jLLOebDPyKloihZ3TxJLaAQ3KHBM0ZIarVfupW7ew9BDTLSkkYQoIsurFGZa+exVm+DZIpqjJI0sNlg7ZEvRkOAc2u3T8zKapV2YbVu34omJ3PrH7zU=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;MzKyu0ZNWaG+gPRXhw6v+kdpgTNm8+kzalzTYj8owIfO15sWr+GUCaPhuz7FoeHJ+8lNsU4Ii3ZoAhHStvVGmRNSQRkk55Gg1/x6nym2WFqnVr7/uMoVBxPRXA3U4OKfnhdCja4i9lBR+5aEczsguUssDLdG6/QFjVZqeMo56JRqam4FvhGOE7+EOoqHzPjfKfqPHIW91wuRoGoTgmC2klWuh+Xfs4+8YE67Ya5/OO0ByuYcyEt/d+zhNHySfrOEGtgRWyTzhC/VxtATsTFcdyiV9lp5AkYZFtjrTArxFQjT0ekktGKwSDrZHJ7yZys1DQ+dSqm1WQbG5SaC2TtjKg==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>8</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Login/GenerateToken</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;+lRWDZqCY60e71yrZ0cO3E9FlVONC0bUZmyiXaZRFl3YTrPCY86WM+kjCIxYmulOLoiuEy19SA5+xVKUd3NHPA0ftZMjwmgk0+lVZkaXkthXIY5KRJZT0w4FS7LzC8QyuUY/eCuty7r1J9pqsTmEbNuFEeooQhm9dPV+qMmxNrrAumfIJR+GV7AfUIQKJ1OPLXY4Hjubn/3ZsUGGoebn2zpdm9SPoMaIdInYWjTidNK5uRgajvi2U2bzH64ihaW0Way9KaIkzcFLvMFCssK9X4CWUHVl49ThfZqXbdheYedMArkPBdXFfrp4dRdZPQehXibhzM4g38pVYE5HAu/MqA6IT2kFt1aHstu2kVW5jDxH5oLgGS+8nrVpk4M73EGvE2X1orS4+CuCzWDFBAKPJMGC4FJzsmd/yIYb4w==\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;pQVn1lN7jMlRaQSbfnP0CCOXP2Q7bC9gaaK1W3KYwm1DxPqFX46HYMoO8c5HurpPYTjsient6NsQmY4cLCorTz/iPFpwNiHqrgpLkmfowOMdI+FjDALOKMtakULbVlX5Ldt1lUukRkRLp1DztQP7IebtdP2N7YL85XufHK16ZQDBjgPCHBNYe1kqxR2EiV+UchUyZKJFgT7ZtL0I6JYOkpAa0hPvQml4DMf0aS8txAhEEBfSXyB6ODq+REcFJ2CCbfFfLVpvFIPlaHLF9aCv04TNRE09SCni6aZVlwl0rMQH3vDF1YqjFhjmx+1fILIjmMSbEojJyQjMu/5H0f9kjhoOLRr5xqJNgWzyDnmaszA7MHcQqjw3yX/cp3bLVc5Bjrd/O11pHl5K0Blj/FvbAcU8BoQF9YDPZv1RqBDjS1RKaeOQW07SywsCbmUTgvHAaqX8K5SeeslpbEFrq0bFxoFH80M2d3WUrfTlBtm...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>9</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://investoruat.abslmfbeta.com/mf-investor/assets/api-jStGRbob.js</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;&quot;
+}</pre></details></td></tr><tr><td class='mono'>10</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Dashboard/GetInvestorDashboardFundDetails</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;k+DMFBt965AHrOg3vaOvlNQazmHW+XRcmRdF9J2lacR9BSV4FIg1SCGfW34vp28TQnIlem5gNU8j2Xlz13FMQMlzWpSv\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;SDaB463dYhkzXapvrvHw+Iy40CBRookNR+F8OrxgyJRVeAe737wdHe2+Tt9+4I3s6vVmtv7vYdv5WpybR/YxMqEWab2S0WJj/ACM4g09Tz+NKLdZkVlb9KXeyq4nMl0HnHJJQgp6Vv4QZANYKnaeeRkVU01IVja3GsTWtzooqqbgt39uwne0F2uyjhdVRNFofrHS8tBugSgD7WMqiYM0YhObOuRw2vVmZHxS6mue6JUfNkRfZOPX2NJj08C4/8H3FgsUa3Xfx6oo8nsXv7cGBe/il6p6LiUbBQaAcNrUhEnxP40xD2gGt9kAsoM+todgwc9j+0LPnsoDWNf8+TL5sEUapBhvA42FqIdBJu12ixpKWzRJKG+ETv1OfG54a9FpDAr0ZqLCOENY714HwuJD8cpItlc2phjIY/JGpdH/jOh4PY7TROurJism1g42DB7K1ogcPxdrVBh3UOqADQh9P/ByRrdF5LGCW+z6d3S...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>11</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Dashboard/GetPortfolioSummaryByFolios</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;w7whAUA6fTEZf1jjdrd07CzEEx4soev2S/a211tVMVXtmFXkzr4Eqb2SVbcf0b0PenITJmehB0wFLuVbVSpRvNXqjErT1rUUljy3rkQs1rlEvqTzXW21191LLKT/ZTFHR7vK9ghyLKD5QX9jANH8WNoVGZV/MMpe1BIw6zXcp3RomqanVdIEWciWjwLDJ61kanDNd0EgYVZq2Cq/bjiCQOKlmR8iOiqv9jnWOm9Sa0KmzGQeDoCvgHPQ/pSNCBUDCZv7c2LXj/q5ztm4m+s=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;5v6Em6/LN/TM+2ktdKYIAh2ny5/yXov+fX94pE2kGvYhCAuUKdeAVx1XkblJy79Zwe6ZNDVb7TVuqdJD4ZgJsY+FwcAZWkVYdhADLSF6P1f+gFmyvgG7wXlwFU4FXJFwRxlILPkBjFaQRJlczwOxt/6sdjv7I7ABnyY=\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>12</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Dashboard/GetPortfolioSummaryByFolios</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;i+3lj1XJIKsIqLx19Hwf6nt2QibjnWiXI1XYOodl7K3KDy1SStQaNLK9wnUJtwKCpp32yBFfa0zqLaPGdeRoLUms960EFX0vxl6InnPWoSlRYIS1h5pOR4yzYVGU7vlGSH8hJ/kPOMd1COqv+aKpJLTGBJqi+J7cvSHafYv2DvjpD2ka4t57IIxtnD6T49UoanWU2NrqRdkfou7FoZ8g4YAWJx/gvPkHWOuhE/YgoryeX2H+Td8RNu3GFQBPkbkEuGubWOrkTz9y/0dlivI=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;/3jm2PgqUhKV/p1T6arZyDwhP6mOsVKMhuIbwqJsP1+wZNw7fH92Qqd2uyOZOrtkFHaZy/0eLS89mGrQwPJEGtiwRk8cswF0zcNVx3iZEmWTrnMJW1DtW4dfX/Ip+S7dgvBmE3L5XYOZFUa0nZRsadzAC1mwn53WxmvvGzpW3FG6ghc7zQ1wQFtLTmx4h6OHiisXNnCifFWiRtgnOJmSOo8dRAF0dts6dl7FAxJdAWpC/aBQ8GAlmg0G9V/14kmtdWKYHRInaoIZ5u0J61AB9/gFng==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>13</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/transactionservice/api/v1/drop-carts</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;Sp4WyPLrXPExTGTEv95a6jYHszaDUgsVsXO9R7UmrbWNMrAbfFrayY51nakTWq/++zF2OZAeK8aHkznGvRB6uis7cTdBvJTS6zUrrSsXr6jOL3Vwy/1l8MEe0vkqwACAMAh/Z0J7O24KJVJwcHbqWZa2pzpoJVOpHmee95aPZFIso7X+JOhph0kTAYs4LwmeXcnlsDiYyQHpp9Bvok+2aByVGixP5KmBTCkQd7/UEHqehWrCMB3RfQiM907Z9nKXBYtdQ98bi0EVXTuCxSV2MZDQldQx/DkqgsqlyIMtJBDrUFBb/Zo2QiEdih7gJH0pk8odfIdSTnzhW+FYbAARBFg3/SanfTPNXqO5q/XVVm302PHnAgvaMnDyseQlkQU7rFpVSm0fsfPzFGzz85Oah9ZmkMN00akS0zUkk8LPc12VXq77MqtfrgMofn1cfD0aCHR0hZ/sJRLtffX7Ybd9CX8fuRW8tBNE/4lTwfQ...&lt;truncated&gt;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;boXG668/TvycbK4DyjF1dwiVBRZ7wK0LRKRgJJvHymPWTSccDupmEBs0OsmxTyMwhOIOjNz0zluMk/T0geN25go80UP3Rdc4LPzZcQxNWJiX2HH3U70eyTrxok0JMkuAg9dZFk2ftsp6rQxETC6E3yLCremw6Xjxp+r2GPI1vmCtIM875U9pVrklPEiBM/VW4Ia8LWywi3FJso9v/QY0xxxxwMiODdu41CkEWehqd76IhLxJBYUlVnHmkZGVQgEyEkl+oSUGthEJjSrtybtXhNWcFBSehUOku31DnzRLvhxRxC0d3Xy0vK8l1UjmCzaGP6jMOR8FT8Na7wQ5B5QrocuctFqf1Mf9BN95PKEhL81FHIIDXbKUft9N96qeSzfcVKbHudsx5p3aRA4lBpsU5IhNtOhHcYUXoOqIV5iUDX8meb76v4tpqRCDMIpmh0CGLiAByeyttl/oCWizwO0yxgF6h2QGVtR7Pq5HdVC...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>14</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Dashboard/GetFolioSummary</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;VZpIrX6+lF0PpYWdKiZ5ndXpJlLVuu0j1xtFXamwDglKMafrv76YhitFZoP8yVY5EgxgtMEmGn7JJrF2adMVrjEajwcfIuOhhZl1dNL5/Q3CcWGDOA8LAsjHQjSlOH8XAyoTPvgCmQ0PKW/LSqtnCVU9DtOl8Ofz8JOyiVz8/4N/z9vEmi2g3Py8LMJGl2dBdNqtcRYDJdCElylZKD6QS5Tvmus1L8ae/mbM21l0DPaK1Bx3aul+OwD1UMD3TYRE0EhAa81CstH/LRTvzQl5HM5L4lQiqSVxLRnIVVnITbA=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;5hHPWR8PnzXUBHDnQmdP1caf02jlcN1L6BG//hXdSFkLsMu4PZNFyJz/sXJol5lovvVukCZd3iSyZKsFNCxVaP1viTn+FO5y0hHrWqWcU5pJg2ySkGBUWsq5xswCYyMpyoTaV7R+wQwOWIBhAxGgjCXogZTvcZ2fOOexkTkjIATCPxsKWvATfxoW6TnjzjAXUR/imerM8yBidQucNQMvVjfsZPIsOjuk4b8rpWvl6xmKPd1kijGE4baOdUwGriTpwtS/34EPetJ9s6+J4/s/47UMtXwg4QTN1Jkd2Cn+2L/+U1zf46TbvabnqsNG3mwkCf+IOZb7d4F98mkvLzTzwyJhqBN5ndLyICJKlEBehAcujK3F3bb0Q8GcUnd/PBI51R2Wr/wRzJMOw4/L0/rdaQmsyS9bcGwS3b9DhwRCDFyBpB0vt4AA7NcxxgaNN9yBZEWk7IPu0KBBDfynN5sE5BBIU/gsHDiTg2WuXz/...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>15</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Product/GetAllProductsList</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;TONp/SJsbqBZs+WXaHKeZutlRdQXLw5YzOQnWgNAsMMvZCRYeEY6qpAR3vYXu7QNvAhQ4J107v6u070qkS47eT8i0blfyqdQIBZY3rCYpCSA9ucZhHPeSP5cf9CxzmA3K5nuDaunxhqvGihVASSXubEk7ntKIXYALUFiVw7D70H1hi1BSfxUjBv1GaR64wp1jp1sjnUF7Tzl6BhdhT/IJsmODtO3wNDDIVv/o4KY84pGgzLi39pzVxt90nVs6VoqObGbV7Mb59Hm+EQlh2Sc4n9YXb8yW/QLmC37+eLr4DlRi7LuILLGJ3aSFhx/0yJsSyL5fBkoGNsHjQOeLXy2xnjXpUiyB3Vjf94RgsdJCMj8oOWJquNMvptzBlZ2eZ/kBO0b6MNnBIhg2P+nAFiKqeDaNXLo/hkjjJtc/VUE91BlOgBG+ZtEhn00BstWlZlf2vNB8FbsRPUHnLJFDMKrt+PWdX8WQON1cAs2CGZ...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>16</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Product/GetMultiSIPFundDetails</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;DIITMb94SRmZjwnVLx9ZiP7s7zGA240mvUol9PCUQy6dybaH6XHv4O0a3BQ22UESvyQ5CQp7MqXf90zTji1/SI3CjMu4jwWLtcr5MfvO2KsNcE9k5ItmE0NzdrVQXK8itEZ8VQ7Pvg+fqz/ld04gGDnO5VXxYYK3bY9+8G9TMeLiCtlVF0MPpcxvU6Y7xDzmOWG0k4gGMW6aqw1mzJ32ArCckw7BmA9UkdRwMceg2pzz/LvHKDoleX/O8pSNK5s/S2E1d5xk5FieezyXC6oBTuqtk4Fh2+E6R6suyN5cfIFJNhY20oMcF5VdCJUFf7bRSjv1q1/LMgnmq19xbEEzhU2Bx/5or240++ruLN/5va+zqLVZLSaTiUKqcU/vR7SgAW1t3ntFn137u8OCM3zekcMabZ6urldnd2NG1AriyBtccaEy5FtjXDZGj9i94et7f/PTAiGxXn1HNNocjyLBPtLz/M5/N4gAKvrNzuw...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>17</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://investoruat.abslmfbeta.com/mf-investor/assets/api-DyJIfxFC.js</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;&quot;
+}</pre></details></td></tr><tr><td class='mono'>18</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/FatcaDetails/GetFatcaDetails</td><td><span class='chip chip-failed'>FAILED</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;net::ERR_ABORTED&quot;
+}</pre></details></td></tr><tr><td class='mono'>19</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Broker/GetAllRIA</td><td><span class='chip chip-failed'>FAILED</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;net::ERR_ABORTED&quot;
+}</pre></details></td></tr><tr><td class='mono'>20</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Broker/GetAllRIA</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;xXvgro9zJNkGjw85Fa5yeaANkCbX4K/AlmyPAYZaHcW0hMXbsTlIz9+91dxRzc16\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;gf11FQ6e07krdepxatZr5h5+ysWFU5cjFKGla8YcdZ6lCUOXOOSTMNqi2NcBRaOaXGErUowu4U3DsQsb5pAnV4RNg+gt+0ZAR20HtRHu2MLyEsOcrDbzAon8vVjIoqQzaAynh0Q5/71HAQ+q4S13VlvYmBN+g813CHoSSSh/srAgsSEgeZEm2md7h8x2AdYWU63/Hn9S5PQFgK0HBai/yJXzPJM59faR9YAz7ooDyjtdIPqOoLpORFGhwygKG7BBs9uZh5XEnN22ryP8nTTUVRIg+RKq1uzYR3KbvXz6Pgi6id1RevIwIvs9ukK0Frf2san7pg7isfNLoQ6SOx6X2LNSQQm6MoPkwoYjdVeuTNfIWnfqafnKRYyEeLLCUw45uSZZhAI5E4sd/lXjSmcznMOzz03CSIqihZBjcA8CZ3F5n+DdtGAezIThoc3u3r5OEUwqbe76UMECc53p1TXyDFvkqiIgVL+uEy5vJXL...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>21</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/FatcaDetails/GetFatcaDetails</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;tJiLVZmcydpb1iYC9XKJiE+eCZVj7CnYLoM/I/nv0U49c8XyqnGE6Wgs3qIp9q9sNdyJX6cbMRUv47mxJVzVRW60yN0k\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;Ub6B463+eKlpEsocn9wXW+IV11VVlRjp46m0vPWR1DtHxudVubpgF04d68ATZG/M9s2NL0zGZWlYi6s2RLe0stSfpRBoQRts5ws5mvaxCE2Eo+U9BU8CiIMAXL8Etd4FbadGRc5WTKRQ7nhktaY1w1rWYAc2y9pXTOWo4x8caiZ7qg8ZfcRyT3d/N3JBBrHxBkjtK4172wb28UFBC9o8tNLsSapqba/x4r1FLz2KBhZKKkS1b4S6Q63BZH3pD4dUTL66e55xS2MtkHlCCo+EttDdk0p4xEeqosM4ykyHx5hJbzP2Y1AtdtksyI2gi5ZA9WHhXn0V4swmtK709gxhG/I8okP6Q3w/fIEG6hw8WQUqn9os8RG/ZD2fFRPVochil6HDkGxef+7DQjvB9QSjdQKMdPPz3JCzkv6OjiC2DfyiVq09GOvrit0IWG9uXUbq3R8b6cdqaurDPETjQ4tyC4GHK9xEbyl1e6tOluV...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>22</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/FatcaDetails/GetFatcaDetails</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;mJN2g1cwfvwitUagf3AMmo7GJbSr/GnuD70YiszTN+GcvK8I9BPFS91Ps7Omuk2Bypv1uhPodhj5q4Rj576eLhcoEDRL\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;uHkOYq5cbADJ1OyW0/RwfLCznuixeyi93sGmuuuE+2MgEGbMJFbrye5MDmIUYHD0cucEvNQ/ORZ4qDotnlAJPKkZ+NNWOMi9I50P0QQNn2W2x0w/oSXl36XwAoOCEVCEsG4w1UpoCkFshLuaoCnDrorgqhv1vsy/KuHQ7mR5OyQeEPBScIvWxcvbmHbMakClOfXXYCNEI9FlMJrI1OvtpXfIdv+OU1cmku7QxoYgs21A9wTduTOnCxd19KdMXtwXXzp73AUtSw4R3v9LIEZDpYwiIflrArB7GybUnlu8IVs9qeZZZ04gRloP9RFE+wK/EqxjVXlxWWaE4ZahVgR7//MQUv6oJ/sJa08jwD3EEhxiU3zYqyP8iKHtL2sL5K9DnxhizGUgZdAgoXDlvMFks4vVBo8MRrdNglNY8eK+q+6jkPFI3hZTW1JztUvMFJ/bOfsoIpnE0EtyRbwUUZi/KtnsdvSlngBORwZlqV3...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>23</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/transactionservice/api/v1/drop-carts</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;KlCt9bOgyfEu67Ky7hkAJbgnQFqKyABW4HNCivYQMYXAEeNLn3LmKprzWND72FbJEMWCxE7neYnrBFPT0tv/jmRJYJ5FX+RkWEdgw5BTfvMtEYSNiuhHcXSuJIS3LqlXWQNHmrCK06wn5ue95stpfAszvr5gFjyOM7mtZvyaLOhdAO9J8lacu+BddMXEX+YQ+6Bse/8DUW1izTVqPtUhFw7F0Qeqx0z9+w4XPIVedszshgwNnC5kfSeD69P7nkRCQanyKFM1JmSbCDaH97QffSb3kg40TDCQYg6rm/yzTGdfhJBzC1V9NZX22UDa3xbt6/GfuwEehuo17q3WzznsbXs0L8UMJAdMQKEvP/aQSBXqaU/izIFdBJKLMSTgpJxUfZFMpnQ94I5DH4kg5B3eTNMlW7xb/BbgAUI/9RrkI8h7Rpqaxq7qa//tBq/iWFI4Aam/h1HTwuCIccGJPAuUf5/pnf/cLbAND+7fzgn...&lt;truncated&gt;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;MooDjrPgrtzVCNO+PTU9COn5/XKQVNHDLCqbY0eXJGEhbriygVaFH0NorNyVIST8w43PjHso8AjnQqbbekshuSoiYFLg5KbwZXD43aAezk9QI0ItGXFVATXNQygi+iL9/16HqR4c8OpR3zOLU9B3WWkSWI89deAAdCCa/boC5bIIrbwcG+gTwsBsfaShZhG5Fad6G30J1mNdcFGhGdDCHLLcXRErXH6Sk4gfuSRdl+XTveCc40TqaX7CA5jm7kRq82PcfR4D+mwS2np67/xCd7djIy3hZmGhmgStYmmx41ie0rArtYBmljNC9HltFzDKktBo+3JJ3FrtyD8hTSZ82PdBieZ5W4EDjZDOlrBIT6VcFFihDqZ00XcLCHbbuisWy3+4XskKvfRYMhBjrIwc/5hnoj6J/3A9O1PPgsPZzl7uUw/99tZDNWuuZhPjY5fVB3iYT//UaAoMz5y0LayAygRnhdSoBwt5zkgIOwp...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>24</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Authentication/GenerateOtp</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;E20KUhrw5tx3lQ6eYxHouc2bq48R3Wq4kTIimu8SD8e2MIXTJT4dA4wBYnqihKmDj19LHQNUSNX1qo0fKYRlBjJHpMiL+8qYw6dDWUq0xgtiDspqYypabV1H8m4AoxYicXwl/5dIr5KewUPihB9k2axFEDdaUz/OD7vVkj6WMILl1m9w\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;ksSsH+Vp7LwP3t3xjUXSKVjBfrkdrXdj1wWg5jvZcBPt3XZbTz+wwf7msoQ9HfzhGItNF143B6CdlVuim/xYuXMiZdAbtriUbMGT3K/9i/1uhAsWAOEEKbQ3vWUxeKjXde+c6U0Hc+g7Y4yTqtko\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>25</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mutualfundbeta.abslmfbeta.com/portal/IPAPI/v3/api/Authentication/ValidateOtp</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;SGL8hQeBAxBju8+aT28H6fD1/ehoD6ng/cneIYjsXo3p+VV0R53b4fwoUs4IkteSQWO6e7yrF7Gg+nPVLkJFZ6i/MS7tjl5JBCHaSYrrfapsT9mXAWu+f3VO2Y1IAT1q/KKzONQy4A1hewPWVRVoYTfme9ov33KtVIg5kM2Qgzegeo67y1IDYOX5Eo5lpemJhXHi2Ls=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;wOO2D44J/mBXRALpnZE68p0ds5jDH7z+dTDR2Alcj1g4Lfr1pWwIKZcLQpwcutZfLmTZ1OYTlmc4I5LOIDdUsSrcE+j2otLJds847ObYUbk33yw4A+zoONc1h1TqlzQLMpIcNO/8g3dl3FktoeJu2i/EvD4PCMDrfc+3yCmCf3ILQz86wh05KeFbyFpW+0aTSL61WimDDcuo2TEIAEAAfSdr3VYXlav3ToMhtBGHmpexAPOeLBD+mUpIU1Dr20YhrNWRgEkZUtLwNcpS9UYdRmDqcLpHUDLIza0JyqjoEd64twRMKAH08yQ712d8VGq3km/fmM4JVrF3W29oJ6OVEA==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>26</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/transactionservice/api/v1/drop-carts</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;UiNEbAE1vzcupUTWRVmWtOfkxzsIY9pkcCysVyi6G901Wc2WxWkLNuIxWdD8jcD5MdEb9XR/6cexCx/DfuslEFy+ZsGNeYJz6ddypohhJRKmbmqa2d5b1BCi0fGdVRU6uSZ/rvDGbaVtwTgTLCS9dkVgM8nmic+ClpmH/PGLB0REC4ohFsp23hZgv9lq9sLjjb8Shn8+YkZvJMRTj35Nv2zQ8BTQS4bR2z0dwlnHns7wpKBcIDdUs8oEyWUS1bKI10VnjIf66Q6vc/G+IIET97othztKqrGk0C6OKT0NmJAjZZW07e8IhuDKgJCLFPDTlmNsaFzjQTOyQ9iKfE0d52p0kinKtTP6i0um6qaQ+p22GNvH2jn4+76+AYuMy4W0P2biUnwl6M7OEvp51U2zqxYn0PEp/alDE57bZamwK6e4feV1qeLR+cADpXQ7FA1BtVo0yGhVmmFaAvFg9faQwH7kC0bqDFi2N5fzhMH...&lt;truncated&gt;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;couwHa2Mplo+SiKBDY5zTEH6iZeK4+tRhgFsHJ9MoaHZj16aXU8cNDYm1nSpaWhrL5HaZNBRbMUrJlY8FtmRwCMPndpaj+rfNgqeV2UQeX9obq4fKKXv1YyOtl+i7uTtbrvYoGrKioTEDVNij2oZI3KUgGcvvvocg2c35puaNERwXi0E/PbgOxpTQwOcKRTKSASZV1KrGjiKEliYZKpKZNw77tSwUr/0TPh+KM8jW1CB0pFLlQfztHgbTpROJVYIJOD+6jDxWf1w3O5/gPgW4/75nx3fXDbgnB6NPWvT5OaZlNtn0c1m+UqOhlLuqEQDwRhgsm83Q8v1hxZg6Bx0zBRMZFko8IzRyYr7DPKjac6aMd24xRgn5nGseo2vfhHSdw1EW7KZAEPSV9h6ayNb1CacCopEkLboeD/ZN/vRqzSAQKbZfKK+Izls/YgdA/G8+EUImvRXlaR3+xXXVX0FuGOJ8I6oltSDbHsBTVC...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>27</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://investoruat.abslmfbeta.com/mf-investor/assets/api-Cv_2VCId.js</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;&quot;
+}</pre></details></td></tr><tr><td class='mono'>28</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/folioservice/api/v1/folios/emandate-banks</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;Cv6ITMBqhQmsM1W5B7pozsHE+3AjCOptMSOwyLGCU/vyp3MQBrT1yTFK3fYMjFBpQifZhCJ+YmC/Jmtqm8F94lWF0/CowX4=\&quot;}&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;H3X7aoVolLpMZt3m33oIYzHHyRY/nLcXsv/pRKWv\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>29</td><td><span class='method-pill'>POST</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/transactionservice/api/v1/drop-carts</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;yQFUimYP6dXyRtDoGQnMEbGOfWURXJ55H89QAHIQtymrlFv55rAUbL2f/hnj/bG/HUlgc4dXmepelsv355zcO/yU5378YEd6pnjFtVuzW+v8SVMzaZ/KNzvHr8emC/FwRM5SYa/BxEgUDMkAUsgqnSVeRIEw2HK7EKa3UINwHUKhHkFYtf/8z8Rt8aD44CjTkqEdOOLOHW2nRVwrVyxkVw2405st5uhL5n+BlPdLbqAdkLR3DGiLPKlIFywvGZRU6uU40W5KxFQaPPCmJnhlC6RjPBmasnqBqGkn4ODGEMT2MCea+c/ZLyzNrFm/u66k97DyBAq3dN3PINKaWO1yGTVLY7zckaxyUZccg8SIL+cw1fZHzNWH89PMwdYyC9RgRIVeH4m92qToz+lZK9Buio34LQRRmLBJoapRuMv98vA2HqIMYyoUlt2+EM55BPporpHVaUQLHRGb2NoKBFcd/6GTuOH0VthYEutSIQn...&lt;truncated&gt;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;mN1TcZhNvVzQrBAR5YGGeELy7WQPj2bhlpIHoJLikudd8g4uAVDb4lDvZskasw/FgT5Xd3tRHQ12Lv8/tTV8VQGBn/Zp7G1Fga9WmwG2A1RTdskYJplnt6BUV0krT4/zqBtYhjdtjZOl6esUlakoPehegfYdEfNnN/RIqJ05Ll6EkwFkw3YUI/pRYuaxR4vTk1wbDE2oRJgxRTP2rV2g3ktqQWdiC27N2pIZdf3ABNdsb8guW0THfxL+SZS0BgIHt/bgioKwodxSgtMv05Q7qbwnVSHuzIcueBqfDYHfLSTSUmembhpnkx+xt3PlyS+BTFlkEGR1gaSGpdpzwU71pxopLyMCDiCiFaXVGWrZzNj72tWdVvKJKUUZp3nPx9GgWLT203Bovp6SrZIafR2+IZ5uwok7q+cN+hAq0J3hhqo+h44uz6ehAJhTOOI1bJR37PH5ieTMrQgfryv+Oc5k8xpl0jxaypbXD2N9xnP...&lt;truncated&gt;&quot;
+}</pre></details></td></tr><tr><td class='mono'>30</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/folioservice/api/v1/folios/banks/otm?folioNo=1049282369&amp;cotmRequired=true</td><td><span class='chip chip-broken'>404</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;XGaSav1sorZf8yoF9RASnlrcjD2UsHgEShnwen41cmSRPlFDR7tp07glfNFI+JpMGK5mYOVoH3l/p/r+d8leDPo20XiMIq6Opy8vC8KfAzlAdZMA3SIPQ+TA09gDpwjOoGLwcw/VQ520YxPG6hGsP8UgOfr/n9KCVc5IECewB0DoKNUoUQtVyrOuAXC9jXpzXB8RW/iU2Psh034DYWJArv/vtXvQhQIPKiz+CvArR0p5FA==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>31</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/UtilityService/api/v1/client-ip</td><td><span class='chip chip-passed'>200</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;EGOIm16UK7AhfgpwjMPwCoejmP0DeCMbN8XZ5eZYGh+k1t/3C9UltTKFIOcI1cnb6MK0Kt17x6I7tQ==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>32</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/folioservice/api/v1/folios/banks/otm?folioNo=1049282369&amp;cotmRequired=true</td><td><span class='chip chip-broken'>404</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;EHqX1K3AfK7glNjXFPJsC8kfOVeNwPSD5tDwdWXOE6X6H7N3Yl8zN/yrXJKD0k7k6HKLkxIg5ymSUhsdRRRRTNFGqlcf3HNq8q9+4WpuSIcjNwYIjo8oZ8/LpaJT46+HLvl0jna47AlULpIkcKbn3rTKz+UHTEgbCZTR9YUFpTk461HfOKzY1iSXq3dTTlMgqnvL4jyouxC3hA6M83T1NcBM5roCebQXEv4hL/4wE+YpfA==\&quot;}&quot;
+}</pre></details></td></tr><tr><td class='mono'>33</td><td><span class='method-pill'>GET</span></td><td class='url-cell mono'>https://mfgatewayapi.abslmfbeta.com/folioservice/api/v1/folios/banks/otm?folioNo=1049282369&amp;cotmRequired=true</td><td><span class='chip chip-broken'>404</span></td><td class='mono'>n/a</td><td><details class='mini-details'><summary>Payload</summary><pre class='code-block'>{
+  &quot;request_body&quot;: &quot;&quot;,
+  &quot;response_body&quot;: &quot;{\&quot;payload\&quot;: \&quot;1bT4lEuESneDGAr581+qtxmgwAh/UAlhsIN74ATZpF6qo/d5cI2owNXMrwrcpdCAtwD0/b3k1S8/np3PLmPRLSNmHZOIpdU/E/BvGi0w7v/0Jmw/2Mkhjs5UigJqtJQq0LU8s51guVNgz2JHqz8cKrqQafAASwAHAxwi9n7SqagSZN03xDo3VyoXaaF7VLRfIr/eJoWM7MKnO/ucXFy1A0pqSj7v4g2FbKeTU5SYC12QDg==\&quot;}&quot;
+}</pre></details></td></tr></tbody></table></div></div>    <div class='tab-panel' id='case_1_tab_trace'><div class='trace-file-row'><a class='btn-tonal' href='allure-results/45b36adc-c6ff-4d08-b3e6-e3614ad35ddf-attachment.zip' download>TC_ROTM_POS_027_Chrome_attempt1_FAIL_trace.zip (45b36adc-c6ff-4d08-b3e6-e3614ad35ddf-attachment.zip)</a></div><div class='params-box'><h5>Test Parameters</h5><table class='sub-table'><tbody><tr><td class='mono'>browser</td><td class='mono'>&#x27;Chrome&#x27;</td></tr><tr><td class='mono'>test_case</td><td class='mono'>{&#x27;tc_id&#x27;: &#x27;TC_ROTM_POS_027&#x27;, &#x27;browser&#x27;: &#x27;chromium&#x27;, &#x27;category&#x27;: &#x27;positive&#x27;, &#x27;markers&#x27;: [&#x27;multisip&#x27;, &#x27;e2e&#x27;, &#x27;rotm&#x27;], &#x27;scope&#x27;: &#x27;e2e_multisip&#x27;, &#x27;test_name&#x27;: &#x27;Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success&#x27;, &#x27;inputs&#x27;: {&#x27;pan&#x27;: &#x27;EYZPS3598J&#x27;, &#x27;accept_login_terms&#x27;: True, &#x27;otp&#x27;: &#x27;1234&#x27;, &#x27;funds&#x27;: [&#x27;ABSL Gold Fund&#x27;, &#x27;ABSL Infrastructure Fund&#x27;, &#x27;ABSL Smallcap Fund&#x27;, &#x27;ABSL Midcap Fund&#x27;, &#x27;ABSL Flexi Cap Fund&#x27;], &#x27;sip_start_days&#x27;: 6, &#x27;step_up_enabled&#x27;: True, &#x27;step_up_frequency&#x27;: &#x27;6 months&#x27;, &#x27;step_up_by&#x27;: &#x27;500&#x27;, &#x27;step_up_max_amount&#x27;: &#x27;30,900&#x27;, &#x27;folio_number&#x27;: &#x27;1049282369&#x27;, &#x27;accept_diy_terms&#x27;: True, &#x27;bank_name&#x27;: &#x27;BANK OF MAHARASHTRA&#x27;, &#x27;mandate_amount&#x27;: &#x27;70000&#x27;, &#x27;billdesk_status&#x27;: &#x27;Success&#x27;}, &#x27;expected&#x27;: {&#x27;url_contains&#x27;: &#x27;/multi-sip/success&#x27;, &#x27;click_track_status&#x27;: True, &#x27;close_popup_track_status&#x27;: True, &#x27;click_back_to_home&#x27;: True}, &#x27;enabled&#x27;: True, &#x27;_target_browser&#x27;: &#x27;chrome&#x27;, &#x27;_multi_browser&#x27;: False}</td></tr></tbody></table></div></div>  </div></article>
+  </section>
+
+  <section class="ledger-card">
+    <h3>Multi-SIP Generated Transaction Ledger (<span class="mono">data/generated_transaction.txt</span>)</h3>
+    <div class='table-wrap'><table class='sub-table'><thead><tr><th>Test Case ID</th><th>Folio No</th><th>Transaction ID</th><th>Source</th><th>Env</th><th>Timestamp</th></tr></thead><tbody><tr><td class='mono'>TC_BILLER_POS_005</td><td class='mono'>1049282380</td><td class='mono'><strong>SIP000005456</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 17:37:33</td></tr><tr><td class='mono'>TC_BILLER_POS_004</td><td class='mono'>1049282374</td><td class='mono'><strong>SIP000005455</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 17:28:38</td></tr><tr><td class='mono'>TC_BILLER_POS_003</td><td class='mono'>1049282375</td><td class='mono'><strong>SIP000005453</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 17:26:06</td></tr><tr><td class='mono'>TC_BILLER_POS_002</td><td class='mono'>1049282373</td><td class='mono'><strong>SIP000005449</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 17:11:27</td></tr><tr><td class='mono'>TC_ROTM_POS_036</td><td class='mono'>1049282380</td><td class='mono'><strong>SIP000005443</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 16:49:30</td></tr><tr><td class='mono'>TC_ROTM_POS_035</td><td class='mono'>1049282377</td><td class='mono'><strong>SIP000005442</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 16:41:24</td></tr><tr><td class='mono'>TC_ROTM_POS_034</td><td class='mono'>1049282379</td><td class='mono'><strong>SIP000005438</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 16:34:19</td></tr><tr><td class='mono'>TC_ROTM_POS_032</td><td class='mono'>1049282374</td><td class='mono'><strong>SIP000005430</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 16:06:49</td></tr><tr><td class='mono'>TC_ROTM_POS_031</td><td class='mono'>1049282375</td><td class='mono'><strong>SIP000005425</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 15:48:22</td></tr><tr><td class='mono'>TC_ROTM_POS_030</td><td class='mono'>1049282373</td><td class='mono'><strong>SIP000005422</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 15:37:19</td></tr><tr><td class='mono'>TC_ROTM_POS_028</td><td class='mono'>1049282371</td><td class='mono'><strong>SIP000005405</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 14:55:44</td></tr><tr><td class='mono'>TC_ROTM_POS_027</td><td class='mono'>1049282369</td><td class='mono'><strong>SIP000005404</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 14:54:20</td></tr><tr><td class='mono'>TC_BILLER_POS_005</td><td class='mono'>1049282380</td><td class='mono'><strong>SIP000005399</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-15 14:32:30</td></tr><tr><td class='mono'>TC_ROTM_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005345</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-14 15:04:58</td></tr><tr><td class='mono'>TC_ROTM_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005340</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-14 14:52:10</td></tr><tr><td class='mono'>TC_ROTM_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005333</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-14 12:25:27</td></tr><tr><td class='mono'>TC_RUPI_POS_001</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005332</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-14 12:15:21</td></tr><tr><td class='mono'>TC_POS_010</td><td class='mono'>1049282452</td><td class='mono'><strong>SIP000005321</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 17:46:32</td></tr><tr><td class='mono'>TC_POS_007</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005309</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 16:05:07</td></tr><tr><td class='mono'>TC_POS_006</td><td class='mono'>1049282447</td><td class='mono'><strong>SIP000005308</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 16:04:22</td></tr><tr><td class='mono'>TC_POS_017</td><td class='mono'>1049282451</td><td class='mono'><strong>SIP000005306</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:54:25</td></tr><tr><td class='mono'>TC_POS_016</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005305</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:52:34</td></tr><tr><td class='mono'>TC_POS_014</td><td class='mono'>1049282450</td><td class='mono'><strong>SIP000005301</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:49:53</td></tr><tr><td class='mono'>TC_POS_013</td><td class='mono'>1042216027</td><td class='mono'><strong>SIP000005299</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:47:17</td></tr><tr><td class='mono'>TC_POS_004</td><td class='mono'>1049282446</td><td class='mono'><strong>SIP000005298</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:41:32</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005296</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:39:09</td></tr><tr><td class='mono'>TC_POS_018</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005293</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:17:23</td></tr><tr><td class='mono'>TC_POS_016</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005292</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:14:00</td></tr><tr><td class='mono'>TC_POS_010</td><td class='mono'>1049282452</td><td class='mono'><strong>SIP000005291</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:13:35</td></tr><tr><td class='mono'>TC_POS_013</td><td class='mono'>1042216027</td><td class='mono'><strong>SIP000005290</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:07:49</td></tr><tr><td class='mono'>TC_POS_006</td><td class='mono'>1049282447</td><td class='mono'><strong>SIP000005289</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:04:33</td></tr><tr><td class='mono'>TC_POS_005</td><td class='mono'>1049282451</td><td class='mono'><strong>SIP000005288</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:03:10</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005287</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:02:51</td></tr><tr><td class='mono'>TC_POS_004</td><td class='mono'>1049282446</td><td class='mono'><strong>SIP000005286</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 15:01:49</td></tr><tr><td class='mono'>TC_POS_005</td><td class='mono'>1049282451</td><td class='mono'><strong>SIP000005272</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 13:21:35</td></tr><tr><td class='mono'>TC_POS_004</td><td class='mono'>1049282446</td><td class='mono'><strong>SIP000005261</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 12:15:59</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005260</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 12:14:18</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005243</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-11 11:05:59</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005183</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-10 14:49:45</td></tr><tr><td class='mono'>TC_POS_016</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005050</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 15:37:24</td></tr><tr><td class='mono'>TC_POS_018</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005048</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 15:23:56</td></tr><tr><td class='mono'>TC_POS_016</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005047</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 15:14:20</td></tr><tr><td class='mono'>TC_POS_015</td><td class='mono'>1049282449</td><td class='mono'><strong>SIP000005045</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 15:12:19</td></tr><tr><td class='mono'>TC_POS_014</td><td class='mono'>1049282450</td><td class='mono'><strong>SIP000005043</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 15:09:51</td></tr><tr><td class='mono'>TC_POS_013</td><td class='mono'>1042216027</td><td class='mono'><strong>SIP000005037</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 14:54:26</td></tr><tr><td class='mono'>TC_POS_012</td><td class='mono'>1042216027</td><td class='mono'><strong>SIP000005028</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 13:06:55</td></tr><tr><td class='mono'>TC_POS_009</td><td class='mono'>1049282450</td><td class='mono'><strong>SIP000005025</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 12:56:11</td></tr><tr><td class='mono'>TC_POS_008</td><td class='mono'>1049282449</td><td class='mono'><strong>SIP000005024</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 12:46:11</td></tr><tr><td class='mono'>TC_POS_007</td><td class='mono'>1049282448</td><td class='mono'><strong>SIP000005021</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 12:38:47</td></tr><tr><td class='mono'>TC_POS_005</td><td class='mono'>1049282451</td><td class='mono'><strong>SIP000005019</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 12:29:56</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000005014</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-08 12:12:02</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000004994</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-07 17:03:57</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000004979</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-04 13:50:16</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000004929</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-03 15:33:02</td></tr><tr><td class='mono'>TC_POS_002</td><td class='mono'>1049282445</td><td class='mono'><strong>SIP000004915</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-03 13:53:03</td></tr><tr><td class='mono'>TC_POS_006</td><td class='mono'>1049282447</td><td class='mono'><strong>SIP000004913</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-03 13:01:41</td></tr><tr><td class='mono'>TC_POS_006</td><td class='mono'>1049282447</td><td class='mono'><strong>SIP000004912</strong></td><td><span class='chip chip-neutral'>tests</span></td><td><span class='chip chip-neutral'>UAT</span></td><td class='mono'>2026-12-03 12:54:41</td></tr></tbody></table></div>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="if (event.target === this) closeLightbox()">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <strong id="lbCaption">Screenshot</strong>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-tonal" onclick="stepLightbox(-1)">◀ Prev</button>
+        <button type="button" class="btn-tonal" onclick="stepLightbox(1)">Next ▶</button>
+        <a id="lbRawLink" class="btn-tonal" href="#" target="_blank">Open Image</a>
+        <button type="button" class="btn-tonal" onclick="closeLightbox()">✕ Close</button>
+      </div>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lbImage" src="" alt="Screenshot preview" />
+    </div>
+  </div>
+</div>
+
+<script>
+  const GALLERIES = {"case_1": []};
+  const CSV_DATA = [["#", "Test Case", "Status", "Browser", "Category", "Duration", "Started"], ["1", "[TC_ROTM_POS_027] Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success", "BROKEN", "chrome", "positive", "46.10s", "2026-12-21 16:08:49"]];
+  let activeStatus = 'all';
+  let lbCase = null;
+  let lbIdx = 0;
+
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem('multisip_dash_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').textContent = 'Light Mode';
+      }
+    } catch (err) {}
+  })();
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('multisip_dash_theme', next); } catch (err) {}
+    document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+
+  function setStatusFilter(status, cardEl) {
+    activeStatus = status;
+    document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+    if (cardEl) cardEl.classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = (document.getElementById('searchBox').value || '').toLowerCase();
+    const bf = document.getElementById('browserFilter').value;
+    const cf = document.getElementById('categoryFilter').value;
+    for (const card of document.querySelectorAll('.case-card')) {
+      const st = card.getAttribute('data-status');
+      const br = card.getAttribute('data-browser');
+      const cat = card.getAttribute('data-category');
+      const okStatus = activeStatus === 'all' || st === activeStatus;
+      const okBrowser = bf === 'all' || br === bf;
+      const okCat = cf === 'all' || cat === cf;
+      const okText = !q || card.innerText.toLowerCase().includes(q);
+      card.style.display = (okStatus && okBrowser && okCat && okText) ? '' : 'none';
+    }
+  }
+
+  function sortCases() {
+    const mode = document.getElementById('sortSelect').value;
+    const container = document.getElementById('casesList');
+    const cards = Array.from(container.querySelectorAll('.case-card'));
+    const weight = { failed: 0, broken: 1, skipped: 2, passed: 3 };
+    cards.sort((a, b) => {
+      if (mode === 'slowest') return Number(b.dataset.duration) - Number(a.dataset.duration);
+      if (mode === 'fastest') return Number(a.dataset.duration) - Number(b.dataset.duration);
+      if (mode === 'failed') return (weight[a.dataset.status] ?? 9) - (weight[b.dataset.status] ?? 9);
+      return Number(a.dataset.index) - Number(b.dataset.index);
+    });
+    cards.forEach(c => container.appendChild(c));
+  }
+
+  function toggleCard(uid) {
+    const body = document.getElementById(uid + '_body');
+    const card = body.closest('.case-card');
+    const isHidden = body.hasAttribute('hidden');
+    if (isHidden) {
+      body.removeAttribute('hidden');
+      card.classList.add('open');
+    } else {
+      body.setAttribute('hidden', '');
+      card.classList.remove('open');
+    }
+  }
+
+  function expandAll(open) {
+    for (const card of document.querySelectorAll('.case-card')) {
+      const body = card.querySelector('.case-body');
+      if (!body) continue;
+      if (open) {
+        body.removeAttribute('hidden');
+        card.classList.add('open');
+      } else {
+        body.setAttribute('hidden', '');
+        card.classList.remove('open');
+      }
+    }
+  }
+
+  function switchTab(uid, tabKey, btn) {
+    const body = document.getElementById(uid + '_body');
+    body.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    body.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(uid + '_tab_' + tabKey).classList.add('active');
+  }
+
+  function openTab(uid, tabKey) {
+    const body = document.getElementById(uid + '_body');
+    const targetPanel = document.getElementById(uid + '_tab_' + tabKey);
+    const tabs = Array.from(body.querySelectorAll('.tab-btn'));
+    const idxMap = { steps: 0, shots: 1, logs: 2, api: 3, trace: 4 };
+    const btn = tabs[idxMap[tabKey]];
+    if (btn && targetPanel) switchTab(uid, tabKey, btn);
+  }
+
+  function openLightbox(uid, idx) {
+    const list = GALLERIES[uid] || [];
+    if (!list.length) return;
+    lbCase = uid;
+    lbIdx = idx;
+    renderLightbox();
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function renderLightbox() {
+    const list = GALLERIES[lbCase] || [];
+    if (!list.length) return;
+    const item = list[lbIdx];
+    document.getElementById('lbCaption').textContent = `${item.name} (${lbIdx + 1} / ${list.length})`;
+    document.getElementById('lbImage').src = item.href;
+    document.getElementById('lbRawLink').href = item.href;
+  }
+
+  function stepLightbox(delta) {
+    const list = GALLERIES[lbCase] || [];
+    if (!list.length) return;
+    lbIdx = (lbIdx + delta + list.length) % list.length;
+    renderLightbox();
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+  });
+
+  function copyText(btn, targetId) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const text = (el.textContent || el.innerText || '').trim();
+    if (!text) return;
+    const markCopied = () => {
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = prev, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+    } else {
+      fallbackCopy(text, markCopied);
+    }
+  }
+
+  function fallbackCopy(text, onSuccess) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      onSuccess();
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
+
+  function exportCsv() {
+    const csv = CSV_DATA.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'multisip_execution_summary.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
