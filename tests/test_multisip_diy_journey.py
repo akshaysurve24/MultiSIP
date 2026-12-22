@@ -11,6 +11,7 @@ from pages.dashboard_page import DashboardPage
 from pages.login_page import LoginPage
 from pages.multisip_diy_page import MultiSipDiyPage
 from pages.multisip_landing_page import MultiSipLandingPage
+from utils.date_helper import resolve_sip_start_days
 from utils.json_reader import build_pytest_params
 
 TEST_PARAMS = build_pytest_params("multisip_diy_cases.json")
@@ -57,7 +58,7 @@ def _execute_diy_config_case(
     dist = MultiSipDiyPage.extract_distributor_config(inputs, expected)
     confirmed_funds = diy.configure_diy(
         funds=list(inputs["funds"]),
-        sip_start_days=int(inputs.get("sip_start_days", 2)),
+        sip_start_days=resolve_sip_start_days(inputs),
         explicit_date=inputs.get("sip_start_date"),
         step_up_enabled=bool(inputs.get("step_up_enabled", False)),
         step_up_frequency=str(inputs.get("step_up_frequency", "6 months")),

@@ -14,6 +14,7 @@ from pages.multisip_diy_page import MultiSipDiyPage
 from pages.multisip_landing_page import MultiSipLandingPage
 from pages.multisip_payment_page import MultiSipPaymentPage
 from pages.multisip_success_page import MultiSipSuccessPage
+from utils.date_helper import resolve_sip_start_days
 from utils.json_reader import build_pytest_params
 
 TEST_PARAMS = build_pytest_params("multisip_cases.json")
@@ -31,7 +32,7 @@ def _configure_diy_flow(
     diy.confirm_add_funds()
 
     diy.set_sip_start_date(
-        days=int(inputs.get("sip_start_days", 2)),
+        days=resolve_sip_start_days(inputs),
         explicit_date=inputs.get("sip_start_date"),
     )
     if MultiSipDiyPage.should_click_custom_end_date(inputs, expected):

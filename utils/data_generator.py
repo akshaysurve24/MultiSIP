@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import random
 import string
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from faker import Faker
+
+from utils.date_helper import calculate_t_plus_days
 
 _FAKER = Faker("en_IN")
 
@@ -21,24 +23,6 @@ def generate_run_id(prefix: str = "RUN") -> str:
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     suffix = "".join(random.choices(string.ascii_uppercase + string.digits, k=4))
     return f"{prefix}_{ts}_{suffix}"
-
-
-def calculate_t_plus_days(
-    days: int = 2,
-    skip_weekends: bool = True,
-    date_format: str = "%d/%m/%Y",
-) -> str:
-    """Calculate T+N date formatted as DD/MM/YYYY (skipping weekends by default)."""
-    target_date = datetime.now()
-    if not skip_weekends:
-        target_date += timedelta(days=days)
-    else:
-        added = 0
-        while added < days:
-            target_date += timedelta(days=1)
-            if target_date.weekday() < 5:
-                added += 1
-    return target_date.strftime(date_format)
 
 
 def generate_dynamic_pan() -> str:

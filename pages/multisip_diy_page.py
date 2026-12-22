@@ -3,27 +3,16 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta
 from typing import Any
 
 from playwright.sync_api import Locator, Page, expect
 
 from pages.base_page import BasePage
-
-
-def compute_t_plus_business_date(days: int = 2, date_format: str = "%d/%m/%Y") -> str:
-    """Compute deterministic T+N business date formatted as DD/MM/YYYY."""
-    target = datetime.now()
-    added = 0
-    while added < days:
-        target += timedelta(days=1)
-        if target.weekday() < 5:
-            added += 1
-    return target.strftime(date_format)
+from utils.date_helper import DEFAULT_SIP_START_DAYS, compute_t_plus_business_date
 
 
 class MultiSipDiyPage(BasePage):
-    """Handles Add Funds, All Funds selection, T+2 date, Step-Up, Folio switch, T&C, Start SIP, and OTP."""
+    """Handles Add Funds, All Funds selection, T+N date, Step-Up, Folio switch, T&C, Start SIP, and OTP."""
 
     @property
     def add_funds_box(self) -> Locator:
@@ -149,8 +138,12 @@ class MultiSipDiyPage(BasePage):
         self.capture_step_screenshot("diy_after_confirm_funds")
         return True
 
-    def set_sip_start_date(self, days: int = 2, explicit_date: str | None = None) -> str:
-        """Set SIP start date using T+N business day logic (default T+2) or explicit override."""
+    def set_sip_start_date(
+        self,
+        days: int = DEFAULT_SIP_START_DAYS,
+        explicit_date: str | None = None,
+    ) -> str:
+        """Set SIP start date using T+N business day logic (default T+6) or explicit override."""
         date_value = explicit_date or compute_t_plus_business_date(days=days)
         self.log_step(f"Setting SIP start date (T+{days}): {date_value}")
         expect(self.sip_start_date_input).to_be_visible(timeout=10000)
@@ -391,7 +384,7 @@ class MultiSipDiyPage(BasePage):
     def configure_diy(
         self,
         funds: list[str],
-        sip_start_days: int = 2,
+        sip_start_days: int = DEFAULT_SIP_START_DAYS,
         explicit_date: str | None = None,
         step_up_enabled: bool = False,
         step_up_frequency: str = "6 months",
@@ -451,7 +444,7 @@ class MultiSipDiyPage(BasePage):
         self,
         otp: str,
         funds: list[str],
-        sip_start_days: int = 2,
+        sip_start_days: int = DEFAULT_SIP_START_DAYS,
         explicit_date: str | None = None,
         step_up_enabled: bool = False,
         step_up_frequency: str = "6 months",

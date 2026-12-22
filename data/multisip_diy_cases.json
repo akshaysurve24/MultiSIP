@@ -472,7 +472,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -508,7 +507,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -544,7 +542,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -580,7 +577,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -616,7 +612,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -652,7 +647,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -688,7 +682,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "iscustom_end_data_btnclicked": true,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
@@ -952,7 +945,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -991,7 +983,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -1030,7 +1021,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -1069,7 +1059,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -1108,7 +1097,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -1147,7 +1135,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
@@ -1186,7 +1173,6 @@
         "ABSL Midcap Fund",
         "ABSL Flexi Cap Fund"
       ],
-      "sip_start_days": 6,
       "step_up_enabled": true,
       "step_up_frequency": "6 months",
       "step_up_by": "500",
