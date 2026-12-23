@@ -67,7 +67,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282369",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -147,7 +147,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282371",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -228,7 +228,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282372",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -309,7 +309,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282373",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -390,7 +390,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282375",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -471,7 +471,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282374",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -552,7 +552,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282376",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -633,7 +633,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282379",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -714,7 +714,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282377",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -795,7 +795,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282380",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -876,7 +876,7 @@
       "step_up_max_amount": "30,900",
       "folio_number": "1049282382",
       "accept_diy_terms": true,
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "mandate_amount": "70000",
       "billdesk_status": "Success"
     },
@@ -1286,7 +1286,7 @@
       "folio_number": "1049282369",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "Kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1368,7 +1368,7 @@
       "folio_number": "1049282371",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1450,7 +1450,7 @@
       "folio_number": "1049282372",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1491,7 +1491,7 @@
       "folio_number": "1049282376",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1532,7 +1532,7 @@
       "folio_number": "1049282379",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1573,7 +1573,7 @@
       "folio_number": "1049282377",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1614,7 +1614,7 @@
       "folio_number": "1049282382",
       "accept_diy_terms": true,
       "payment_mode": "rupi",
-      "bank_name": "BANK OF MAHARASHTRA",
+      "bank_name": "kotak bank",
       "qr_scan_timeout_ms": 600000
     },
     "expected": {
@@ -1654,7 +1654,7 @@
       "folio_number": "1049282372",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",
@@ -1693,7 +1693,7 @@
       "folio_number": "1049282373",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",
@@ -1732,7 +1732,7 @@
       "folio_number": "1049282375",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",
@@ -1771,7 +1771,7 @@
       "folio_number": "1049282374",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",
@@ -1810,7 +1810,7 @@
       "folio_number": "1049282380",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",
@@ -1849,7 +1849,7 @@
       "folio_number": "1049282382",
       "accept_diy_terms": true,
       "payment_mode": "biller",
-      "bank_name": "BANK OF MAHARASHTRA"
+      "bank_name": "kotak bank"
     },
     "expected": {
       "url_contains": "/multi-sip/success",

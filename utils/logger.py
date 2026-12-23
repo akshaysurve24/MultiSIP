@@ -164,7 +164,21 @@ class ApiNetworkLogger:
         method = request.method
         status = response.status
         duration_ms = self._compute_duration_ms(request)
-        req_preview = _safe_payload_preview(request.post_data)
+        req_preview = ""
+        try:
+            req_preview = _safe_payload_preview(request.post_data)
+        except UnicodeDecodeError:
+            try:
+                raw_bytes = request.post_data_buffer
+                if raw_bytes:
+                    kind = "gzip" if raw_bytes.startswith(b"\x1f\x8b") else "binary"
+                    req_preview = f"<{kind} {len(raw_bytes)} bytes>"
+                else:
+                    req_preview = "<binary>"
+            except Exception:
+                req_preview = "<binary>"
+        except Exception:
+            req_preview = "<unavailable>"
         resp_preview = ""
         try:
             content_type = response.headers.get("content-type", "")

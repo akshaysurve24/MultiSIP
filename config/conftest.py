@@ -22,7 +22,7 @@ from utils.cookie_handler import get_chromium_launch_args, register_cookie_popup
 from utils.env_loader import get_runtime_setting as _get_runtime_setting
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager, archive_old_test_screenshots
-from utils.trace_manager import TraceManager
+from utils.trace_manager import TraceManager, archive_old_test_traces
 
 SUPPORTED_BROWSERS: tuple[str, ...] = ("chrome", "edge", "firefox")
 BOTH_BROWSERS: tuple[str, ...] = ("chrome", "edge")
@@ -300,6 +300,7 @@ def pytest_configure(config: pytest.Config) -> None:
     if _is_master_node(config) and not getattr(config.option, "collectonly", False):
         archive_old_logs()
         archive_old_test_screenshots()
+        archive_old_test_traces()
         ALLURE_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         for stale in ALLURE_RESULTS_DIR.iterdir():
             if stale.name == ".gitkeep":

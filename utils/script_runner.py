@@ -13,7 +13,7 @@ from utils.cookie_handler import get_chromium_launch_args, register_cookie_popup
 from utils.env_loader import ENV_FILE_PATH, ScriptEnvData, load_script_env_data
 from utils.logger import ApiNetworkLogger, ExecutionLogger, archive_old_logs
 from utils.media_manager import MediaManager
-from utils.trace_manager import TraceManager
+from utils.trace_manager import TraceManager, archive_old_script_traces
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -49,6 +49,7 @@ class ScriptRunner:
 
     def __enter__(self) -> "ScriptRunner":
         archive_old_logs()
+        archive_old_script_traces()
         self._start_ms = now_ms()
         self.logger = ExecutionLogger(run_label=self.script_name)
         self.api_logger = ApiNetworkLogger(context_label=self.script_name)
