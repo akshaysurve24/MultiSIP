@@ -46,7 +46,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rotm"
+      "rotm",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282369 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -126,7 +127,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rotm"
+      "rotm",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 1 - Tax Status Resident Individual - Folio 1049282371 - End-to-end Multi-SIP DIY journey with 5 funds, T+4 date, Step-Up, BillDesk Success",
@@ -1263,7 +1265,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1345,7 +1348,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1427,7 +1431,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1468,7 +1473,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1509,7 +1515,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1550,7 +1557,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1591,7 +1599,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "rupi"
+      "rupi",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "timeout_seconds": 720,
@@ -1632,7 +1641,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 11 - Tax Status NRI/NRO - Folio 1049282372 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
@@ -1671,7 +1681,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 21 - Tax Status NRI/NRE - Folio 1049282373 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
@@ -1710,7 +1721,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 76 - Tax Status PIO - Folio 1049282375 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
@@ -1749,7 +1761,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 70 - Tax Status PIO - Folio 1049282374 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
@@ -1788,7 +1801,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 27 - Tax Status NRI-NRE Minor Under Guardian - Folio 1049282380 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
@@ -1827,7 +1841,8 @@
     "markers": [
       "multisip",
       "e2e",
-      "biller"
+      "biller",
+      "pantwo"
     ],
     "scope": "e2e_multisip",
     "test_name": "Tax Code 28 - Tax Status NRI-NRO Minor Under Guardian - Folio 1049282382 - End-to-end Multi-SIP DIY journey with Biller payment mode, 5 funds, T+6 date, Step-Up, and Success",
